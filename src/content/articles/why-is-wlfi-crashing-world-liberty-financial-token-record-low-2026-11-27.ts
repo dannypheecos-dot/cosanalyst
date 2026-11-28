@@ -6,7 +6,7 @@ const article: Article = {
   "titleTag": "Why Is WLFI Crashing? USD1 Depegs as WLFI Hits Record Low",
   "schemaHeadline": "Why Is WLFI Crashing? World Liberty Financial Token Plunges to a Record Low",
   "dek": "The Trump-family-backed token fell more than 50% in 24 hours on Friday night after a World Liberty reserve wallet reportedly sold about $20 million of ether at a steep loss. Here is the timeline, what we know, what we don't, and how far WLFI is from its high.",
-  "metaDescription": "Why is WLFI crashing, and why did USD1 depeg? WLFI hit a record low Nov. 27, 2026, USD1 briefly fell to about $0.94, and Justin Sun alleged fraud. What we know.",
+  "metaDescription": "Why is WLFI crashing? WLFI hit a record low Nov. 27, 2026, USD1 briefly fell to $0.94, and WLFI now blames Binance futures closures. What we know.",
   "date": "2026-11-27",
   "section": "crypto",
   "also": [
@@ -16,7 +16,7 @@ const article: Article = {
   "asOf": "Prices as of about 10:09 PM PT Nov 27, 2026 (CoinGecko); liquidations CoinGlass ~10:20 PM PT",
   "displayTime": "Nov 27, 2026 · 10:24 PM PT",
   "publishedAt": "2026-11-27T22:24:00-08:00",
-  "updatedAt": "2026-11-28T00:15:00-08:00",
+  "updatedAt": "2026-11-28T06:30:00-08:00",
   "ogImage": "/og/why-is-wlfi-crashing-world-liberty-financial-token-record-low-2026-11-27-og.png",
   "ogAlt": "CosAnalyst card: Why is WLFI crashing tonight? A cracked token coin with the right half dropping, marking a new record low for World Liberty Financial's token.",
   "body": [
@@ -25,6 +25,10 @@ const article: Article = {
       "src": "/og/why-is-wlfi-crashing-world-liberty-financial-token-record-low-2026-11-27.png",
       "alt": "CosAnalyst card: Why is WLFI crashing tonight? A cracked token coin with the right half dropping, marking a new record low for World Liberty Financial's token.",
       "caption": "World Liberty Financial (WLFI) hit a new record low on Friday night, Nov. 27, 2026 (PT). Prices from CoinGecko; on-chain data from Lookonchain, EmberCN and Arkham · NOT ADVICE"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Nov. 28, 2026, 6:30 AM PT: World Liberty Financial is pointing at Binance. In an X post at 4:37 AM PT, WLFI said that overnight Binance \"automatically closed WLFI perpetual futures positions on both the long and short sides,\" and that it had seen reports from users \"whose positions were profitable prior to closure but resulted in losses upon settlement.\" WLFI says Binance \"independently operates and manages its perpetual futures markets, including its auto-deleveraging mechanisms,\" that WLFI \"had no involvement in these actions,\" and that affected users should contact Binance customer support; it said its team is working to understand what happened ([World Liberty Financial on X](https://x.com/worldlibertyfi/status/2126656770705699066)). The statement gave no count of affected accounts or size of losses, and it did not address the reserve wallet's ether sale, the USD1 depeg or Justin Sun's accusations. Binance had not publicly responded on X as of about 6:20 AM PT, and its WLFI perpetual contracts were still listed as trading in its public futures data. That same data shows how fast the leverage left: open interest in Binance's WLFIUSDT perpetual fell from about $137 million at 8 PM PT Friday to about $32 million by 10 PM PT and about $24 million at 6 AM PT Saturday. Exchanges generally use auto-deleveraging as a last-resort backstop that force-closes positions on the winning side when liquidated losses cannot be covered, but Binance has not said why these positions were closed. WLFI traded near $0.0193 at 6:15 AM PT, down about 52% in 24 hours and just above its record low near $0.0167, while USD1 was back near $0.998 (CoinGecko).**"
     },
     {
       "type": "p",
@@ -211,6 +215,14 @@ const article: Article = {
     },
     {
       "type": "h3",
+      "text": "Why did Binance close WLFI futures positions?"
+    },
+    {
+      "type": "p",
+      "text": "Binance has not said. In an X post at 4:37 AM PT on Nov. 28, 2026, World Liberty said Binance automatically closed WLFI perpetual futures positions on both the long and short sides overnight, pointed to the auto-deleveraging mechanisms Binance runs on its own, and said some users reported positions that were profitable before the closure settled at a loss. WLFI says it had no involvement and told affected users to contact Binance support. Binance had not publicly explained the closures as of about 6:20 AM PT."
+    },
+    {
+      "type": "h3",
       "text": "Why did USD1 depeg?"
     },
     {
@@ -239,7 +251,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "About $0.0186 at 10:09 PM PT on Nov. 27, 2026, down about 56% in 24 hours, per CoinGecko. Crypto trades around the clock, so check a live tracker for the latest price."
+      "text": "About $0.0193 at 6:15 AM PT on Nov. 28, 2026, down about 52% in 24 hours, per CoinGecko (it was about $0.0186 at 10:09 PM PT on Nov. 27). Crypto trades around the clock, so check a live tracker for the latest price."
     },
     {
       "type": "h3",
@@ -263,7 +275,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Not as of 12:10 AM PT on Nov. 28, including on the USD1 depeg or Justin Sun's accusations. Its most recent X post was on Nov. 20, about burning bought-back tokens."
+      "text": "Partly. At 4:37 AM PT on Nov. 28, WLFI posted on X that Binance automatically closed WLFI perpetual futures positions overnight, that it had no involvement in how those positions were managed, closed or settled, and that affected users should contact Binance customer support. It said its team is working to understand what happened. As of about 6:20 AM PT it had not addressed the reserve wallet's ether sale, the USD1 depeg or Justin Sun's accusations."
     },
     {
       "type": "h3",
@@ -275,7 +287,7 @@ const article: Article = {
     },
     {
       "type": "callout",
-      "text": "Not financial advice. Update prices as of about 12:09 AM PT Nov. 28, 2026 (CoinGecko, Binance, Coinbase). Original prices as of about 10:09 PM PT Nov. 27, 2026 from CoinGecko; liquidation data from CoinGlass at about 10:20 PM PT; on-chain sale details are as reported by Lookonchain and EmberCN and have not been confirmed by World Liberty. Crypto prices move fast, and nothing here predicts or guarantees where WLFI trades next. Also tonight: [Why Did United Fidelity Bank Fail?](/articles/why-did-united-fidelity-bank-fail-first-citizens-is-my-money-safe-2026-11-27/) and [why the US banned MEXC](/articles/why-did-the-us-ban-mexc-treasury-fincen-crypto-exchange-2026-11-06/)."
+      "text": "Not financial advice. Latest update prices as of about 6:15 AM PT Nov. 28, 2026 (CoinGecko; open interest from Binance futures data). Earlier update prices as of about 12:09 AM PT Nov. 28, 2026 (CoinGecko, Binance, Coinbase). Original prices as of about 10:09 PM PT Nov. 27, 2026 from CoinGecko; liquidation data from CoinGlass at about 10:20 PM PT; on-chain sale details are as reported by Lookonchain and EmberCN and have not been confirmed by World Liberty. Crypto prices move fast, and nothing here predicts or guarantees where WLFI trades next. Also tonight: [Why Did United Fidelity Bank Fail?](/articles/why-did-united-fidelity-bank-fail-first-citizens-is-my-money-safe-2026-11-27/) and [why the US banned MEXC](/articles/why-did-the-us-ban-mexc-treasury-fincen-crypto-exchange-2026-11-06/)."
     },
     {
       "type": "p",
