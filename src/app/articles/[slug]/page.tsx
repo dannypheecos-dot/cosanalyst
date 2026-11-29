@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleBlocks } from "@/components/ArticleBlocks";
 import { FollowShare } from "@/components/FollowShare";
+import { ShareRow } from "@/components/ShareRow";
 import { BreadcrumbJsonLd, FaqPageJsonLd, ImageObjectsJsonLd, NewsArticleJsonLd } from "@/components/JsonLd";
 import { JoinTelegram } from "@/components/SiteChrome";
 import { SectorSelectorModule } from "@/components/SectorSelectorModule";
@@ -12,7 +13,7 @@ import { asset } from "@/lib/asset";
 import { faqPairs } from "@/lib/faq";
 import { PublishTime } from "@/components/PublishTime";
 import { sectionLabel } from "@/lib/format";
-import { site } from "@/lib/site";
+import { absUrl, site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -28,6 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const path = `/articles/${article.slug}/`;
   const title = article.titleTag ?? article.title;
   const description = article.metaDescription ?? article.dek;
+  const imageUrl = article.ogImage.startsWith("https://") ? article.ogImage : absUrl(article.ogImage);
 
   return {
     title: article.titleTag ? { absolute: article.titleTag } : title,
@@ -43,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: site.name,
       images: [
         {
-          url: article.ogImage,
+          url: imageUrl,
           width: 1200,
           height: 630,
           alt: article.ogAlt,
@@ -54,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       card: "summary_large_image",
       title,
       description,
-      images: [article.ogImage],
+      images: [imageUrl],
     },
   };
 }
@@ -138,6 +140,7 @@ export default async function ArticlePage({ params }: Props) {
           <ArticleBlocks article={article} skipFirstFigure={Boolean(figure)} />
           {isSectorRelevant(article.slug) ? <SectorSelectorModule /> : null}
           <div className="article-end">
+            <ShareRow title={article.title} path={path} />
             <FollowShare title={article.title} path={path} />
             <JoinTelegram />
           </div>

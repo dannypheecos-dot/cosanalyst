@@ -1,4 +1,5 @@
 import type { Article } from "@/content/types";
+import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
 import wlfiCrash1127 from "./why-is-wlfi-crashing-world-liberty-financial-token-record-low-2026-11-27";
 import unitedFidelity1127 from "./why-did-united-fidelity-bank-fail-first-citizens-is-my-money-safe-2026-11-27";
@@ -201,11 +202,25 @@ const rawArticles: Article[] = [
   spy,
 ];
 
-export const articles: Article[] = rawArticles
-  .map((article) => ({
-    ...article,
-    publishedAt: article.publishedAt ?? stamps[article.slug] ?? `${article.date}T12:00:00-04:00`,
-  }))
+/** Article as published: social image is always a file that exists under public/. */
+export type PublishedArticle = Article & { ogImage: string; ogAlt: string };
+
+const ogFallbacks: string[] = [];
+
+export const articles: PublishedArticle[] = rawArticles
+  .map((article) => {
+    const image = resolveArticleImage(article);
+    if (image.source !== "field") {
+      const named = image.missingField ? ` (named ${image.missingField}, file missing)` : "";
+      ogFallbacks.push(`${article.slug}: ${image.source} ${image.ogImage}${named}`);
+    }
+    return {
+      ...article,
+      ogImage: image.ogImage,
+      ogAlt: image.ogAlt,
+      publishedAt: article.publishedAt ?? stamps[article.slug] ?? `${article.date}T12:00:00-04:00`,
+    };
+  })
   .sort((a, b) => {
     if (a.date !== b.date) return a.date < b.date ? 1 : -1;
     const aTime = a.publishedAt ?? "";
@@ -214,11 +229,15 @@ export const articles: Article[] = rawArticles
     return a.slug.localeCompare(b.slug);
   });
 
-export function getArticle(slug: string): Article | undefined {
+if (ogFallbacks.length) {
+  console.log(`og-image fallback (${ogFallbacks.length}):\n${ogFallbacks.join("\n")}`);
+}
+
+export function getArticle(slug: string): PublishedArticle | undefined {
   return articles.find((article) => article.slug === slug);
 }
 
-export function articlesFor(section: SectionId): Article[] {
+export function articlesFor(section: SectionId): PublishedArticle[] {
   return articles.filter(
     (article) => article.section === section || article.also.includes(section),
   );
@@ -237,7 +256,7 @@ export type ArticleTeaser = {
   ogAlt: string;
 };
 
-export function toTeaser(article: Article): ArticleTeaser {
+export function toTeaser(article: PublishedArticle): ArticleTeaser {
   return {
     slug: article.slug,
     title: article.title,
@@ -252,7 +271,7 @@ export function toTeaser(article: Article): ArticleTeaser {
   };
 }
 
-export function articleTeasers(list: Article[] = articles): ArticleTeaser[] {
+export function articleTeasers(list: PublishedArticle[] = articles): ArticleTeaser[] {
   return list.map(toTeaser);
 }
 

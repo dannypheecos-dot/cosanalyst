@@ -54,8 +54,13 @@ export type Article = {
   displayTime?: string;
   publishedAt?: string;
   updatedAt?: string;
-  ogImage: string;
-  ogAlt: string;
+  /**
+   * Optional. The article index fills this in: the named file when it exists,
+   * otherwise the first figure, otherwise /og/home.png. New articles do not
+   * need to set it.
+   */
+  ogImage?: string;
+  ogAlt?: string;
   /** Extra NewsArticle schema images (16:9, 4:3, 1:1 hero crops), site-relative. */
   schemaImages?: string[];
   body: Block[];
