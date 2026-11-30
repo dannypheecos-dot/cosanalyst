@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import anthropicPqc1130 from "./did-anthropic-break-post-quantum-encryption-ml-kem-bitcoin-2026-11-30";
 import wlfiCrash1127 from "./why-is-wlfi-crashing-world-liberty-financial-token-record-low-2026-11-27";
 import unitedFidelity1127 from "./why-did-united-fidelity-bank-fail-first-citizens-is-my-money-safe-2026-11-27";
 import silverUp1127 from "./why-is-silver-up-today-2026-11-27";
@@ -102,6 +103,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  anthropicPqc1130,
   wlfiCrash1127,
   unitedFidelity1127,
   silverUp1127,
