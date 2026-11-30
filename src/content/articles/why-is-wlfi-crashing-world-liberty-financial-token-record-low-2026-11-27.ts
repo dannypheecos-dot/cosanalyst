@@ -16,7 +16,7 @@ const article: Article = {
   "asOf": "Prices as of about 10:09 PM PT Nov 27, 2026 (CoinGecko); liquidations CoinGlass ~10:20 PM PT",
   "displayTime": "Nov 27, 2026 · 10:24 PM PT",
   "publishedAt": "2026-11-27T22:24:00-08:00",
-  "updatedAt": "2026-11-28T06:30:00-08:00",
+  "updatedAt": "2026-11-30T14:35:00-08:00",
   "ogImage": "/og/why-is-wlfi-crashing-world-liberty-financial-token-record-low-2026-11-27-og.png",
   "ogAlt": "CosAnalyst card: Why is WLFI crashing tonight? A cracked token coin with the right half dropping, marking a new record low for World Liberty Financial's token.",
   "body": [
@@ -25,6 +25,10 @@ const article: Article = {
       "src": "/og/why-is-wlfi-crashing-world-liberty-financial-token-record-low-2026-11-27.png",
       "alt": "CosAnalyst card: Why is WLFI crashing tonight? A cracked token coin with the right half dropping, marking a new record low for World Liberty Financial's token.",
       "caption": "World Liberty Financial (WLFI) hit a new record low on Friday night, Nov. 27, 2026 (PT). Prices from CoinGecko; on-chain data from Lookonchain, EmberCN and Arkham · NOT ADVICE"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Nov. 30, 2026, 2:35 PM PT: Washington is now part of the WLFI story. TD Cowen expects Democrats to investigate World Liberty Financial after the token's collapse. \"Democrats will investigate not just retail losses but also the inner financial workings of World Liberty,\" Jaret Seiberg, managing director at TD Cowen's Washington Research Group, wrote in a Monday note reported by The Block ([The Block](https://www.theblock.co/news/business/2026-11-30-td-cowen-democrats-investigate-world-liberty-financial-wlfi-clarity-act-448119)). Seiberg expects Democrats, who take control of both chambers of Congress in January, to look early next year at how World Liberty borrowed money, who received interest payments and how much the Trump family made, and possibly to push for compensation for retail investors. He said the scrutiny supports his view that the next Congress will not pass the Clarity Act, the stalled crypto market structure bill, and that SEC and CFTC crypto rulemaking could slow ([crypto.news](https://crypto.news/wlfi-td-cowen-democratic-scrutiny/)). That is an analyst's forecast, not an announced investigation. Separately, Sen. Richard Blumenthal, writing for the Democratic minority of the Senate Permanent Subcommittee on Investigations, renewed a records request to World Liberty in a Nov. 5 letter and asked it to begin producing records by Nov. 30 ([letter](https://business.cch.com/bfld/Blumenthal-World-Liberty-Financial-Letter-11052026110626.pdf)). WLFI traded near $0.0132 at 2:08 PM PT, down about 18% in 24 hours and about 69% over seven days, after setting a new record low near $0.0124 earlier Monday ([CoinGecko](https://www.coingecko.com/en/coins/world-liberty-financial)).**"
     },
     {
       "type": "p",
@@ -251,7 +255,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "About $0.0193 at 6:15 AM PT on Nov. 28, 2026, down about 52% in 24 hours, per CoinGecko (it was about $0.0186 at 10:09 PM PT on Nov. 27). Crypto trades around the clock, so check a live tracker for the latest price."
+      "text": "About $0.0132 at 2:08 PM PT on Nov. 30, 2026, down about 18% in 24 hours and about 69% over seven days, per CoinGecko, after a new record low near $0.0124 earlier that day. It was about $0.0193 at 6:15 AM PT on Nov. 28. Crypto trades around the clock, so check a live tracker for the latest price."
     },
     {
       "type": "h3",
@@ -287,7 +291,7 @@ const article: Article = {
     },
     {
       "type": "callout",
-      "text": "Not financial advice. Latest update prices as of about 6:15 AM PT Nov. 28, 2026 (CoinGecko; open interest from Binance futures data). Earlier update prices as of about 12:09 AM PT Nov. 28, 2026 (CoinGecko, Binance, Coinbase). Original prices as of about 10:09 PM PT Nov. 27, 2026 from CoinGecko; liquidation data from CoinGlass at about 10:20 PM PT; on-chain sale details are as reported by Lookonchain and EmberCN and have not been confirmed by World Liberty. Crypto prices move fast, and nothing here predicts or guarantees where WLFI trades next. Also tonight: [Why Did United Fidelity Bank Fail?](/articles/why-did-united-fidelity-bank-fail-first-citizens-is-my-money-safe-2026-11-27/) and [why the US banned MEXC](/articles/why-did-the-us-ban-mexc-treasury-fincen-crypto-exchange-2026-11-06/)."
+      "text": "Not financial advice. Latest update prices as of about 2:08 PM PT Nov. 30, 2026 (CoinGecko). Previous update prices as of about 6:15 AM PT Nov. 28, 2026 (CoinGecko; open interest from Binance futures data). Earlier update prices as of about 12:09 AM PT Nov. 28, 2026 (CoinGecko, Binance, Coinbase). Original prices as of about 10:09 PM PT Nov. 27, 2026 from CoinGecko; liquidation data from CoinGlass at about 10:20 PM PT; on-chain sale details are as reported by Lookonchain and EmberCN and have not been confirmed by World Liberty. Crypto prices move fast, and nothing here predicts or guarantees where WLFI trades next. Also tonight: [Why Did United Fidelity Bank Fail?](/articles/why-did-united-fidelity-bank-fail-first-citizens-is-my-money-safe-2026-11-27/) and [why the US banned MEXC](/articles/why-did-the-us-ban-mexc-treasury-fincen-crypto-exchange-2026-11-06/)."
     },
     {
       "type": "p",

@@ -16,6 +16,7 @@ const article: Article = {
   "asOf": "Crypto prices as of about 11:12 AM PT Nov 30, 2026 (CoinGecko); ANT late morning PT (StockAnalysis)",
   "displayTime": "Nov 30, 2026 · 11:18 AM PT",
   "publishedAt": "2026-11-30T11:18:00-08:00",
+  "updatedAt": "2026-11-30T14:35:00-08:00",
   "ogImage": "/og/did-anthropic-break-post-quantum-encryption-ml-kem-bitcoin-2026-11-30-og.png",
   "ogAlt": "CosAnalyst card: Did Anthropic break post-quantum encryption? A cracked paper-cut padlock over a lattice grid, with chips reading QUANTUM ALGORITHM REPORTED and NOT RSA, NOT BITCOIN.",
   "body": [
@@ -24,6 +25,10 @@ const article: Article = {
       "src": "/og/did-anthropic-break-post-quantum-encryption-ml-kem-bitcoin-2026-11-30.png",
       "alt": "CosAnalyst card: Did Anthropic break post-quantum encryption? A cracked paper-cut padlock over a lattice grid, with chips reading QUANTUM ALGORITHM REPORTED and NOT RSA, NOT BITCOIN.",
       "caption": "Anthropic is reported to be preparing research on a quantum attack on ML-KEM, the lattice-based post-quantum encryption standard. Reports from the Guardian, Reuters and WIRED, Nov. 30, 2026 · NOT ADVICE"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Nov. 30, 2026, 2:35 PM PT: Anthropic still had not posted the paper or any statement on its newsroom as of about 2:20 PM PT, but the picture is clearer, and calmer. NPR, citing three independent researchers who reviewed an unpublished Anthropic paper, reports the attack is real in theory but \"completely impractical\": it would need a quantum computer with at least 2 to the 1,000th power qubits, a machine that would require more atoms than exist in the observable universe. Those researchers say it affects only lattice-based encryption, not RSA, and that a relatively simple change to lattice-based methods could protect against it; one told NPR, \"This is not a concern right now\" ([NPR](https://www.npr.org/2026/11/30/nx-s1-6058206/anthropic-ai-lattice-advanced-encryption)). NBC News, also citing three people familiar with the matter, calls it a theoretical attack on encryption designed to resist quantum computers and says Anthropic briefed a group of experts on it earlier this month ([NBC News](https://www.nbcnews.com/tech/security/anthropic-discovers-theoretical-attack-post-quantum-encryption-sources-rcna612068)). The Guardian's explainer says the breakthrough does not appear to pose an immediate risk to encryption and data security on the internet, though ML-KEM users such as Amazon, Signal and VPN providers may need to shift strategy over time ([The Guardian](https://www.theguardian.com/technology/2026/nov/30/anthropic-encryption-algorithm-data-security-post-quantum-cryptography-claude-explainer)). Quantum computing researcher Scott Aaronson writes that Anthropic appears set to release a paper titled \"Quasi-Polynomial Quantum Algorithms for Integral Lattices and Module Lattices of Small Rank Over Power-of-Two Cyclotomic Rings,\" a title decoded from a hash posted by a briefed cryptographer and not confirmed by Anthropic ([Shtetl-Optimized](https://scottaaronson.blog/?p=10405)). Some posts online cite 2,000 or 21,000 qubits; NPR's figure is 2 to the 1,000th power. Bitcoin was about $59,005 at 2:08 PM PT, down about 0.8% in 24 hours and back above this morning's $58,250 (CoinGecko).**"
     },
     {
       "type": "stats",
@@ -46,7 +51,7 @@ const article: Article = {
         {
           "label": "Paper published?",
           "value": "Not yet",
-          "note": "No Anthropic paper or post as of about 11:15 AM PT"
+          "note": "No Anthropic paper or post as of about 2:20 PM PT"
         }
       ]
     },
