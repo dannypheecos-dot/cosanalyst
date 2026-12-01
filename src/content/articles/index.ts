@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import buffettDies1201 from "./warren-buffett-dies-what-happens-to-berkshire-hathaway-stock-brk-b-2026-12-01";
 import oilSpike1201 from "./why-are-oil-prices-up-today-israel-iran-strike-2026-12-01";
 import nvidiaStake1201 from "./is-us-government-buying-stake-in-nvidia-why-nvda-stock-is-up-2026-12-01";
 import robinhoodWeekend1130 from "./can-you-trade-stocks-on-weekends-robinhood-weekend-trading-january-2026-11-30";
@@ -106,6 +107,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  buffettDies1201,
   oilSpike1201,
   nvidiaStake1201,
   robinhoodWeekend1130,
