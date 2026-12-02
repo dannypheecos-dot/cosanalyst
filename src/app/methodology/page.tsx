@@ -28,11 +28,8 @@ export default function Page() {
         <p>
           The Cos Book, when it is populated, uses only timestamped published
           views. Bias terms are BULLISH, BEARISH, NEUTRAL, or WATCHING — never
-          BUY or SELL. {site.bookFact}.
-        </p>
-        <p>
-          Sector Selector is a Friday-close ranking. A ranking is not a
-          prophecy and not an auto-enroll into {site.newsletter}.
+          BUY or SELL. {site.bookFact}. A ranking is not a prophecy and not an
+          auto-enroll into {site.newsletter}.
         </p>
       </div>
     </section>

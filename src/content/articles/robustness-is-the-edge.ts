@@ -3,7 +3,7 @@ import type { Article } from "@/content/types";
 const article: Article = {
   slug: "robustness-is-the-edge",
   title: "Robustness Is the Edge. XLV 95 Is a Ranking, Not a Prophecy.",
-  dek: "XLV 95/100 as of Friday 28 Aug 2026 close. Same published map. Not a prophecy. Sector Selector is a research project. No Market Brief auto-enroll.",
+  dek: "XLV 95/100 as of Friday 28 Aug 2026 close. Same published map. Not a prophecy. No Market Brief auto-enroll.",
   date: "2026-08-28",
   section: "research",
   also: ["equities"],
@@ -27,7 +27,7 @@ const article: Article = {
     },
     {
       type: "p",
-      text: "Most signals fail when the regime changes. A ranking that cannot skip is a story, not a process. [Sector Selector](https://sectorselector.ai) is a CosAnalyst research project, re-cut every Friday close. Skip is a first-class state. A leader that stops leading is an exit, not a rewrite of last week’s card.",
+      text: "Most signals fail when the regime changes. A ranking that cannot skip is a story, not a process. The Friday map is re-cut every Friday close. Skip is a first-class state. A leader that stops leading is an exit, not a rewrite of last week’s card.",
     },
     {
       type: "p",
@@ -39,11 +39,11 @@ const article: Article = {
     },
     {
       type: "callout",
-      text: "XLV 95 is a ranking, not a prophecy. See the project at sectorselector.ai. This page does not enroll you in The CosAnalyst Market Brief.",
+      text: "XLV 95 is a ranking, not a prophecy. This page does not enroll you in The CosAnalyst Market Brief.",
     },
     {
       type: "p",
-      text: "Want the current Friday map? That lives on the project: [sectorselector.ai](https://sectorselector.ai). Want the publication? Stay here. The Market Brief is a separate opt-in on [Newsletter](/newsletter/) — this note does not enroll you and does not attach a capture form.",
+      text: "Want the publication? Stay here. The Market Brief is a separate opt-in on [Newsletter](/newsletter/) — this note does not enroll you and does not attach a capture form.",
     },
   ],
 };

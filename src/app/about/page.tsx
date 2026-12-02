@@ -28,9 +28,9 @@ export default function Page() {
           quotes we did not print.
         </p>
         <p>
-          Desk notes live here. Sector Selector is a research project at{" "}
-          <a href={site.sectorSelectorUrl}>sectorselector.ai</a>.{" "}
-          {site.channelAlertsLabel} is the free Telegram channel. Fox Alerts is
+          Desk notes live here. Strategy guides and practice trainers live
+          under <a href="/guides/">Guides</a>. {site.channelAlertsLabel} is the
+          free Telegram channel. Fox Alerts is
           one alert type:{" "}
           <a href={site.telegramUrl} target="_blank" rel="noopener noreferrer">
             t.me/CosAnalystSignals

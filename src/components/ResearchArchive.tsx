@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { LearnTheSetups } from "@/components/LearnTheSetups";
 import { NoteCard } from "@/components/NoteCard";
-import { SectorSelectorBanner } from "@/components/SectorSelectorBanner";
 import type { ArticleTeaser } from "@/content/articles";
 import { formatDate, sectionLabel } from "@/lib/format";
 import type { SectionId } from "@/lib/site";
@@ -70,7 +70,7 @@ export function ResearchArchive({ articles }: { articles: ArticleTeaser[] }) {
           </div>
         </div>
       </form>
-      <SectorSelectorBanner placement="archive" />
+      <LearnTheSetups />
       <div className="grid" style={{ marginTop: "1.4rem" }}>
         {filtered.map((article) => (
           <NoteCard key={article.slug} article={article} />

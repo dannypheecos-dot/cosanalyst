@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Vertical Spread Trainer, ORB Replay Trainer, Sector Selector, and Free SPY, QQQ & IWM Trade Alerts. CosAnalyst stays the publication.",
+    "Strategy guides, Vertical Spread Trainer, ORB Replay Trainer, and Free SPY, QQQ & IWM Trade Alerts. CosAnalyst stays the publication.",
   alternates: { canonical: "/projects/" },
 };
 
@@ -18,20 +18,19 @@ export default function Page() {
           <p className="kicker">Research projects</p>
           <h1>Projects</h1>
           <p>
-            {site.name} is the publication. Projects are separate desks. This
-            site does not embed Sector Selector. Config: sectorSelector is
-            false.
+            {site.name} is the publication. Projects are separate desks: the
+            strategy guides, the practice trainers, and the free Telegram
+            channel.
           </p>
         </div>
         <div className="grid">
-          <a className="card" href={site.sectorSelectorUrl}>
-            <div className="meta">Research project</div>
-            <h3>Sector Selector</h3>
+          <a className="card" href="/guides/">
+            <div className="meta">Guides</div>
+            <h3>Strategy guides</h3>
             <p>
-              Friday-close 11-sector ranking. Skip is a first-class state. XLV
-              95 is a ranking, not a prophecy. The product lives at
-              sectorselector.ai. It is not this publication and not an
-              auto-enroll into {site.newsletter}.
+              VP Scalp: a fast intraday SPY options setup, with a real worked
+              example. Gap-and-Go: the first-5-minute SPY gap setup,
+              backtested. Educational only.
             </p>
           </a>
           <article className="card project-card">

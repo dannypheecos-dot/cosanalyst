@@ -11,8 +11,6 @@ export const site = {
   channelAlertsLabel: "Free SPY, QQQ & IWM Trade Alerts",
   channelAlertsSubline:
     "Calls and puts on index ETFs. Entry, stop, two targets, 12:30 PT time exit. Every result posted publicly. Testing phase.",
-  sectorSelector: false as const,
-  sectorSelectorUrl: "https://sectorselector.ai/",
   newsletter: "The CosAnalyst Market Brief",
   tagline: "BOOK FACT · NOT A TICKET",
   bookFact: "BOOK FACT • NOT A TICKET",
@@ -34,6 +32,8 @@ export type NavChild = {
 export type NavItem = {
   href: string;
   label: string;
+  /** Plain anchor. Static files under public/ are not App Router pages. */
+  external?: boolean;
   children?: readonly NavChild[];
 };
 
@@ -45,8 +45,8 @@ export const primaryNav: readonly NavItem[] = [
     label: "Projects",
     children: [
       {
-        href: "https://sectorselector.ai/",
-        label: "Sector Selector",
+        href: "/guides/",
+        label: "Strategy guides",
         external: true,
       },
       {
@@ -67,6 +67,7 @@ export const primaryNav: readonly NavItem[] = [
       },
     ],
   },
+  { href: "/guides/", label: "Guides", external: true },
   { href: "/about/", label: "About" },
 ];
 
@@ -74,9 +75,9 @@ export const footerNav = [
   { href: "/research/", label: "Research" },
   { href: "/markets/", label: "Markets" },
   { href: "/projects/", label: "Projects" },
+  { href: "/guides/", label: "Guides", external: true },
   { href: "/spread-trainer/", label: "Vertical Spread Trainer", external: true },
   { href: "/orb-trainer/", label: "ORB Replay Trainer", external: true },
-  { href: "https://sectorselector.ai/", label: "Sector Selector", external: true },
   { href: site.telegramUrl, label: site.channelAlertsLabel, external: true },
   { href: "/about/", label: "About" },
   { href: "/methodology/", label: "Methodology" },
@@ -96,6 +97,9 @@ export const sitemapPaths = [
   "/commodities/",
   "/crypto/",
   "/projects/",
+  "/guides/",
+  "/guides/vp-scalp/",
+  "/guides/gap-and-go/",
   "/spread-trainer/",
   "/orb-trainer/",
   "/about/",

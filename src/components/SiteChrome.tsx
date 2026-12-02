@@ -99,6 +99,17 @@ export function SiteHeader() {
           {primaryNav.map((item) => {
             const current = isCurrent(pathname, item.href);
             if (!item.children) {
+              if (item.external) {
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    aria-current={current ? "page" : undefined}
+                  >
+                    {item.label}
+                  </a>
+                );
+              }
               return (
                 <Link
                   key={item.href}
@@ -194,8 +205,7 @@ export function SiteFooter() {
           </nav>
           <p>
             Desk: <a href={`mailto:${site.email}`}>{site.email}</a>.{" "}
-            {site.newsletter} is a separate opt-in. Sector Selector lives at{" "}
-            <a href={site.sectorSelectorUrl}>sectorselector.ai</a>.
+            {site.newsletter} is a separate opt-in.
           </p>
         </div>
       </div>

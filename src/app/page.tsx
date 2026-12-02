@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { LearnTheSetups } from "@/components/LearnTheSetups";
 import { NoteCard } from "@/components/NoteCard";
-import { SectorSelectorBanner } from "@/components/SectorSelectorBanner";
 import { TelegramMark } from "@/components/TelegramMark";
 import { TelegramPromo } from "@/components/TelegramPromo";
 import { publishedBookViews } from "@/content/book";
@@ -50,9 +50,9 @@ export default function HomePage() {
               <span className="value">{site.channelAlertsLabel}</span>
               <span className="sub">{site.channelAlertsSubline}</span>
             </a>
-            <a className="desk-row" href={site.sectorSelectorUrl}>
-              <span className="label">Sector research</span>
-              <span className="value">Sector Selector</span>
+            <a className="desk-row" href="/guides/">
+              <span className="label">Guides</span>
+              <span className="value">Learn the setups</span>
             </a>
             <p className="desk-foot">{site.bookFact}</p>
           </aside>
@@ -74,7 +74,7 @@ export default function HomePage() {
             <div className="lead-grid">
               <div className="lead-col">
                 <NoteCard article={toTeaser(latest)} lead />
-                <SectorSelectorBanner placement="homepage" compact />
+                <LearnTheSetups />
               </div>
               <div className="stack-cards">
                 <TelegramPromo titleId="home-telegram-promo-title" compact />
@@ -111,13 +111,14 @@ export default function HomePage() {
             </article>
             <article className="pillar">
               <p className="kicker">02</p>
-              <h3>Sector Selector</h3>
+              <h3>Learn the setups</h3>
               <p>
-                Friday-close eleven-sector ranking. Leadership and rotation — a
-                map, not a prophecy.
+                Plain guides for a fast SPY options setup and the
+                first-5-minute gap, plus trainers for debit spreads and
+                opening-range breakouts.
               </p>
-              <a className="btn btn-ghost" href={site.sectorSelectorUrl}>
-                Explore Sector Selector →
+              <a className="btn btn-ghost" href="/guides/">
+                Learn the setups →
               </a>
             </article>
             <article className="pillar">

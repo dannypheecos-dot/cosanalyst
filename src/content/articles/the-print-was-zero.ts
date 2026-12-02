@@ -187,7 +187,7 @@ const article: Article = {
     },
     {
       type: "p",
-      text: "This note first ran as a desk card on Sector Selector and on X. [CosAnalyst.com](/articles/the-print-was-zero/) is the publication home going forward. Prior copies: [sectorselector.ai/research/the-print-was-zero.html](https://sectorselector.ai/research/the-print-was-zero.html) · [X status 2094544273605906659](https://x.com/CosAnalyst/status/2094544273605906659).",
+      text: "This note first ran as a desk card and on X. [CosAnalyst.com](/articles/the-print-was-zero/) is the publication home going forward. Prior copy: [X status 2094544273605906659](https://x.com/CosAnalyst/status/2094544273605906659).",
     },
   ],
 };

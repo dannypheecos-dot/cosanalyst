@@ -9,7 +9,7 @@ This repo is the static-export publication for [cosanalyst.com](https://cosanaly
 ## Desk rules
 
 - CosAnalyst is one word. Fox mark. Charcoal / mint.
-- Sector Selector is a research project card only: [sectorselector.ai](https://sectorselector.ai). `sectorSelector: false`.
+- Strategy guides are static files under `public/guides/` (`/guides/`, `/guides/vp-scalp/`, `/guides/gap-and-go/`). Practice trainers stay at `/spread-trainer/` and `/orb-trainer/`.
 - Newsletter is **The CosAnalyst Market Brief**. Desk: desk@cosanalyst.com. No auto-enroll.
 - Public copy says **GEX snapshot**, never a vendor brand.
 - Do not invent GEX, CMT, or FedWatch. Do not print G-D+.

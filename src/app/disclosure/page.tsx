@@ -26,10 +26,7 @@ export default function Page() {
           derivative. Past prints are not a track record. We do not advertise
           audited results, AUM, or institutional adoption we do not have.
         </p>
-        <p>
-          Sector Selector is a research project, not a signal service.{" "}
-          {site.newsletter} is a separate opt-in.
-        </p>
+        <p>{site.newsletter} is a separate opt-in.</p>
         <p>
           <strong>{site.bookFact}</strong>
         </p>

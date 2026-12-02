@@ -39,7 +39,7 @@ const article: Article = {
     { type: "h2", text: "What the Friday sector board actually says" },
     {
       type: "p",
-      text: "Source: [Sector Selector](https://sectorselector.ai/) board.json, stamped **Friday 18 Sep 2026 close**. Price-only methodology (excess vs $SPY + distance to the 50-day). Same method as the prior Friday lock. Sector Selector is a CosAnalyst Research Project.",
+      text: "Source: Friday sector board, stamped **Friday 18 Sep 2026 close**. Price-only methodology (excess vs $SPY + distance to the 50-day). Same method as the prior Friday lock.",
     },
     {
       type: "table",
@@ -202,7 +202,7 @@ const article: Article = {
     {
       type: "list",
       items: [
-        "sectorselector.ai/board.json (Friday 18 Sep 2026 close) — [sectorselector.ai](https://sectorselector.ai/)",
+        "Friday 18 Sep 2026 close sector board.",
         "TradingView VegasAgent AMEX:XLE (close 64.31; 1M high 66.17)",
         "Cos Week 2 grade post (Sat Sep 19) — [x.com/CosAnalyst/status/2101460810182594914](https://x.com/CosAnalyst/status/2101460810182594914)",
         "Oil cashtag **$WTI**. Public copy says GEX, never a vendor brand. No invented Monday OPRA premium. No live tickets.",

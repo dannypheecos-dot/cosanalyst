@@ -5,7 +5,7 @@ import { FollowShare } from "@/components/FollowShare";
 import { ShareRow } from "@/components/ShareRow";
 import { BreadcrumbJsonLd, FaqPageJsonLd, ImageObjectsJsonLd, NewsArticleJsonLd } from "@/components/JsonLd";
 import { JoinTelegram } from "@/components/SiteChrome";
-import { SectorSelectorModule } from "@/components/SectorSelectorModule";
+import { LearnTheSetups } from "@/components/LearnTheSetups";
 import { TelegramPromo } from "@/components/TelegramPromo";
 import { articles, getArticle, isSectorRelevant } from "@/content/articles";
 import type { Block } from "@/content/types";
@@ -138,7 +138,7 @@ export default async function ArticlePage({ params }: Props) {
         </aside>
         <div className="article-body">
           <ArticleBlocks article={article} skipFirstFigure={Boolean(figure)} />
-          {isSectorRelevant(article.slug) ? <SectorSelectorModule /> : null}
+          {isSectorRelevant(article.slug) ? <LearnTheSetups /> : null}
           <div className="article-end">
             <ShareRow title={article.title} path={path} />
             <FollowShare title={article.title} path={path} />
