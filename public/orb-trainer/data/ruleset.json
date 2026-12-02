@@ -1,0 +1,394 @@
+{
+ "id": "orb15-edge-v1",
+ "updated": "2026-11-30",
+ "source": "SPY 5-minute backtest, 169 sessions, Mar 31–Nov 30, 2026 (four market windows).",
+ "caveat": "Small edge, measured in SPY points per trade before fees and slippage, on one backtest whose market windows were picked after the fact. It isn't a promise, and the trainer runs on 1-minute bars with an 11:00 ET exit, so results here won't match the study exactly.",
+ "anchorMinutes": 15,
+ "lastEntry": "10:50",
+ "hardExit": "11:00",
+ "minPauses": 3,
+ "maxPauses": 6,
+ "threeBarCap": 2,
+ "rFloorPctOfRange": 0.1,
+ "setups": [
+  {
+   "k": "mid_side_10",
+   "role": "edge",
+   "engine": "mid_side_at",
+   "at": "10:00",
+   "variant": "trade",
+   "name": "10:00 mid-side",
+   "stop": {
+    "mode": "close",
+    "level": "mid"
+   },
+   "target": "orh_orl",
+   "pastBuffer": {
+    "SPY": 0.5,
+    "SPX": 5.0
+   },
+   "stats": {
+    "n": 118,
+    "win": 77,
+    "exp": 0.19,
+    "pf": 2.12,
+    "t": 2.8
+   },
+   "card": {
+    "trigger": "The 1-minute candle that closes at 10:00 ET. Price above the mid means long, below the mid means short.",
+    "entry": "That 10:00 close.",
+    "stop": "The first 1-minute <b>close</b> back through the mid. A wick through the mid doesn't stop you out.",
+    "target": "ORH for a long, ORL for a short. If price is already past that level but by less than 0.50 SPY (5 SPX), the target moves 0.50 (5) further out.",
+    "skip": "Sit out when price is already more than 0.50 SPY (5 SPX) past the target at 10:00. That happened on 51 of the 169 test days. The trainer pauses on those days too, and the right answer is Skip.",
+    "d": {
+     "path": [
+      [
+       8,
+       70
+      ],
+      [
+       30,
+       56
+      ],
+      [
+       50,
+       62
+      ],
+      [
+       70,
+       52
+      ],
+      [
+       90,
+       50
+      ],
+      [
+       112,
+       44
+      ],
+      [
+       136,
+       38
+      ]
+     ],
+     "entry": [
+      90,
+      50
+     ],
+     "stop": 65,
+     "target": 38,
+     "vline": 90
+    }
+   }
+  },
+  {
+   "k": "mid_side_10_past",
+   "role": "sit",
+   "engine": "mid_side_at",
+   "at": "10:00",
+   "variant": "past",
+   "name": "10:00 mid-side, already past target",
+   "stop": {
+    "mode": "close",
+    "level": "mid"
+   },
+   "target": "none",
+   "pastBuffer": {
+    "SPY": 0.5,
+    "SPX": 5.0
+   },
+   "stats": null,
+   "why": "At 10:00, price was already more than 0.50 SPY (5 SPX) past the target. The rule says sit out, because the easy part of the move is gone.",
+   "always": true
+  },
+  {
+   "k": "bb_long",
+   "role": "edge",
+   "engine": "signal",
+   "signal": "break_back",
+   "side": "long",
+   "name": "Long break-back",
+   "stop": {
+    "mode": "close",
+    "level": "orl"
+   },
+   "target": "mid",
+   "stats": {
+    "n": 64,
+    "win": 59,
+    "exp": 0.21,
+    "pf": 1.89,
+    "t": 2.0
+   },
+   "card": {
+    "trigger": "Price has closed below the ORL, and then a 1-minute candle closes back above the ORL.",
+    "entry": "The close of that candle, buying back into the range.",
+    "stop": "A 1-minute <b>close</b> back below the ORL.",
+    "target": "The mid.",
+    "skip": "Only the long side counts. The short break-back (a failed ORH break) tested flat, so sit it out. Most of this rule's edge came in choppy markets, and it was barely positive in Sep–Oct.",
+    "d": {
+     "path": [
+      [
+       8,
+       70
+      ],
+      [
+       28,
+       84
+      ],
+      [
+       46,
+       98
+      ],
+      [
+       62,
+       100
+      ],
+      [
+       78,
+       90
+      ],
+      [
+       100,
+       78
+      ],
+      [
+       128,
+       66
+      ]
+     ],
+     "entry": [
+      78,
+      90
+     ],
+     "stop": 92,
+     "target": 65
+    }
+   }
+  },
+  {
+   "k": "bb_short",
+   "role": "sit",
+   "engine": "signal",
+   "signal": "break_back",
+   "side": "short",
+   "plan": "legacy",
+   "name": "Short break-back",
+   "stats": {
+    "n": 87,
+    "win": 47,
+    "exp": 0.02,
+    "pf": 1.06,
+    "t": 0.2
+   },
+   "why": "The short version of the break-back tested flat: +0.02 pts/trade over 87 trades (t=0.2). Only the long break-back is a rule."
+  },
+  {
+   "k": "mid_reject_short",
+   "role": "sit",
+   "engine": "signal",
+   "signal": "mid_reject",
+   "side": "short",
+   "plan": "legacy",
+   "name": "Mid rejection short",
+   "stats": {
+    "n": 163,
+    "win": 39,
+    "exp": -0.16,
+    "pf": 0.6,
+    "t": -2.4
+   },
+   "why": "Mid rejection short lost money in the test: −0.16 pts/trade over 163 trades."
+  },
+  {
+   "k": "mid_reject_long",
+   "role": "sit",
+   "engine": "signal",
+   "signal": "mid_reject",
+   "side": "long",
+   "plan": "legacy",
+   "name": "Mid rejection long",
+   "stats": {
+    "n": 167,
+    "win": 47,
+    "exp": -0.01,
+    "pf": 0.97,
+    "t": -0.1
+   },
+   "why": "Mid rejection long tested flat: −0.01 pts/trade over 167 trades."
+  },
+  {
+   "k": "mid_break_long",
+   "role": "sit",
+   "engine": "signal",
+   "signal": "mid_break",
+   "side": "long",
+   "plan": "legacy",
+   "name": "Mid break long",
+   "stats": {
+    "n": 307,
+    "win": 46,
+    "exp": 0.02,
+    "pf": 1.05,
+    "t": 0.3
+   },
+   "why": "Mid break long was noise in the test: +0.02 pts/trade over 307 trades (t=0.3)."
+  },
+  {
+   "k": "mid_break_short",
+   "role": "sit",
+   "engine": "signal",
+   "signal": "mid_break",
+   "side": "short",
+   "plan": "legacy",
+   "name": "Mid break short",
+   "stats": {
+    "n": 300,
+    "win": 44,
+    "exp": -0.04,
+    "pf": 0.86,
+    "t": -1.0
+   },
+   "why": "Mid break short lost slightly in the test: −0.04 pts/trade over 300 trades."
+  },
+  {
+   "k": "rscalp_short",
+   "role": "sit",
+   "engine": "signal",
+   "signal": "rscalp",
+   "side": "short",
+   "plan": "legacy",
+   "name": "R-scalp short",
+   "stats": {
+    "n": 105,
+    "win": 32,
+    "exp": -0.11,
+    "pf": 0.39,
+    "t": -3.7
+   },
+   "why": "R-scalp short lost money in the test: −0.11 pts/trade over 105 trades."
+  },
+  {
+   "k": "rscalp_long",
+   "role": "sit",
+   "engine": "signal",
+   "signal": "rscalp",
+   "side": "long",
+   "plan": "legacy",
+   "name": "R-scalp long",
+   "stats": {
+    "n": 111,
+    "win": 40,
+    "exp": -0.05,
+    "pf": 0.68,
+    "t": -1.6
+   },
+   "why": "R-scalp long lost money in the test: −0.05 pts/trade over 111 trades."
+  },
+  {
+   "k": "or_break_long",
+   "role": "sit",
+   "engine": "signal",
+   "signal": "or_break",
+   "side": "long",
+   "plan": "legacy",
+   "name": "ORH break (chasing)",
+   "stats": {
+    "n": 259,
+    "win": 29,
+    "exp": -0.04,
+    "pf": 0.61,
+    "t": -3.3
+   },
+   "why": "Chasing a break of the range high lost money in the test: −0.04 pts/trade over 259 trades."
+  },
+  {
+   "k": "or_break_short",
+   "role": "sit",
+   "engine": "signal",
+   "signal": "or_break",
+   "side": "short",
+   "plan": "legacy",
+   "name": "ORL break (chasing)",
+   "stats": {
+    "n": 240,
+    "win": 28,
+    "exp": -0.05,
+    "pf": 0.56,
+    "t": -3.6
+   },
+   "why": "Chasing a break of the range low lost money in the test: −0.05 pts/trade over 240 trades."
+  },
+  {
+   "k": "bnr_long",
+   "role": "sit",
+   "engine": "signal",
+   "signal": "bnr",
+   "side": "long",
+   "plan": "legacy",
+   "name": "BNR long",
+   "stats": {
+    "n": 95,
+    "win": 34,
+    "exp": -0.04,
+    "pf": 0.63,
+    "t": -1.8
+   },
+   "why": "Break and retest long lost money in the test: −0.04 pts/trade over 95 trades."
+  },
+  {
+   "k": "bnr_short",
+   "role": "sit",
+   "engine": "signal",
+   "signal": "bnr",
+   "side": "short",
+   "plan": "legacy",
+   "name": "BNR short",
+   "stats": {
+    "n": 59,
+    "win": 36,
+    "exp": -0.03,
+    "pf": 0.73,
+    "t": -1.0
+   },
+   "why": "Break and retest short lost money in the test: −0.03 pts/trade over 59 trades."
+  },
+  {
+   "k": "three_bar_long",
+   "role": "sit",
+   "engine": "signal",
+   "signal": "three_bar",
+   "side": "long",
+   "plan": "legacy",
+   "name": "Three-bar long",
+   "stats": {
+    "n": 911,
+    "win": 34,
+    "exp": -0.09,
+    "pf": 0.72,
+    "t": -3.2
+   },
+   "why": "Three-bar long, held for the next range level, lost money in the test: −0.09 pts/trade over 911 trades.",
+   "nearLevel": true
+  },
+  {
+   "k": "three_bar_short",
+   "role": "sit",
+   "engine": "signal",
+   "signal": "three_bar",
+   "side": "short",
+   "plan": "legacy",
+   "name": "Three-bar short",
+   "stats": {
+    "n": 1003,
+    "win": 37,
+    "exp": 0.01,
+    "pf": 1.02,
+    "t": 0.3
+   },
+   "why": "Three-bar short tested flat: +0.01 pts/trade over 1,003 trades. Firing often isn't a reason to take it.",
+   "nearLevel": true
+  }
+ ],
+ "replayNote": "In this trainer's own 2016–2026 one-minute replays, both rules come out close to flat, so treat them as the best we've found, not a sure thing."
+}

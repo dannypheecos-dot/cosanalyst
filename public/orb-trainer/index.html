@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ORB Replay Trainer · CosAnalyst</title>
+<meta name="description" content="Practice the opening-range playbook on real past SPY and SPX mornings. The replay pauses at each decision point. Call long, short or skip, set your stop, and see how it played out in R.">
+<link rel="canonical" href="https://cosanalyst.com/orb-trainer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CosAnalyst">
+<meta property="og:title" content="ORB Replay Trainer: practice before real money">
+<meta property="og:description" content="Real SPY and SPX opening ranges, replayed bar by bar. Pause at each setup, make the call, get graded in R.">
+<meta property="og:url" content="https://cosanalyst.com/orb-trainer/">
+<meta property="og:image" content="https://cosanalyst.com/orb-trainer/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ORB Replay Trainer: a one-minute chart with the opening range high, mid and low drawn, and a Long / Short / Skip prompt">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CosAnalyst">
+<meta name="twitter:title" content="ORB Replay Trainer: practice before real money">
+<meta name="twitter:description" content="Real SPY and SPX opening ranges, replayed bar by bar. Make the call, get graded in R.">
+<meta name="twitter:image" content="https://cosanalyst.com/orb-trainer/og-image.png">
+<meta name="theme-color" content="#F5EFE3">
+<link rel="icon" href="assets/fox-mark.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#trainer">Skip to the trainer</a>
+<header class="top">
+  <a class="brand" href="https://cosanalyst.com/"><img src="assets/fox-mark.png" alt="" width="28" height="28"> CosAnalyst</a>
+  <span class="tag">Practice mode · no money at risk</span>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="kicker">ORB Replay Trainer</p>
+    <h1>Make the call before the market does.</h1>
+    <p class="lede">You get a random real morning with the date hidden. The 15-minute opening range forms, and the replay stops whenever a setup fires. Only <b>2 rules</b> earned a "take it" in our backtest. Everything else is practice at <b>sitting out</b>. Call <b>long</b>, <b>short</b> or <b>skip</b>, set your stop, and watch what happened. Every trade is graded in R.</p>
+    <div class="hero-cta"><button class="btn primary" type="button" data-random="">🎲 Random day</button><button class="btn" type="button" data-open-cal="">📅 Pick a date</button><button class="btn ghost" type="button" data-open-rules="">Study the rules</button></div>
+    <p class="small modes">Random hides the date until the end. Pick a date to replay a specific real morning, with the date shown up front.</p>
+    <p class="studynote"><b>Study the Rules tab first.</b> Take the 2 rules (10:00 mid-side, long break-back) and skip the rest.</p>
+  </section>
+
+  <section id="trainer" class="trainer" aria-label="Replay trainer">
+    <div class="bar-top">
+      <div class="session">
+        <span id="sym" class="pill">SPY · date hidden</span>
+        <span id="clock" class="clock">--:-- ET</span>
+        <span id="bias" class="pill quiet">Range forming</span>
+      </div>
+      <label class="pool">Pool
+        <select id="pool">
+          <option value="deep" selected>SPY: 10 years (2016–2026)</option>
+          <option value="spx">SPX: recent sessions</option>
+          <option value="all">SPY + SPX mix</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="tbody">
+    <div class="stage">
+    <div class="chart-wrap">
+      <div id="chart" class="chart" role="img" aria-label="Replay chart"></div>
+      <div id="toast" class="toast" hidden></div>
+      <div id="loading" class="loading">Loading a random morning…</div>
+    </div>
+
+    <div class="controls" role="group" aria-label="Replay controls">
+      <button id="btnPlay" class="btn primary" type="button">▶ Play</button>
+      <button id="btnStep" class="btn" type="button" title="Step one bar">Step +1</button>
+      <label class="speed">Speed <input id="speed" type="range" min="1" max="10" step="1" value="3" aria-label="Replay speed"><output id="speedOut">3×</output></label>
+      <button id="btnRules" class="btn ghost" type="button" data-open-rules="">Rules</button>
+      <button id="btnNew" class="btn ghost" type="button" data-random="">Random day</button>
+      <button id="btnCal" class="btn ghost" type="button" data-open-cal="">Pick date</button>
+    </div>
+    </div>
+
+    <div id="panel" class="panel" aria-live="polite">
+      <div id="pIdle" class="pbody">
+        <h2>How a rep works</h2>
+        <ol class="steps">
+          <li>Press <b>Play</b>. The first 15 minutes (9:30–9:45 ET) build the opening range. Once it locks, we draw the <b>ORH</b>, <b>mid</b> and <b>ORL</b>.</li>
+          <li>When a setup fires, the replay pauses. Is it one of the <b>2 rules</b>? Take it in the rule's direction. Anything else, <b>Skip</b>.</li>
+          <li>Take the default stop, or drag the red line (or tap the chart) to move it. Then confirm.</li>
+          <li>The replay runs forward until your stop, your target or the <b>11:00 ET hard exit</b>, then shows the right read, the backtest number behind it and what happened.</li>
+        </ol>
+        <p class="hint"><b>Timeframe:</b> The opening range comes from the first 15 minutes (9:30–9:45 ET). The replay runs on 1-minute candles. After 9:45, every setup and entry is judged on 1-minute closes. The 2 rules use close-based stops (out on the first 1-minute close beyond the line). Sit-out setups use touch stops, and targets count as hit when a 1-minute candle touches them. All trades must be out by the 11:00 ET hard exit.</p>
+        <p class="studynote"><b>Study the <a href="#rules" data-open-rules="">Rules tab</a> first.</b> Take the 2 rules, skip the rest.</p>
+      </div>
+
+      <div id="pDecide" class="pbody" hidden>
+        <p class="kicker" id="dTime">Decision point</p>
+        <h2>Something just triggered. Is it one of the 2 rules, or one to sit out?</h2>
+        <div class="choices">
+          <button class="btn long" data-side="long" type="button">Long</button>
+          <button class="btn short" data-side="short" type="button">Short</button>
+          <button class="btn" data-side="skip" type="button">Skip</button>
+        </div>
+        <p class="hint">Entry is this bar's close: <b id="dEntry">–</b>. Range: ORH <span id="dOrh">–</span> · mid <span id="dMid">–</span> · ORL <span id="dOrl">–</span></p>
+      </div>
+
+      <div id="pStop" class="pbody" hidden>
+        <p class="kicker"><span id="sSide">Long</span> from <span id="sEntry">–</span></p>
+        <h2>Set your stop</h2>
+        <div class="stoprow">
+          <button class="btn nudge" data-nudge="-1" type="button" aria-label="Move stop down">−</button>
+          <input id="stopIn" type="number" inputmode="decimal" step="0.25" aria-label="Stop price">
+          <button class="btn nudge" data-nudge="1" type="button" aria-label="Move stop up">+</button>
+          <button id="stopDefault" class="btn ghost" type="button">Use default</button>
+        </div>
+        <p class="hint" id="stopInfo">–</p>
+        <p class="hint small" id="stopSrc"></p>
+        <div class="choices">
+          <button id="btnConfirm" class="btn primary" type="button">Confirm trade</button>
+          <button id="btnBack" class="btn ghost" type="button">Back</button>
+        </div>
+      </div>
+
+      <div id="pResult" class="pbody" hidden>
+        <div class="result-head"><span id="rBadge" class="rbadge">+0.0R</span><div><p class="kicker" id="rKind">Result</p><h2 id="rTitle">–</h2></div></div>
+        <p id="rRead" class="read"></p>
+        <div class="rule"><div class="rule-h"><h3 id="rSetup">Setup</h3><a href="#rules" id="rSee" class="see">See full rule →</a></div><ul id="rSum" class="rsum"></ul></div>
+        <button id="btnContinue" class="btn primary" type="button">Continue replay</button>
+      </div>
+
+      <div id="pDone" class="pbody" hidden>
+        <p class="kicker">Session over</p>
+        <h2 id="doneTitle">This was SPY on …</h2>
+        <div id="doneList" class="donelist"></div>
+        <div class="choices"><button id="btnNext" class="btn primary" type="button">Next random day</button><button class="btn" type="button" data-open-cal="">Pick a date</button></div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="Your stats">
+    <div class="stats-head">
+      <h2>Your practice record</h2>
+      <div id="badge" class="badge locked" title="">Ready for real money: locked</div>
+    </div>
+    <div class="grid">
+      <div class="stat"><span id="stReps">0</span><small>graded reps</small></div>
+      <div class="stat"><span id="stAcc">–</span><small>accuracy (right read)</small></div>
+      <div class="stat"><span id="stWin">–</span><small>win rate (trades taken)</small></div>
+      <div class="stat"><span id="stAvgR">–</span><small>average R per trade</small></div>
+      <div class="stat"><span id="stStreak">0</span><small>streak · best <b id="stBest">0</b></small></div>
+      <div class="stat"><span id="stMissed">0</span><small>missed rule trades (skipped one of the 2 rules)</small></div>
+    </div>
+    <p class="small" id="badgeRule"></p>
+    <div class="table-wrap"><table class="setups"><thead><tr><th>Setup</th><th>Reps</th><th>Right read</th><th>Missed</th></tr></thead><tbody id="stSetups"></tbody></table></div>
+    <button id="btnReset" class="btn ghost small" type="button">Reset my stats</button>
+  </section>
+
+  <section class="notes">
+    <div class="note">
+      <h2>Options view</h2>
+      <p>When you trade this playbook live with 0DTE options, the plan is one strike <b>$1 out of the money</b>: calls on a long read, puts on a short read. <b>Every contract closes by 11:00 AM ET</b>, win or lose. That's why the trainer's hard exit is 11:00 ET.</p>
+      <p>The trainer grades in index points and R (your result divided by the risk to your stop), not dollars. Option premium moves with time decay and volatility, so the same R can be worth more or less in dollars from one day to the next. Learn the read first. Start live with one small contract and only money you can afford to lose.</p>
+    </div>
+    <div class="note">
+      <h2>The levels</h2>
+      <p><b>ORH / ORL</b> are the high and low of the first 15-minute candle (9:30–9:45 ET), wicks included. The <b>mid</b> is the dead center. A close above the mid is a bullish bias, and a close below it is bearish. A close outside the range means a trend. The range resets every morning.</p>
+      <p>Stops marked <b>trainer default</b> are a teaching placeholder (the other side of the mid, or the trigger candle's extreme). Setups with a stated rule use it: back inside the range for breakouts, and beyond the pause candle for three-bars.</p>
+    </div>
+  </section>
+
+  <section class="disclaimer">
+    <p><b>Educational simulator only.</b> Not investment advice and not a recommendation to buy or sell any security. Replays use historical prices and simple fill assumptions: entry on the signal bar's close, and the stop is assumed to hit first when stop and target share a bar. Past results, real or simulated, do not guarantee future results. Options trading carries substantial risk, including losing your whole premium. No setup wins every time. Use this trainer to learn the rules, not to predict outcomes.</p>
+  </section>
+
+  <section class="share" aria-label="Share">
+    <h2>Share the trainer</h2>
+    <div class="share-row">
+      <a class="sbtn" id="shX" target="_blank" rel="noopener">X</a>
+      <a class="sbtn" id="shTg" target="_blank" rel="noopener">Telegram</a>
+      <a class="sbtn" id="shFb" target="_blank" rel="noopener">Facebook</a>
+      <a class="sbtn" id="shRd" target="_blank" rel="noopener">Reddit</a>
+      <a class="sbtn" id="shSms">SMS</a>
+      <button class="sbtn" id="shCopy" type="button">Copy link</button>
+      <button class="sbtn" id="shNative" type="button" hidden>Share…</button>
+    </div>
+  </section>
+</main>
+<footer class="foot">© CosAnalyst · Practice tool.</footer>
+<script src="vendor/lightweight-charts.standalone.production.js"></script>
+<dialog id="rulesDlg" class="rules-dlg" aria-labelledby="rulesTitle">
+  <div class="rd-head"><div><p class="kicker">ORB playbook</p><h2 id="rulesTitle">Rules</h2></div><button id="rulesClose" class="btn ghost" type="button" aria-label="Close rules">Close ✕</button></div>
+  <p class="small rd-intro">Two rules to take, then the setups to sit out, with the backtest numbers behind each. Educational only: no setup wins every time.</p>
+  <div id="rulesBody" class="rd-body"></div>
+</dialog>
+<dialog id="calDlg" class="rules-dlg cal-dlg" aria-labelledby="calTitle">
+  <div class="rd-head"><div><p class="kicker">Replay a real morning</p><h2 id="calTitle">Pick a date</h2></div><button id="calClose" class="btn ghost" type="button" aria-label="Close date picker">Close ✕</button></div>
+  <div class="cal-body">
+    <div id="calTabs" class="cal-tabs" role="tablist">
+      <button type="button" role="tab" data-pool="deep" class="on" aria-selected="true">SPY · 2016–2026</button>
+      <button type="button" role="tab" data-pool="spx" aria-selected="false">SPX · recent</button>
+    </div>
+    <div class="cal-nav">
+      <button id="calPrev" class="btn ghost nudge" type="button" aria-label="Previous month with data">‹</button>
+      <select id="calMonth" aria-label="Month"></select>
+      <select id="calYear" aria-label="Year"></select>
+      <button id="calNext" class="btn ghost nudge" type="button" aria-label="Next month with data">›</button>
+    </div>
+    <div id="calGrid" class="cal-grid"></div>
+    <p id="calInfo" class="small"></p>
+    <p class="small">Gray dates have no replay: market holidays, half days, days outside the pool, or mornings with fewer than 3 setups. The SPY pool is a sample of about 100 real SPY days a year.</p>
+  </div>
+</dialog>
+<script src="calendar.js"></script>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

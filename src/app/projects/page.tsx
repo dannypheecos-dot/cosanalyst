@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Sector Selector and Free SPY, QQQ & IWM Trade Alerts. CosAnalyst stays the publication.",
+    "Vertical Spread Trainer, ORB Replay Trainer, Sector Selector, and Free SPY, QQQ & IWM Trade Alerts. CosAnalyst stays the publication.",
   alternates: { canonical: "/projects/" },
 };
 
@@ -60,6 +60,24 @@ export default function Page() {
               </a>
             </div>
           </article>
+          <a className="card" href="/spread-trainer/">
+            <div className="meta">Practice tool</div>
+            <h3>Vertical Spread Trainer</h3>
+            <p>
+              Debit and credit verticals on SPY, XSP, and SPX. Twenty random
+              setups on max risk, max reward, breakeven, and the line in the
+              sand. Practice only. No money at risk.
+            </p>
+          </a>
+          <a className="card" href="/orb-trainer/">
+            <div className="meta">Practice tool</div>
+            <h3>ORB Replay Trainer</h3>
+            <p>
+              Opening-range replays of real SPY and SPX mornings. Call long,
+              short, or skip, then see the result in R. Practice only. No
+              money at risk.
+            </p>
+          </a>
           <div className="card" aria-label="Future desks">
             <div className="meta">Future desks</div>
             <h3>More when they are public</h3>

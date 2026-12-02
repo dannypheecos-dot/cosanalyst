@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vertical Spread Trainer · CosAnalyst</title>
+<meta name="description" content="Learn debit and credit vertical spreads on SPY, XSP and SPX. Random setups quiz you on max risk, max reward, breakeven, risk to reward and the line in the sand, with a payoff diagram for every answer.">
+<link rel="canonical" href="https://cosanalyst.com/spread-trainer/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CosAnalyst">
+<meta property="og:title" content="Vertical Spread Trainer: know your line in the sand">
+<meta property="og:description" content="Debits, credits, breakevens and risk to reward on SPY, XSP and SPX. Twenty random setups, instant worked answers.">
+<meta property="og:url" content="https://cosanalyst.com/spread-trainer/">
+<meta property="og:image" content="https://cosanalyst.com/spread-trainer/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Vertical Spread Trainer: a payoff diagram with the full win zone, full loss zone, breakeven and the line in the sand">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@CosAnalyst">
+<meta name="twitter:title" content="Vertical Spread Trainer: know your line in the sand">
+<meta name="twitter:description" content="Debits, credits, breakevens and risk to reward on SPY, XSP and SPX.">
+<meta name="twitter:image" content="https://cosanalyst.com/spread-trainer/og-image.png">
+<meta name="theme-color" content="#F5EFE3">
+<link rel="icon" href="assets/fox-mark.png" type="image/png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#trainer">Skip to the quiz</a>
+<header class="top">
+  <a class="brand" href="https://cosanalyst.com/"><img src="assets/fox-mark.png" alt="" width="28" height="28"> CosAnalyst</a>
+  <span class="tag">Practice mode · no money at risk</span>
+</header>
+<main>
+  <section class="hero">
+    <p class="kicker">Vertical Spread Trainer</p>
+    <h1>Know your line in the sand before you click buy.</h1>
+    <p class="lede">Four spreads, two ways to get paid. Read the short lesson, then take 20 random SPY, XSP and SPX setups. Each one asks a single thing: max risk, max reward, breakeven, risk to reward, or whether price is already on the winning side. Every answer comes with a worked explanation and the payoff diagram.</p>
+    <div class="hero-cta"><button class="btn primary" type="button" id="btnStart">Start a 20-question round</button><a class="btn ghost" href="#learn">Read the lesson first</a></div>
+  </section>
+
+  <section id="learn" class="learn">
+    <h2>The lesson, in two minutes</h2>
+    <div class="note">
+      <p>A vertical spread is two options of the same type and expiry: you <b>buy one strike and sell another</b>. The leg nearer the money decides everything. Buy it and you <b>pay a debit</b>. Sell it and you <b>collect a credit</b>. All prices are per share, and one contract = ×100.</p>
+      <div class="formulas">
+        <div><h3>Debit (you pay)</h3><ul><li>Max loss = the debit</li><li>Max profit = width − debit</li><li>Breakeven = long strike ± debit (+ for calls, − for puts)</li><li><b>Line in the sand = breakeven.</b> Price has to get past it just to get your money back.</li></ul></div>
+        <div><h3>Credit (you collect)</h3><ul><li>Max profit = the credit</li><li>Max loss = width − credit</li><li>Breakeven = short strike ∓ credit (− for puts, + for calls)</li><li><b>Line in the sand = short strike.</b> Stay on the right side of it and you keep all of the credit.</li></ul></div>
+      </div>
+      <p><b>Zones at expiry.</b> <span class="zw">Full win</span> is past the short strike in your direction. <span class="zl">Full loss</span> is past the long strike the other way. Between the strikes you get a partial result, and breakeven sits inside that gap.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Bull call spread <span class="pill bull">bullish · debit</span></h3><p>Buy the lower call, sell a higher call. You need SPY to <b>rise</b> past breakeven.</p><div id="ex0"></div></div>
+      <div class="card"><h3>Bear put spread <span class="pill bear">bearish · debit</span></h3><p>Buy the higher put, sell a lower put. You need SPY to <b>fall</b> past breakeven.</p><div id="ex1"></div></div>
+      <div class="card"><h3>Bull put spread <span class="pill bull">bullish · credit</span></h3><p>Sell the higher put, buy a lower put. You need SPY to <b>stay above</b> the short put.</p><div id="ex2"></div></div>
+      <div class="card"><h3>Bear call spread <span class="pill bear">bearish · credit</span></h3><p>Sell the lower call, buy a higher call. You need SPY to <b>stay below</b> the short call.</p><div id="ex3"></div></div>
+    </div>
+    <div class="note two">
+      <div><h3>Debit early, credit late</h3><p>A <b>debit spread</b> bought early in the session needs price to move toward the target, and the risk is capped at what you paid. A <b>credit spread</b> sold late in the day only needs price to stay away from the short strike into the close, so time decay works for it. These are typical patterns, not a rule for every day.</p></div>
+      <div><h3>SPY vs XSP vs SPX</h3><p><b>SPY</b> options are on the ETF. They have $1 strikes, are American style (early assignment is possible) and settle in shares. <b>SPX</b> and <b>XSP</b> are cash-settled European index options, so there's no early assignment. <b>XSP is 1/10 of SPX</b>, with 1-point strikes and penny prices. SPX uses 5-point strikes and wider spreads. All three use the ×100 multiplier, so a 10-wide SPX spread risks the same dollars as ten 1-wide XSP spreads.</p></div>
+    </div>
+  </section>
+
+  <section id="trainer" class="trainer" aria-label="Quiz">
+    <div class="bar-top">
+      <div class="stats"><span>Score <b id="stScore">0/0</b></span><span>Streak <b id="stStreak">0</b></span><span>Best <b id="stBest">0</b></span><span>All-time <b id="stAll">—</b></span></div>
+      <label class="pool">Symbol <select id="symSel"><option value="MIX" selected>Mixed</option><option value="SPY">SPY</option><option value="XSP">XSP</option><option value="SPX">SPX</option></select></label>
+    </div>
+    <div id="quiz">
+      <div class="qhead"><span id="qnum" class="pill">Question 1 of 20</span><span id="qsym" class="pill quiet">SPY</span><span id="qtopic" class="pill quiet"></span></div>
+      <div id="setup"></div>
+      <div id="diagram" class="diagram"></div>
+      <p id="dgnote" class="small"></p>
+      <h2 id="prompt" class="prompt"></h2>
+      <div id="choices" class="choices"></div>
+      <div id="feedback" class="feedback" hidden aria-live="polite"><p class="fbh" id="fbHead"></p><div id="fbBody"></div></div>
+      <div class="controls"><button id="btnNext" class="btn primary" type="button" hidden>Next question →</button></div>
+    </div>
+    <div id="summary" hidden>
+      <p class="kicker">Round complete</p><h2>Your mastery summary</h2>
+      <div id="sumBody"></div>
+      <div class="controls"><button id="btnAgain" class="btn primary" type="button">Run another round</button><a class="btn ghost" href="#learn">Review the lesson</a><button id="btnReset" class="btn ghost" type="button">Reset saved scores</button></div>
+    </div>
+  </section>
+
+  <section class="disclaimer">
+    <p><b>Educational tool only.</b> This is not investment advice or a recommendation to buy or sell any security. Setups are randomly generated, and prices come from a simple model, so real fills, bid/ask spreads, fees and early assignment (on SPY) will differ. The P&amp;L shown is at expiry. Before expiry a spread trades at its market value. Options carry substantial risk, and a spread can lose its full max loss. No setup wins every time.</p>
+  </section>
+
+  <section class="share" aria-label="Share">
+    <h2>Share the trainer</h2>
+    <div class="share-row">
+      <a class="sbtn" id="shX" target="_blank" rel="noopener">X</a>
+      <a class="sbtn" id="shTg" target="_blank" rel="noopener">Telegram</a>
+      <a class="sbtn" id="shFb" target="_blank" rel="noopener">Facebook</a>
+      <a class="sbtn" id="shRd" target="_blank" rel="noopener">Reddit</a>
+      <a class="sbtn" id="shSms">SMS</a>
+      <button class="sbtn" id="shCopy" type="button">Copy link</button>
+      <button class="sbtn" id="shNative" type="button" hidden>Share…</button>
+    </div>
+  </section>
+</main>
+<footer class="foot">© CosAnalyst · Practice tool.</footer>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
