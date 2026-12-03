@@ -17,6 +17,7 @@ const article: Article = {
   "asOf": "BTC $53,724 and ETH $1,536.54 on CoinGecko as of 2:14:35 AM PT Dec 3, 2026; Coinbase last trade BTC $53,558.22 and ETH $1,529.33 at 2:15:39 AM PT",
   "displayTime": "Dec 3, 2026 · 2:24 AM PT",
   "publishedAt": "2026-12-03T02:24:00-08:00",
+  "updatedAt": "2026-12-03T10:24:00-08:00",
   "ogImage": "/og/why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03-og.png",
   "ogAlt": "CosAnalyst card: Bitcoin just broke under $53,000. A two-year low is gone. A cream editorial card with a paper-cut gold coin stack toppling to the right, a red coin sliding off and a red down marker, plus chips reading BTC UNDER $53,000 and CUT A TWO-YEAR LOW.",
   "body": [
@@ -25,6 +26,10 @@ const article: Article = {
       "src": "/og/why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03.png",
       "alt": "CosAnalyst card: Bitcoin just broke under $53,000. A two-year low is gone. A cream editorial card with a paper-cut gold coin stack toppling to the right, a red coin sliding off and a red down marker, plus chips reading BTC UNDER $53,000 and CUT A TWO-YEAR LOW.",
       "caption": "Bitcoin broke under $53,000 in the early hours of Dec. 3, 2026, cutting through last month's two-year low as leveraged longs were flushed again. Prices as of about 2:15 AM PT. NOT ADVICE"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 3, 2026, 1:24 PM ET: Bitcoin slipped further into the U.S. cash session. A Coinbase last trade at 1:17 PM ET was $51,928.15, down about 12.5% from the 24-hour open of $59,336.56, after an intraday low of $50,730.05. That low is under this morning's early Coinbase session low of $52,033.31, which we logged at 2:15 AM PT. Ether was $1,584.09 on Coinbase at the same 1:17 PM ET print, down about 4.7% from its 24-hour open of $1,662.84, after a session low of $1,477.01. On CoinGecko, bitcoin was $52,057, down about 12.4% over 24 hours, and ether was $1,586.55, down about 4.8%. USDT was $0.99873 on Coinbase and USDC was $0.9994 on CoinGecko. The dollar pegs are still holding, and we still have no credible report of a major exchange hack or halt tied to this move. After this week's official cryptography warnings, [WatcherGuru](https://x.com/WatcherGuru/status/2128549118410658115), at 12:57 PM ET, said numerous Satoshi-era and decade-old bitcoin wallets had become active. [Decrypt](https://decrypt.co/384507/satoshi-era-bitcoin-stirs-oldest-ever-dormant-coins-move), in a report titled \"Oldest-Ever Dormant Coins Move as Market Panics,\" later described a larger wave of long-dormant coins, including 16 early mining rewards totaling 800 bitcoin. Timing is not proof, and the warnings remain allegations and official cautions, not a demonstrated break of bitcoin's signatures. See \"Why are old Satoshi-era Bitcoin wallets moving?\" below.**"
     },
     {
       "type": "stats",
@@ -183,6 +188,30 @@ const article: Article = {
     },
     {
       "type": "h2",
+      "text": "Why are old Satoshi-era Bitcoin wallets moving?"
+    },
+    {
+      "type": "p",
+      "text": "This morning we noted CoinDesk's earlier Whale Alert print: four wallets untouched since around 2010, each moving 50 bitcoin, 200 bitcoin in all. That tally was later revised higher. [Cointelegraph](https://cointelegraph.com/news/bitcoin-miner-moves-300-btc-17-years-of-dormancy-cryptographic-concerns), in a Dec. 3 update at 1:20 PM UTC (8:20 AM ET), said Whale Alert had flagged at least 16 addresses holding 50 bitcoin each, 800 bitcoin of early mining rewards that had sat for nearly 17 years. Separately, nearly 800 bitcoin moved after 10.7 years of dormancy and about 555.6 bitcoin after 13.3 years. Together, Cointelegraph said the 18 transactions involved about 2,156 bitcoin."
+    },
+    {
+      "type": "p",
+      "text": "[Decrypt](https://decrypt.co/384507/satoshi-era-bitcoin-stirs-oldest-ever-dormant-coins-move), citing Galaxy Research, said the 16 early mining rewards set a record for the longest-dormant bitcoin ever spent, about 16.96 years. Eight of those rewards were mined in December 2009 and the rest in January 2010. Galaxy said none of the 16 matches the so-called Patoshi pattern associated with Satoshi Nakamoto, and that 15 of the 16 came from mining software sessions linked by transactions made in 2010, which suggests a common connection rather than 16 independent owners. [The Block](https://www.theblock.co/news/defi/2026-12-03-bitcoin-og-miners-wake-up-from-17-year-dormancy-ai-quantum-449608) also reported the wave, including a later transfer of about 555.6 bitcoin after more than 13 years."
+    },
+    {
+      "type": "p",
+      "text": "Timing is not proof. The moves came after the NSA's Dec. 2 warning and a joint industry statement on post-quantum cryptography. Officials have said the findings do not present an immediate and widespread threat, and there is still no public evidence that bitcoin's signatures have been broken. A sufficiently powerful quantum computer could, in theory, threaten older pay-to-public-key coins whose public keys already sit on the chain. Analysts including Kairos Research's Ian Unsworth have described some of the transfers as a custody upgrade into newer P2WSH addresses that keep public keys hidden until the coins are spent, not as a sale. Decrypt reported that, as of Galaxy's analysis, none of the 800 bitcoin in early mining rewards had moved again. That is consistent with holders reducing exposure. It is not evidence that those wallets were hacked, and it is not a proven cause of the drop."
+    },
+    {
+      "type": "p",
+      "text": "There is another explanation. Galaxy Research, as reported by Decrypt, found that all 16 early mining-reward addresses are named in a New York lawsuit in which a pseudonymous plaintiff, Noah Doe, and two companies are asking a court to grant them ownership of 39,069 allegedly abandoned bitcoin addresses. Moving the coins shows that someone can still spend them, which undercuts a claim that inactivity means the coins were abandoned. Between Dec. 1 and Dec. 3, Galaxy said 23 addresses spending coins dormant for at least seven years moved about 6,593 bitcoin, and 21 of those addresses appear on the defendant list, including all 16 early mining rewards. Correlation with the cryptography warning is not causation. Not every old wallet looks like a simple upgrade, either. Galaxy also tracked a separate 800 bitcoin transfer from a wallet inactive since 2016, with 350.69 bitcoin reaching addresses attributed to the over-the-counter desk Cumberland DRW."
+    },
+    {
+      "type": "p",
+      "text": "On a different part of the tape, Starknet's token, STRK, was sharply higher. [Nikita Bier](https://x.com/nikitabier/status/2128539378649641145), the former head of product at X, said at 12:18 PM ET that he had joined Starknet as an advisor \"to prepare consumers for the transition to a post-quantum world.\" [Cointelegraph](https://x.com/Cointelegraph/status/2128544846595895799), at 12:40 PM ET, said STRK was up 47% over 24 hours on that news. As of about 1:17 PM ET, STRK was $0.0404 on Coinbase, up about 56% from the 24-hour open of $0.02588, after an earlier high of $0.04488. A token rally is not evidence that bitcoin's cryptography has been broken."
+    },
+    {
+      "type": "h2",
       "text": "FAQ"
     },
     {
@@ -232,6 +261,18 @@ const article: Article = {
     {
       "type": "p",
       "text": "We do not make that call. A leverage flush can exhaust sellers, and it can also keep going if the next layer of longs is still in the way. Accumulation on the chain, including Glassnode's 85,000 bitcoin figure, is not the same thing as a floor. That is a description of the tape, not a forecast and not advice."
+    },
+    {
+      "type": "h3",
+      "text": "Why are old Satoshi-era Bitcoin wallets moving?"
+    },
+    {
+      "type": "p",
+      "text": "A later tally is larger than the four wallets and 200 bitcoin we recorded this morning from CoinDesk and Whale Alert. Cointelegraph, citing Whale Alert, later said at least 16 early mining rewards of 50 bitcoin each, 800 bitcoin in all, had moved after nearly 17 years, with other decade-old transfers taking the broader count higher. Decrypt, citing Galaxy Research, said those 16 rewards set a dormancy record and were moved to newer address formats. Some analysts have described that as a custody upgrade after this week's official cryptography warnings. Officials have said the findings do not present an immediate and widespread threat, and timing is not proof. Galaxy also found that all 16 of those addresses are named in a New York lawsuit seeking to claim allegedly abandoned bitcoin, which is a separate reason someone might move old coins. See \"Why are old Satoshi-era Bitcoin wallets moving?\" above."
+    },
+    {
+      "type": "p",
+      "text": "Update, Dec. 3: So pick a side. Are these old wallets moving because holders fear a quantum threat, or because of the New York lawsuit over allegedly abandoned coins?"
     },
     {
       "type": "callout",
