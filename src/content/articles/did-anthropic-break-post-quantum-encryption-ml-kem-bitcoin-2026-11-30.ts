@@ -16,7 +16,7 @@ const article: Article = {
   "asOf": "Crypto prices as of about 11:12 AM PT Nov 30, 2026 (CoinGecko); ANT late morning PT (StockAnalysis)",
   "displayTime": "Nov 30, 2026 · 11:18 AM PT",
   "publishedAt": "2026-11-30T11:18:00-08:00",
-  "updatedAt": "2026-11-30T15:12:00-08:00",
+  "updatedAt": "2026-12-02T22:23:00-08:00",
   "ogImage": "/og/did-anthropic-break-post-quantum-encryption-ml-kem-bitcoin-2026-11-30-og.png",
   "ogAlt": "CosAnalyst card: Did Anthropic break post-quantum encryption? A cracked paper-cut padlock over a lattice grid, with chips reading QUANTUM ALGORITHM REPORTED and NOT RSA, NOT BITCOIN.",
   "body": [
@@ -25,6 +25,10 @@ const article: Article = {
       "src": "/og/did-anthropic-break-post-quantum-encryption-ml-kem-bitcoin-2026-11-30.png",
       "alt": "CosAnalyst card: Did Anthropic break post-quantum encryption? A cracked paper-cut padlock over a lattice grid, with chips reading QUANTUM ALGORITHM REPORTED and NOT RSA, NOT BITCOIN.",
       "caption": "Anthropic is reported to be preparing research on a quantum attack on ML-KEM, the lattice-based post-quantum encryption standard. Reports from the Guardian, Reuters and WIRED, Nov. 30, 2026 · NOT ADVICE"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 2, 2026, 10:23 PM PT:** Bitcoin broke under $57,000 tonight as more than $309 million in longs were liquidated in an hour. In the same hour, Cloudflare CEO Matthew Prince and Elon Musk again urged a faster shift to post-quantum encryption. No credible source has tied the drop to those warnings. Our recap: [Why Is Bitcoin Crashing Tonight? BTC Breaks $57K](/articles/why-is-bitcoin-crashing-tonight-btc-breaks-57k-longs-liquidated-2026-12-02/)."
     },
     {
       "type": "p",
