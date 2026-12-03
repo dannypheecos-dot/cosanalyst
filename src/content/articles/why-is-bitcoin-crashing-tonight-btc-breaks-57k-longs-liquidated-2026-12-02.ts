@@ -17,6 +17,7 @@ const article: Article = {
   "asOf": "BTC $56,509 and ETH $1,580.70 on CoinGecko as of 10:14:45 PM PT Dec 2, 2026; Coinbase last trade BTC $56,338.45 and ETH $1,577.50 at 10:15:27 PM PT",
   "displayTime": "Dec 2, 2026 · 10:23 PM PT",
   "publishedAt": "2026-12-02T22:23:00-08:00",
+  "updatedAt": "2026-12-03T02:24:00-08:00",
   "ogImage": "/og/why-is-bitcoin-crashing-tonight-btc-breaks-57k-longs-liquidated-2026-12-02-og.png",
   "ogAlt": "CosAnalyst card: Bitcoin just broke under $57,000. The longs got flushed. A cream editorial card with a paper-cut gold coin stack toppling to the right, a red coin sliding off and a red down marker, plus chips reading BTC UNDER $57,000 and $309M LONGS IN AN HOUR.",
   "body": [
@@ -25,6 +26,10 @@ const article: Article = {
       "src": "/og/why-is-bitcoin-crashing-tonight-btc-breaks-57k-longs-liquidated-2026-12-02.png",
       "alt": "CosAnalyst card: Bitcoin just broke under $57,000. The longs got flushed. A cream editorial card with a paper-cut gold coin stack toppling to the right, a red coin sliding off and a red down marker, plus chips reading BTC UNDER $57,000 and $309M LONGS IN AN HOUR.",
       "caption": "Bitcoin broke under $57,000 on the evening of Dec. 2, 2026, as leveraged longs were flushed. Prices as of about 10:15 PM PT. NOT ADVICE"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 3, 2026, 2:24 AM PT:** Bitcoin later broke under $53,000 and cut through last month's two-year low near $55,500. Our follow-up: [Why Is Bitcoin Crashing Today? BTC Breaks Below $53,000 and a Two-Year Low](/articles/why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03/)."
     },
     {
       "type": "stats",

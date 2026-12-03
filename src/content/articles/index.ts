@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import btcCrash53000_1203 from "./why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03";
 import btcCrash57000_1202 from "./why-is-bitcoin-crashing-tonight-btc-breaks-57k-longs-liquidated-2026-12-02";
 import salesforceDrop1202 from "./why-is-salesforce-stock-down-after-hours-crm-earnings-guidance-2026-12-02";
 import buffettDies1201 from "./warren-buffett-dies-what-happens-to-berkshire-hathaway-stock-brk-b-2026-12-01";
@@ -109,6 +110,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  btcCrash53000_1203,
   btcCrash57000_1202,
   salesforceDrop1202,
   buffettDies1201,

@@ -16,7 +16,7 @@ const article: Article = {
   "asOf": "Crypto prices as of about 11:12 AM PT Nov 30, 2026 (CoinGecko); ANT late morning PT (StockAnalysis)",
   "displayTime": "Nov 30, 2026 · 11:18 AM PT",
   "publishedAt": "2026-11-30T11:18:00-08:00",
-  "updatedAt": "2026-12-02T22:23:00-08:00",
+  "updatedAt": "2026-12-03T02:24:00-08:00",
   "ogImage": "/og/did-anthropic-break-post-quantum-encryption-ml-kem-bitcoin-2026-11-30-og.png",
   "ogAlt": "CosAnalyst card: Did Anthropic break post-quantum encryption? A cracked paper-cut padlock over a lattice grid, with chips reading QUANTUM ALGORITHM REPORTED and NOT RSA, NOT BITCOIN.",
   "body": [
@@ -25,6 +25,10 @@ const article: Article = {
       "src": "/og/did-anthropic-break-post-quantum-encryption-ml-kem-bitcoin-2026-11-30.png",
       "alt": "CosAnalyst card: Did Anthropic break post-quantum encryption? A cracked paper-cut padlock over a lattice grid, with chips reading QUANTUM ALGORITHM REPORTED and NOT RSA, NOT BITCOIN.",
       "caption": "Anthropic is reported to be preparing research on a quantum attack on ML-KEM, the lattice-based post-quantum encryption standard. Reports from the Guardian, Reuters and WIRED, Nov. 30, 2026 · NOT ADVICE"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 3, 2026, 2:24 AM PT:** Bitcoin broke under $53,000 this morning, through last month's two-year low near $55,500, as more than $1.4 billion in leveraged bets were wiped out. Officials said the AI cryptography findings do not present an immediate and widespread threat. Timing is not proof. Our recap: [Why Is Bitcoin Crashing Today? BTC Breaks Below $53,000](/articles/why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03/)."
     },
     {
       "type": "p",
