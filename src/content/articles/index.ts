@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import joblessClaims1969_1203 from "./jobless-claims-lowest-since-1969-what-it-means-for-the-fed-and-stocks-2026-12-03";
 import sofrIorbSqueeze from "./sofr-iorb-squeeze";
 import btcCrash53000_1203 from "./why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03";
 import btcCrash57000_1202 from "./why-is-bitcoin-crashing-tonight-btc-breaks-57k-longs-liquidated-2026-12-02";
@@ -111,6 +112,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  joblessClaims1969_1203,
   sofrIorbSqueeze,
   btcCrash53000_1203,
   btcCrash57000_1202,

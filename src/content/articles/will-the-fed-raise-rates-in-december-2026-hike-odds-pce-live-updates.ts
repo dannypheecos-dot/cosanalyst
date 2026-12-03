@@ -15,7 +15,7 @@ const article: Article = {
   "asOf": "Polymarket odds pulled 6:31 AM PT Nov 25; developing story",
   "displayTime": "Oct 29, 2026 · 1:30 PM PT",
   "publishedAt": "2026-10-29T13:30:00-07:00",
-  "updatedAt": "2026-11-25T06:35:00-08:00",
+  "updatedAt": "2026-12-03T06:22:00-08:00",
   "ogImage": "/og/will-the-fed-raise-rates-in-december-2026-hike-odds-pce-live-updates-og.png",
   "ogAlt": "CosAnalyst card: December hike odds slip to 76% after PCE. Live updates, Thu Oct 29, 2026. BOOK FACT · NOT A TICKET",
   "body": [
@@ -24,6 +24,10 @@ const article: Article = {
       "src": "/og/will-the-fed-raise-rates-in-december-2026-hike-odds-pce-live-updates.png",
       "alt": "CosAnalyst card: December Fed hike odds slip to 76% after PCE. Live updates, Thu Oct 29, 2026",
       "caption": "BOOK FACT · NOT A TICKET"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 3, 2026, 9:22 AM ET:** Initial jobless claims fell to 181,000 for the week ended Nov. 28, the lowest since May 1969, while continuing claims rose to 1.730 million. Polymarket still priced a 25 bp December hike at about 95.3% as of 9:09 AM ET. Our write-up: [Jobless Claims Hit the Lowest Since 1969: What It Means for the Fed and Stocks](/articles/jobless-claims-lowest-since-1969-what-it-means-for-the-fed-and-stocks-2026-12-03/)."
     },
     {
       "type": "p",
