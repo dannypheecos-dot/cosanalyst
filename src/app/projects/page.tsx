@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Strategy guides, Vertical Spread Trainer, ORB Replay Trainer, and Free SPY, QQQ & IWM Trade Alerts. CosAnalyst stays the publication.",
+    "Strategy guides, Funding Liquidity Tracker, Vertical Spread Trainer, ORB Replay Trainer, and Free SPY, QQQ & IWM Trade Alerts. CosAnalyst stays the publication.",
   alternates: { canonical: "/projects/" },
 };
 
@@ -19,8 +19,8 @@ export default function Page() {
           <h1>Projects</h1>
           <p>
             {site.name} is the publication. Projects are separate desks: the
-            strategy guides, the practice trainers, and the free Telegram
-            channel.
+            strategy guides, the funding tracker, the practice trainers, and
+            the free Telegram channel.
           </p>
         </div>
         <div className="grid">
@@ -75,6 +75,15 @@ export default function Page() {
               Opening-range replays of real SPY and SPX mornings. Call long,
               short, or skip, then see the result in R. Practice only. No
               money at risk.
+            </p>
+          </a>
+          <a className="card" href="/funding-tracker/">
+            <div className="meta">Research tool</div>
+            <h3>Funding Liquidity Tracker</h3>
+            <p>
+              The SOFR–IORB spread, the Fed’s overnight window, and the
+              December dates that would ease the cash squeeze or make it
+              worse. Official prints. Education only.
             </p>
           </a>
           <div className="card" aria-label="Future desks">

@@ -102,6 +102,7 @@ export const sitemapPaths = [
   "/guides/gap-and-go/",
   "/spread-trainer/",
   "/orb-trainer/",
+  "/funding-tracker/",
   "/about/",
   "/methodology/",
   "/disclosure/",
