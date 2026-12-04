@@ -2,11 +2,11 @@ import type { Article } from "@/content/types";
 
 const article: Article = {
   "slug": "why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03",
-  "title": "Why Is Bitcoin Crashing Today? BTC Breaks Below $53,000 and a Two-Year Low",
-  "titleTag": "Why Is Bitcoin Crashing Today? BTC Breaks $53K",
-  "schemaHeadline": "Why Is Bitcoin Crashing Today? BTC Breaks Below $53,000 and a Two-Year Low",
-  "dek": "Bitcoin broke under $53,000 this morning, cutting through last month's two-year low near $55,500, as another wave of leveraged longs was flushed. Here is what the tape did, what the market is fearing, and why the official cryptography warnings are not a proven cause.",
-  "metaDescription": "Bitcoin fell below $53,000, through a two-year low, as more than $1.4B in leveraged bets were wiped out. What the market fears, and what officials said.",
+  "title": "Why Is Bitcoin Crashing Today? BTC Breaks Below $50,000",
+  "titleTag": "Why Is Bitcoin Crashing Today? BTC Breaks $50K",
+  "schemaHeadline": "Why Is Bitcoin Crashing Today? BTC Breaks Below $50,000",
+  "dek": "Bitcoin fell below $50,000 on Dec. 4 for the first time since August 2024, a day after it broke under $53,000 and last month's two-year low. Here is the tape, what the market is fearing, and why the official cryptography warnings are not a proven cause.",
+  "metaDescription": "Bitcoin fell below $50,000 for the first time since August 2024. What the tape showed, what outlets reported, and why that is not a proven break of bitcoin.",
   "date": "2026-12-03",
   "section": "crypto",
   "also": [
@@ -17,7 +17,7 @@ const article: Article = {
   "asOf": "BTC $53,724 and ETH $1,536.54 on CoinGecko as of 2:14:35 AM PT Dec 3, 2026; Coinbase last trade BTC $53,558.22 and ETH $1,529.33 at 2:15:39 AM PT",
   "displayTime": "Dec 3, 2026 · 2:24 AM PT",
   "publishedAt": "2026-12-03T02:24:00-08:00",
-  "updatedAt": "2026-12-03T10:24:00-08:00",
+  "updatedAt": "2026-12-04T10:12:00-08:00",
   "ogImage": "/og/why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03-og.png",
   "ogAlt": "CosAnalyst card: Bitcoin just broke under $53,000. A two-year low is gone. A cream editorial card with a paper-cut gold coin stack toppling to the right, a red coin sliding off and a red down marker, plus chips reading BTC UNDER $53,000 and CUT A TWO-YEAR LOW.",
   "body": [
@@ -26,6 +26,10 @@ const article: Article = {
       "src": "/og/why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03.png",
       "alt": "CosAnalyst card: Bitcoin just broke under $53,000. A two-year low is gone. A cream editorial card with a paper-cut gold coin stack toppling to the right, a red coin sliding off and a red down marker, plus chips reading BTC UNDER $53,000 and CUT A TWO-YEAR LOW.",
       "caption": "Bitcoin broke under $53,000 in the early hours of Dec. 3, 2026, cutting through last month's two-year low as leveraged longs were flushed again. Prices as of about 2:15 AM PT. NOT ADVICE"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 4, 2026, 1:12 PM ET: Bitcoin fell below $50,000 for the first time since August 2024. The Kobeissi Letter, Watcher Guru, Cointelegraph, and Zerohedge all reported the break between 1:01 and 1:04 PM ET. The Kobeissi Letter said bitcoin's market cap fell below $1 trillion. A wire print, via DeItaone, had bitcoin down 6.44% at $49,357.37. Coinbase spot was $49,583.69 at about 1:08 PM ET, when ether was $1,538.96. A fresh Coinbase spot check at 1:10 PM ET showed bitcoin at $49,827.85 and ether at $1,544.88. The selloff is being tied to AI-driven encryption and quantum fears. Watcher Guru said Satoshi-era and decade-old dormant wallets keep becoming active after an NSA warning on quantum risks. Cointelegraph reported that Tether CEO Paolo Ardoino opposes freezing Satoshi's coins. Gemini said it is confident elliptic curve cryptography is not broken. Sources, via DeItaone, said the Bank of England urged lenders to migrate to post-quantum security. Why is Bitcoin below $50,000 today? It traded under $50,000 while those cryptography headlines were hitting the tape, and that is a reported fear, not proof that bitcoin's signatures are broken. If BTC can't reclaim $50,000, the round number that just broke stays the level the market is watching. If it does reclaim $50,000, the break did not hold. That is a marker, not a target, and not a guarantee.**"
     },
     {
       "type": "p",
@@ -213,6 +217,14 @@ const article: Article = {
     {
       "type": "h2",
       "text": "FAQ"
+    },
+    {
+      "type": "h3",
+      "text": "Why is Bitcoin below $50,000 today?"
+    },
+    {
+      "type": "p",
+      "text": "Bitcoin is below $50,000 today because it traded under that level on Dec. 4, 2026, for the first time since August 2024, as The Kobeissi Letter, Watcher Guru, Cointelegraph, and Zerohedge tied the selloff to AI-driven encryption and quantum fears, which is a reported fear and not proof that bitcoin's signatures are broken."
     },
     {
       "type": "h3",
