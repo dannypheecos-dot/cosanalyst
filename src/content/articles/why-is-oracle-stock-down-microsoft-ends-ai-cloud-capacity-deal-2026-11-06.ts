@@ -11,9 +11,11 @@ const ALT =
 
 const article: Article = {
   "slug": "why-is-oracle-stock-down-microsoft-ends-ai-cloud-capacity-deal-2026-11-06",
-  "title": "Why Is Oracle Stock Down? Microsoft Winds Down AI Cloud Capacity Deal",
-  "titleTag": "Why Is Oracle Stock Down? MSFT Ends AI Cloud Deal",
-  "dek": "Oracle stock fell as much as about 5% after Bloomberg reported Microsoft is winding down a deal to rent AI cloud capacity from Oracle. Here is what the arrangement was, why Microsoft is stepping away, why Oracle says demand is still strong, and what to watch next, in plain English.",
+  "title": "Why Is Oracle Stock Down Today? Record CDS After an OpenAI Miss",
+  "titleTag": "Why Is Oracle Stock Down Today? Record CDS, OpenAI Miss",
+  "schemaHeadline": "Why Is Oracle Stock Down Today? Oracle CDS Hits a Record After an OpenAI Revenue Miss",
+  "dek": "Oracle stock is down today because five-year credit default swaps hit a record and shares fell to a multi-year low after a report that OpenAI missed an internal revenue target. The Nov. 6 Microsoft AI cloud capacity story is still below as background.",
+  "metaDescription": "Why is Oracle stock down today? Five-year CDS hit a record 384.87 bp and shares fell to a multi-year low after OpenAI missed an internal revenue target.",
   "date": "2026-11-06",
   "section": "markets",
   "also": ["equities"],
@@ -21,10 +23,12 @@ const article: Article = {
   "asOf": "As of about 10:15 AM PT Nov 6, 2026",
   "displayTime": "Nov 6, 2026 · 10:15 AM PT",
   "publishedAt": "2026-11-06T10:15:00-08:00",
+  "updatedAt": "2026-12-04T11:15:00-08:00",
   "ogImage": "/og/why-is-oracle-stock-down-microsoft-ends-ai-cloud-capacity-deal-2026-11-06-og.png",
   "ogAlt": ALT,
   "body": [
     { "type": "figure", "src": "/og/why-is-oracle-stock-down-microsoft-ends-ai-cloud-capacity-deal-2026-11-06.png", "alt": ALT, "caption": "Source: Bloomberg report as carried by Reuters / Investing.com, Nov. 6, 2026. Price reaction from session tape." },
+    { "type": "p", "text": "**UPDATE Dec. 4, 2026, 2:15 PM ET: Why is Oracle stock down today? Credit is wider, and the stock is at a multi-year low. Reuters reported at 11:20 AM ET that Oracle's five-year credit default swaps widened 21.27 basis points to a record 384.87 basis points, according to Markit. Tradeweb figures in that report put the 2031 bond yield at a record 8.47%, the 2036 bond at 8.91%, and the 2050 bond at 8.729%. Reuters said shares dropped 7.8% to their lowest in more than three years after the Wall Street Journal reported that OpenAI missed an internal fourth-quarter revenue target by nearly 20%. Oracle is OpenAI's primary computing infrastructure provider, and it has funded data-center buildout partly with debt and stock sales. Unusual Whales said at about 12:59 PM ET that ORCL was down 9.3% on the day and 8.5% on the week, with 26.8 million shares traded about three hours into the session. The Kobeissi Letter said the stock is about 71% below its all-time high, trading near $100, and at its lowest since May 2023. Yahoo Finance showed ORCL at $97.79 at 2:13 PM ET, down 9.2% from Thursday's $107.69 close, with a session low of $96.74 and about 39.3 million shares traded. If credit keeps widening, equity holders get squeezed by a higher funding cost. If the OpenAI news stabilizes, the CDS is the first place a turn would show. That is a marker, not a target, and not a guarantee. The Nov. 6 Microsoft capacity note is still below as background.**" },
     { "type": "lede", "text": "Oracle (ORCL) slid after Bloomberg reported that Microsoft is winding down an arrangement to rent AI computing capacity from Oracle ([Investing.com / Bloomberg](" + INV_BLOOM + "), [Investing.com market note](" + INV_FALLS + ")). Shares fell as much as about 5% after the headlines hit, then pared losses to roughly 1% by mid-morning PT." },
     { "type": "p", "text": "The story lands one day after a broad AI selloff that knocked the Nasdaq about 5.5% ([our morning recap](" + CRASH + ")). Traders were already nervous about AI infrastructure spending. A report that Microsoft is pulling back from an Oracle capacity deal poured fuel on that fear." },
     { "type": "h2", "text": "The facts in one table" },
@@ -53,6 +57,9 @@ const article: Article = {
       "If other hyperscalers hint at similar capacity pullbacks, treat this as a sector story, not an Oracle-only story.",
       "If ORCL holds above the morning low through the close while Nasdaq stabilizes, traders are fading the panic rather than chasing it."
     ] },
+    { "type": "h2", "text": "FAQ" },
+    { "type": "h3", "text": "Why is Oracle stock down today?" },
+    { "type": "p", "text": "Oracle stock is down today, Dec. 4, 2026, because Reuters said five-year credit default swaps widened 21.27 basis points to a record 384.87 basis points and shares fell to their lowest in more than three years after the Wall Street Journal reported that OpenAI missed an internal fourth-quarter revenue target by nearly 20%." },
     { "type": "callout", "text": "Not financial advice. Market reactions change through the day. Nothing here guarantees any outcome." },
     { "type": "p", "text": "Follow [@CosAnalyst on X](https://x.com/CosAnalyst), like the [CosAnalyst Facebook Page](https://www.facebook.com/profile.php?id=61595911140925) for plain-English market notes, and join our Telegram at [@CosAnalystSignals](https://t.me/CosAnalystSignals)." },
     { "type": "p", "text": "**Your call:** Is Microsoft winding down this AI capacity deal a warning that Oracle's AI cloud story is overhyped, or just one customer rotating to newer chips while demand stays strong? Pick a side in the comments." }

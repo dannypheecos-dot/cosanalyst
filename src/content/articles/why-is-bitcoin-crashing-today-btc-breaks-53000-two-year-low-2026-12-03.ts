@@ -17,7 +17,7 @@ const article: Article = {
   "asOf": "BTC $53,724 and ETH $1,536.54 on CoinGecko as of 2:14:35 AM PT Dec 3, 2026; Coinbase last trade BTC $53,558.22 and ETH $1,529.33 at 2:15:39 AM PT",
   "displayTime": "Dec 3, 2026 · 2:24 AM PT",
   "publishedAt": "2026-12-03T02:24:00-08:00",
-  "updatedAt": "2026-12-04T10:12:00-08:00",
+  "updatedAt": "2026-12-04T11:15:00-08:00",
   "ogImage": "/og/why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03-og.png",
   "ogAlt": "CosAnalyst card: Bitcoin just broke under $53,000. A two-year low is gone. A cream editorial card with a paper-cut gold coin stack toppling to the right, a red coin sliding off and a red down marker, plus chips reading BTC UNDER $53,000 and CUT A TWO-YEAR LOW.",
   "body": [
@@ -26,6 +26,10 @@ const article: Article = {
       "src": "/og/why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03.png",
       "alt": "CosAnalyst card: Bitcoin just broke under $53,000. A two-year low is gone. A cream editorial card with a paper-cut gold coin stack toppling to the right, a red coin sliding off and a red down marker, plus chips reading BTC UNDER $53,000 and CUT A TWO-YEAR LOW.",
       "caption": "Bitcoin broke under $53,000 in the early hours of Dec. 3, 2026, cutting through last month's two-year low as leveraged longs were flushed again. Prices as of about 2:15 AM PT. NOT ADVICE"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 4, 2026, 2:15 PM ET: Bitcoin fell under $49,000. Watcher Guru reported that break at about 1:58 PM ET. Cointelegraph said BTC slipped to the 19th largest asset, with a market cap of about $1.002 trillion. The Kobeissi Letter said crypto has erased about $2.5 trillion, a drop of 59%, since the October 2025 high. Morgan Stanley said the NSA warning does not signal a faster quantum breakthrough, via DeItaone. A Coinbase spot check at 2:13 PM ET showed bitcoin at $49,415.91 and ether at $1,557.42.**"
     },
     {
       "type": "p",
