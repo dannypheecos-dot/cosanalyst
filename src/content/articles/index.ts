@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import novJobsReport1204 from "./why-did-the-us-lose-jobs-in-november-jobs-report-fed-and-stocks-2026-12-04";
 import teslaSpacexMerger1203 from "./is-tesla-merging-with-spacex-2026-12-03";
 import joblessClaims1969_1203 from "./jobless-claims-lowest-since-1969-what-it-means-for-the-fed-and-stocks-2026-12-03";
 import sofrIorbSqueeze from "./sofr-iorb-squeeze";
@@ -113,6 +114,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  novJobsReport1204,
   teslaSpacexMerger1203,
   joblessClaims1969_1203,
   sofrIorbSqueeze,

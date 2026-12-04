@@ -15,7 +15,7 @@ const article: Article = {
   "asOf": "Polymarket odds pulled 6:31 AM PT Nov 25; developing story",
   "displayTime": "Oct 29, 2026 · 1:30 PM PT",
   "publishedAt": "2026-10-29T13:30:00-07:00",
-  "updatedAt": "2026-12-03T06:22:00-08:00",
+  "updatedAt": "2026-12-04T06:26:00-08:00",
   "ogImage": "/og/will-the-fed-raise-rates-in-december-2026-hike-odds-pce-live-updates-og.png",
   "ogAlt": "CosAnalyst card: December hike odds slip to 76% after PCE. Live updates, Thu Oct 29, 2026. BOOK FACT · NOT A TICKET",
   "body": [
@@ -24,6 +24,10 @@ const article: Article = {
       "src": "/og/will-the-fed-raise-rates-in-december-2026-hike-odds-pce-live-updates.png",
       "alt": "CosAnalyst card: December Fed hike odds slip to 76% after PCE. Live updates, Thu Oct 29, 2026",
       "caption": "BOOK FACT · NOT A TICKET"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 4, 2026, 9:26 AM ET:** The November jobs report showed nonfarm payrolls down 6,000 against a Reuters forecast of +90,000, with September and October revised down a combined 78,000, while the unemployment rate fell to 4.0% from 4.1%. On Polymarket, a 25 bp December hike rose to about 96.3% as of 9:13 AM ET from about 93% just before the 8:30 AM ET release, a hike of 50 bp or more fell to about 2% from about 5.5%, and no change was about 1.8%. Our write-up: [Why Did the US Lose Jobs in November? What the Shock Jobs Report Means for the Fed and Stocks](/articles/why-did-the-us-lose-jobs-in-november-jobs-report-fed-and-stocks-2026-12-04/)."
     },
     {
       "type": "p",
