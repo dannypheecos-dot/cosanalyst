@@ -2,11 +2,11 @@ import type { Article } from "@/content/types";
 
 const article: Article = {
   "slug": "why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03",
-  "title": "Why Is Bitcoin Crashing Today? Under $48,000 and Below $1 Trillion",
-  "titleTag": "Why Is Bitcoin Crashing Today? Under $48K, Below $1T",
-  "schemaHeadline": "Why Is Bitcoin Crashing Today? Under $48,000 and Below $1 Trillion",
-  "dek": "Bitcoin fell under $48,000 on Dec. 4, down about 18% in 48 hours, and its market cap slipped below $1 trillion, a day after it broke under $53,000 and last month's two-year low. Here is the tape, what the market is fearing, and why the official cryptography warnings are not a proven cause.",
-  "metaDescription": "Bitcoin fell under $48,000 and below a $1 trillion market cap on Dec. 4. What the tape showed, what outlets reported, and why that is not a proven break of bitcoin.",
+  "title": "Why Is Bitcoin Crashing Today? Under $45,000 After a $1.47 Billion Liquidation Hour",
+  "titleTag": "Why Is Bitcoin Crashing Today? Under $45K, $1.47B Liquidated",
+  "schemaHeadline": "Why Is Bitcoin Crashing Today? Under $45,000 After a $1.47 Billion Liquidation Hour",
+  "dek": "Bitcoin fell under $45,000 on Dec. 4 as about $1.47 billion in crypto positions were liquidated in an hour, per Cointelegraph, a day after it broke under $53,000 and last month's two-year low. Here is the tape, what the market is fearing, and why the official cryptography warnings are not a proven cause.",
+  "metaDescription": "Bitcoin fell under $45,000 on Dec. 4 after $1.47 billion in crypto positions were liquidated in an hour. What the tape showed, what outlets reported, and what is not proven.",
   "date": "2026-12-03",
   "section": "crypto",
   "also": [
@@ -17,7 +17,7 @@ const article: Article = {
   "asOf": "BTC $53,724 and ETH $1,536.54 on CoinGecko as of 2:14:35 AM PT Dec 3, 2026; Coinbase last trade BTC $53,558.22 and ETH $1,529.33 at 2:15:39 AM PT",
   "displayTime": "Dec 3, 2026 · 2:24 AM PT",
   "publishedAt": "2026-12-03T02:24:00-08:00",
-  "updatedAt": "2026-12-04T14:10:00-08:00",
+  "updatedAt": "2026-12-04T15:15:00-08:00",
   "ogImage": "/og/why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03-og.png",
   "ogAlt": "CosAnalyst card: Bitcoin just broke under $53,000. A two-year low is gone. A cream editorial card with a paper-cut gold coin stack toppling to the right, a red coin sliding off and a red down marker, plus chips reading BTC UNDER $53,000 and CUT A TWO-YEAR LOW.",
   "body": [
@@ -26,6 +26,10 @@ const article: Article = {
       "src": "/og/why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03.png",
       "alt": "CosAnalyst card: Bitcoin just broke under $53,000. A two-year low is gone. A cream editorial card with a paper-cut gold coin stack toppling to the right, a red coin sliding off and a red down marker, plus chips reading BTC UNDER $53,000 and CUT A TWO-YEAR LOW.",
       "caption": "Bitcoin broke under $53,000 in the early hours of Dec. 3, 2026, cutting through last month's two-year low as leveraged longs were flushed again. Prices as of about 2:15 AM PT. NOT ADVICE"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 4, 2026, 6:15 PM ET: Bitcoin fell under $45,000, and the drop sped up. Watcher Guru reported BTC under $45,000 and ether under $1,400 at about 5:50 PM ET, and said $1 billion was liquidated from the crypto market in five minutes. Cointelegraph said bitcoin was down more than 14% in 24 hours with a low of $44,700 at about 6:00 PM ET, then reported $1.47 billion in crypto positions liquidated in the past hour at about 6:03 PM ET. Zerohedge flagged bitcoin at $43,000 at about 6:09 PM ET. Cointelegraph also said Strategy (MSTR) closed below $70, its first close under that level since February 2024. A Coinbase spot check at 6:11 PM ET showed bitcoin at $43,870.51 and ether at $1,378.84, about 9.6% lower for bitcoin than our 5:08 PM ET check an hour earlier. Liquidation figures are outlet estimates from exchange data. A fast flush describes forced selling. It does not tell you where the selling ends, and none of this is a forecast.**"
     },
     {
       "type": "p",
@@ -225,6 +229,14 @@ const article: Article = {
     {
       "type": "h2",
       "text": "FAQ"
+    },
+    {
+      "type": "h3",
+      "text": "Why is Bitcoin below $45,000 today?"
+    },
+    {
+      "type": "p",
+      "text": "Bitcoin is below $45,000 today because the Dec. 4, 2026, selloff turned into a forced-selling cascade late in the U.S. session, with Cointelegraph reporting $1.47 billion in crypto positions liquidated in a single hour and bitcoin down more than 14% in 24 hours. A Coinbase spot check at 6:11 PM ET showed $43,870.51."
     },
     {
       "type": "h3",
