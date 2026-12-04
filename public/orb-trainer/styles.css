@@ -16,7 +16,11 @@ a{color:var(--ink)}
 .guides-back{font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
 .guides-back:hover{color:var(--ink)}
 main{max-width:1080px;margin:0 auto;padding:0 18px 24px}
-.hero{padding:28px 0 8px}
+.strat-toggle{display:flex;gap:6px;margin:16px 0 0;max-width:520px}
+.strat-toggle button{flex:1 1 0;min-height:44px;font:600 14px var(--sans);padding:10px 8px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.strat-toggle button[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.strat-toggle button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.hero{padding:18px 0 8px}
 .kicker{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mintd);margin:0 0 6px}
 h1{font:600 clamp(30px,5vw,48px)/1.08 var(--serif);margin:0 0 12px;letter-spacing:-.01em}
 h2{font:600 22px/1.2 var(--serif);margin:0 0 10px}
@@ -31,6 +35,7 @@ h3{font:600 17px var(--serif);margin:0 0 6px}
 .pill.bear{background:transparent;color:var(--red);border:1px solid var(--red)}
 .clock{font:600 15px ui-monospace,SFMono-Regular,Menlo,monospace}
 .pool{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.pool[hidden]{display:none}
 select{font:14px var(--sans);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
 .chart-wrap{position:relative}
 .chart{height:min(58vh,520px);min-height:300px;width:100%;border-radius:10px;overflow:hidden;background:var(--paper2)}
@@ -108,7 +113,9 @@ table.setups{width:100%;border-collapse:collapse;font-size:14px;background:var(-
 @media (max-width:860px){.grid{grid-template-columns:repeat(3,1fr)}.notes{grid-template-columns:1fr}}
 @media (max-width:560px){
   main{padding:0 10px 18px}.top{padding:10px 12px}.tag{display:none}
-  .hero{padding:16px 0 4px}.lede{font-size:15.5px}
+  .hero{padding:12px 0 4px}.lede{font-size:15.5px}
+  .strat-toggle{max-width:none;margin-top:12px}
+  .strat-toggle button{font-size:13px;padding:10px 4px}
   .trainer{padding:8px;border-radius:12px}
   .chart{height:42vh;min-height:250px}
   .controls{gap:6px;padding-top:8px}

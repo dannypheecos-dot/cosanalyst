@@ -3,7 +3,7 @@
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  var cal = null, pool = "deep", ym = null, onPick = null, dlg = null;
+  var cal = null, full = null, pool = "deep", ym = null, onPick = null, dlg = null, footDefault = null;
   var POOLS = { deep: "SPY", spx: "SPX" };
 
   function keys(p) { return Object.keys(cal[p]).sort(); }
@@ -16,6 +16,7 @@
 
   function build() {
     dlg = $("calDlg");
+    footDefault = $("calFoot").textContent;
     $("calClose").addEventListener("click", close);
     dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
     document.querySelectorAll("#calTabs [data-pool]").forEach(function (b) { b.addEventListener("click", function () { setPool(b.getAttribute("data-pool")); }); });
@@ -42,7 +43,7 @@
       if (monthHas(pool, c.y, c.m)) { ym = c; draw(); return; }
     }
   }
-  function setPool(p) { pool = p; ym = lastYM(p); draw(); }
+  function setPool(p) { if (!cal[p]) return; pool = p; ym = lastYM(p); draw(); }
   function draw() {
     document.querySelectorAll("#calTabs [data-pool]").forEach(function (b) { var on = b.getAttribute("data-pool") === pool; b.setAttribute("aria-selected", on ? "true" : "false"); b.classList.toggle("on", on); });
     var ks = keys(pool), years = [];
@@ -67,15 +68,27 @@
     $("calInfo").textContent = n + " playable day" + (n === 1 ? "" : "s") + " in " + MONTHS[ym.m] + " " + ym.y + " · " + POOLS[pool] + ": " + ks.length + " days, " + ks[0] + " to " + ks[ks.length - 1] + ".";
   }
   function close() { if (dlg && dlg.open) dlg.close(); }
-  function open(cb, startPool) {
+  function open(cb, opt) {
+    var startPool = typeof opt === "string" || opt == null ? opt : opt.pool;
+    var source = opt && typeof opt === "object" ? opt.calendar : null;
+    var tabs = opt && typeof opt === "object" ? opt.tabs : null;
+    var foot = opt && typeof opt === "object" ? opt.foot : null;
     onPick = cb;
-    var go = function () {
+    var go = function (data) {
+      cal = data;
       if (!dlg) build();
-      pool = startPool && cal[startPool] ? startPool : pool; ym = lastYM(pool); draw();
+      document.querySelectorAll("#calTabs [data-pool]").forEach(function (b) {
+        var show = !tabs || tabs.indexOf(b.getAttribute("data-pool")) >= 0;
+        b.hidden = !show;
+      });
+      $("calFoot").textContent = foot || footDefault;
+      pool = startPool && cal[startPool] ? startPool : (cal.deep ? "deep" : Object.keys(cal)[0]);
+      ym = lastYM(pool); draw();
       if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
     };
-    if (cal) return go();
-    fetch("data/calendar.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { cal = j; go(); })
+    if (source) return go(source);
+    if (full) return go(full);
+    fetch("data/calendar.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { full = j; go(full); })
       .catch(function (e) { alert("Couldn't load the calendar (" + e.message + ")."); });
   }
   window.ORB_CAL = { open: open };

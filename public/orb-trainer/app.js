@@ -4,9 +4,8 @@
   // ---- Practice badge thresholds ----
   var BADGE = { reps: 50, acc: 0.55, avgR: 0 };
   var HARD_EXIT_M = 660;           // 11:00 ET
-  var STORE_KEY = "cosOrbTrainer.v2";   // v2 = edge-rule grading (Nov 30, 2026); v1 stats used the old best-read grading
-  var SHARE_URL = "https://cosanalyst.com/orb-trainer/";
-  var SHARE_TEXT = "Practice the opening range on real SPY and SPX mornings: pause at the setup, make the call, get graded in R.";
+  var BASE_URL = "https://cosanalyst.com/orb-trainer/";
+  var STRAT_KEY = "cosOrbStrategy";
 
   var RS = null;                    // data/ruleset.json: which setups are rule trades vs sit-outs
   var NAMES = {};                   // setup key -> display name (from the ruleset)
@@ -24,15 +23,90 @@
     three_bar: "A trend candle, then a pause candle, then a break of the trend candle's body. The stop goes beyond the pause candle. The trainer only counts three-bars that form at the ORH, the mid or the ORL, because random three-bars are noise."
   };
 
+  var STRATS = window.ORB_STRATEGIES;
+  var strat = STRATS.get("mid-orb");
+  var gapIndex = null;
+  function readStrategyId() {
+    var q = new URLSearchParams(location.search).get("strategy");
+    if (q && STRATS.get(q)) return q;
+    try { var saved = localStorage.getItem(STRAT_KEY); if (saved && STRATS.get(saved)) return saved; } catch (e) {}
+    return "mid-orb";
+  }
+  function shareUrl() {
+    return BASE_URL + "?strategy=" + encodeURIComponent(strat.id);
+  }
+  function updateShare() {
+    var u = encodeURIComponent(shareUrl()), t = encodeURIComponent(strat.shareText);
+    $("shX").href = "https://twitter.com/intent/tweet?text=" + t + "&url=" + u;
+    $("shTg").href = "https://t.me/share/url?url=" + u + "&text=" + t;
+    $("shFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + u;
+    $("shRd").href = "https://www.reddit.com/submit?url=" + u + "&title=" + encodeURIComponent(strat.shareTitle);
+    $("shSms").href = "sms:?&body=" + t + "%20" + u;
+  }
+  function applyCopy() {
+    $("heroKicker").textContent = strat.kicker;
+    $("heroTitle").textContent = strat.title;
+    $("heroLede").innerHTML = strat.lede;
+    $("studyNote").innerHTML = strat.study;
+    $("idleStudyRest").textContent = strat.study.replace(/^.*?<\/b>\s*/, "").replace(/<[^>]+>/g, "");
+    $("idleSteps").innerHTML = strat.idleSteps.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+    $("idleTf").innerHTML = strat.idleTf;
+    $("rulesKicker").textContent = strat.rulesKicker;
+    $("rulesTitle").textContent = strat.rulesTitle;
+    $("rulesIntro").textContent = strat.rulesIntro;
+    $("noteATitle").textContent = strat.noteATitle;
+    $("noteABody").innerHTML = strat.noteA;
+    $("noteBTitle").textContent = strat.noteBTitle;
+    $("noteBBody").innerHTML = strat.noteB;
+    document.querySelector("[data-side=long]").textContent = strat.longLabel;
+    document.querySelector("[data-side=short]").textContent = strat.shortLabel;
+    $("poolWrap").hidden = !strat.pool;
+    document.querySelectorAll("#stratToggle [data-strategy]").forEach(function (b) {
+      var on = b.getAttribute("data-strategy") === strat.id;
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    updateShare();
+  }
+  function buildToggle() {
+    var box = $("stratToggle");
+    box.innerHTML = STRATS.order.map(function (id) {
+      var s = STRATS.get(id);
+      return '<button type="button" role="tab" data-strategy="' + s.id + '" aria-selected="false">' + s.label + "</button>";
+    }).join("");
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-strategy]");
+      if (!b || b.getAttribute("data-strategy") === strat.id) return;
+      setStrategy(b.getAttribute("data-strategy"));
+    });
+  }
+  function setStrategy(id, opts) {
+    var next = STRATS.get(id) || STRATS.get("mid-orb");
+    strat = next;
+    try { localStorage.setItem(STRAT_KEY, strat.id); } catch (e) {}
+    if (!opts || !opts.keepUrl) {
+      var url = new URL(location.href);
+      if (strat.id === "mid-orb" && !url.searchParams.get("strategy") && opts && opts.initial) {
+        /* default URL stays clean */
+      } else {
+        url.searchParams.set("strategy", strat.id);
+        history.replaceState(null, "", url.pathname + url.search + url.hash);
+      }
+    }
+    S = loadStats();
+    rulesBuilt = false;
+    applyCopy();
+    renderStats();
+    if (!opts || !opts.initial) { state = "idle"; loadDay(); }
+  }
   var LC = window.LightweightCharts;
   var $ = function (id) { return document.getElementById(id); };
   var C = { ink: "#1A1D1C", ink2: "#3B403E", muted: "#8B8D86", line: "#E6DECF", mint: "#1F8A5B", mintL: "#70E0A5", red: "#C53D32", paper: "#FBF8F1", hollow: "#FBF8F1" };
 
   // ---------- stats ----------
   function blankStats() { return { reps: 0, right: 0, taken: 0, wins: 0, sumR: 0, streak: 0, best: 0, missed: 0, by: {}, seen: [], days: 0 }; }
-  function loadStats() { try { var s = JSON.parse(localStorage.getItem(STORE_KEY)); return s && typeof s.reps === "number" ? Object.assign(blankStats(), s) : blankStats(); } catch (e) { return blankStats(); } }
-  function saveStats() { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {} }
-  var S = loadStats();
+  function loadStats() { try { var s = JSON.parse(localStorage.getItem(strat.statsKey)); return s && typeof s.reps === "number" ? Object.assign(blankStats(), s) : blankStats(); } catch (e) { return blankStats(); } }
+  function saveStats() { try { localStorage.setItem(strat.statsKey, JSON.stringify(S)); } catch (e) {} }
+  var S = blankStats();
 
   // ---------- chart ----------
   var chartEl = $("chart");
@@ -56,7 +130,8 @@
     if (!D || idx < 0) return null;
     var lo = Infinity, hi = -Infinity;
     for (var i = 0; i <= idx; i++) { if (D.l[i] < lo) lo = D.l[i]; if (D.h[i] > hi) hi = D.h[i]; }
-    if (idx >= 14) { lo = Math.min(lo, D.orl); hi = Math.max(hi, D.orh); }
+    if (strat.id === "gap-and-go" && D.gg) { lo = Math.min(lo, D.gg.pdc, D.gg.low); hi = Math.max(hi, D.gg.pdc, D.gg.high); }
+    else if (idx >= 14) { lo = Math.min(lo, D.orl); hi = Math.max(hi, D.orh); }
     if (trade && trade.stop) { lo = Math.min(lo, trade.stop, trade.target); hi = Math.max(hi, trade.stop, trade.target); }
     var pad = (hi - lo) * 0.06 || 1;
     return { priceRange: { minValue: lo - pad, maxValue: hi + pad } };
@@ -99,10 +174,15 @@
 
   // ---------- data ----------
   function fetchJSON(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
-  var mode = "random";
-  function pickDay() {
+  var mode = "random", loadSeq = 0;
+  function dayList() {
+    if (strat.id === "gap-and-go") return (gapIndex && gapIndex.days) || [];
     var pool = $("pool").value;
-    var list = index.days.filter(function (d) { return pool === "all" || d.pool === pool; });
+    return index.days.filter(function (d) { return pool === "all" || d.pool === pool; });
+  }
+  function pickDay() {
+    var list = dayList();
+    if (!list.length) return null;
     var fresh = list.filter(function (d) { return S.seen.indexOf(d.id) < 0; });
     if (!fresh.length) { S.seen = S.seen.filter(function (id) { return !list.some(function (d) { return d.id === id; }); }); fresh = list; }
     var q = new URLSearchParams(location.search).get("day");
@@ -120,25 +200,36 @@
     return rsP;
   }
   function loadDay(forcedId) {
+    var seq = ++loadSeq;
     stop(); mode = forcedId ? "picked" : "random";
     $("loading").hidden = false; $("loading").textContent = forcedId ? "Loading that morning…" : "Loading a random morning…";
     var go = function () {
       var id = forcedId || pickDay();
-      return fetchJSON("data/days/" + id + ".json").then(startDay);
+      if (!id) { $("loading").hidden = false; $("loading").textContent = "No mornings in this strategy's pool."; return; }
+      if (forcedId && strat.id === "gap-and-go" && gapIndex && !gapIndex.days.some(function (d) { return d.id === forcedId; })) {
+        $("loading").hidden = false; $("loading").textContent = "That morning isn't a 0.30% gap day. Loading one that is…";
+        id = pickDay();
+      }
+      return fetchJSON("data/days/" + id + ".json").then(function (day) { if (seq === loadSeq) startDay(day); });
     };
-    (index ? go() : Promise.all([fetchJSON("data/index.json"), loadRuleset()]).then(function (a) { index = a[0]; return go(); })).catch(function (e) { $("loading").hidden = false; $("loading").textContent = "Couldn't load replay data (" + e.message + ")."; });
+    var ready = index && (strat.id !== "gap-and-go" || gapIndex);
+    (ready ? go() : Promise.all([fetchJSON("data/index.json"), fetchJSON("data/gap-days.json"), loadRuleset()]).then(function (a) { index = a[0]; gapIndex = a[1]; return go(); })).catch(function (e) { $("loading").hidden = false; $("loading").textContent = "Couldn't load replay data (" + e.message + ")."; });
   }
   function startDay(day) {
     D = day; idx = -1; nextDec = 0; trade = null; log = []; markers = []; pendingMarks = []; forwardTo = -1; clearLines();
+    if (strat.id === "gap-and-go") {
+      D.gg = window.ORB_STRATEGIES.analyzeGap(D);
+      D.dec = D.gg ? [D.gg] : [];
+    } else D.gg = null;
     if (D.prev) setLine("pdc", D.prev.pdc, { color: "rgba(26,29,28,0.35)", lineStyle: LC.LineStyle.Dotted, title: "Prior close", axisLabelVisible: false });
     if (mode === "picked") { $("sym").textContent = (D.sym === "SPY" ? "SPY" : "SPX") + " · " + niceDate(D.date, true); $("sym").className = "pill picked"; }
     else { $("sym").textContent = (D.sym === "SPY" ? "SPY" : "SPX") + " · date hidden"; $("sym").className = "pill"; }
-    $("bias").textContent = "Range forming"; $("bias").className = "pill quiet";
+    $("bias").textContent = strat.biasIdle; $("bias").className = "pill quiet";
     $("clock").textContent = "9:29 ET";
     step(); // reveal 9:30
     render(); fitView(); $("loading").hidden = true;
     show("pIdle"); setPlayLabel(); hideToast();
-    window.__orb = { id: D.id, decs: D.dec.length, mode: mode, sym: D.sym, date: mode === "picked" ? D.date : null };
+    window.__orb = { id: D.id, decs: D.dec.length, mode: mode, sym: D.sym, strategy: strat.id, date: mode === "picked" ? D.date : null, gap: D.gg || null };
   }
 
   // ---------- replay ----------
@@ -172,9 +263,29 @@
     if (idx >= D.m.length - 1) { endDay(); return false; }
     return state === "playing";
   }
+  function gapSigned(pct) { return (pct >= 0 ? "+" : "−") + Math.abs(pct).toFixed(2) + "%"; }
+  function updateGapBias() {
+    var g = D.gg, b = $("bias");
+    if (!g) { b.textContent = strat.biasIdle; b.className = "pill quiet"; return; }
+    var dir = g.gapPct >= 0 ? "Gap up " : "Gap down ";
+    b.textContent = dir + gapSigned(g.gapPct) + " · " + g.candle + " candle";
+    b.className = "pill " + (g.candle === "green" ? "bull" : g.candle === "red" ? "bear" : "quiet");
+  }
   function onBar(i) {
     var m = D.m[i];
     $("clock").textContent = clockOf(i) + " ET";
+    if (strat.id === "gap-and-go") {
+      if (D.gg && i === D.gg.i) {
+        $("clock").textContent = "9:35 ET";
+        setLine("hi5", D.gg.high, { color: C.ink, lineWidth: 2, title: "5-min high" });
+        setLine("lo5", D.gg.low, { color: C.ink, lineWidth: 2, title: "5-min low" });
+        markers.push({ time: tOf(TODAY0, m), position: "aboveBar", color: C.muted, shape: "square", size: 0.4, text: "9:35" });
+        toast("<b>9:35 ET · First candle closed.</b> Gap " + gapSigned(D.gg.gapPct) + " · " + D.gg.candle + " candle.", 4500);
+        updateGapBias();
+      }
+      pendingMarks = pendingMarks.filter(function (p) { if (p.j <= i) { markers.push(p.mk); return false; } return true; });
+      return;
+    }
     if (m === 569 + ((RS && RS.anchorMinutes) || 15)) { // last range bar closed -> range locked
       setLine("orh", D.orh, { color: C.ink, lineWidth: 2, title: "ORH" });
       setLine("mid", D.mid, { color: C.mint, lineWidth: 2, lineStyle: LC.LineStyle.Dashed, title: "mid" });
@@ -204,8 +315,16 @@
   var cur = null;
   function askDecision(d) {
     cur = d; window.__orbCur = d; setPlayLabel(); hideToast();
+    $("dPrompt").textContent = strat.decidePrompt;
+    if (d.kind === "gap") {
+      $("dTime").textContent = "Decision point · 9:35 ET";
+      var dir = d.gapPct >= 0 ? "up" : "down";
+      $("dContext").innerHTML = "Gap " + dir + " <b>" + gapSigned(d.gapPct) + "</b> from yesterday's close " + fmt(d.pdc) + ". First candle <b>" + d.candle + "</b>: open " + fmt(d.open) + ", 9:35 close " + fmt(d.close) + ". 5-min high " + fmt(d.high) + " · low " + fmt(d.low) + ".";
+      show("pDecide"); focusPanel();
+      return;
+    }
     $("dTime").textContent = "Decision point · " + clockOf(d.i) + " ET";
-    $("dEntry").textContent = fmt(d.entry); $("dOrh").textContent = fmt(D.orh); $("dMid").textContent = fmt(D.mid); $("dOrl").textContent = fmt(D.orl);
+    $("dContext").innerHTML = 'Entry is this bar\'s close: <b id="dEntry">' + fmt(d.entry) + '</b>. Range: ORH <span id="dOrh">' + fmt(D.orh) + '</span> · mid <span id="dMid">' + fmt(D.mid) + '</span> · ORL <span id="dOrl">' + fmt(D.orl) + "</span>";
     setLine("entry", d.entry, { color: C.ink2, lineStyle: LC.LineStyle.Dotted, title: "entry", lineWidth: 1 });
     show("pDecide"); focusPanel();
   }
@@ -215,6 +334,7 @@
     return { stop: d.opp.stop, target: d.opp.target, src: "trainer", note: "Trainer default: the same distance as the setup's stop, on the other side.", tnote: "same reward-to-risk as the setup", mode: "touch" };
   }
   function chooseSide(side) {
+    if (cur && cur.kind === "gap") { trade = { side: side }; return gradeGap(); }
     if (side === "skip") { trade = { side: "skip" }; return runForward(); }
     var p = planFor(side);
     trade = { side: side, dir: side === "long" ? 1 : -1, entry: cur.entry, stop: p.stop, defStop: p.stop, target: p.target, src: p.src, note: p.note, tnote: p.tnote, mode: p.mode };
@@ -313,6 +433,38 @@
     what += " Going " + opp + " instead would have made " + rs(d.opp.r) + ".";
     return [why, stopL, what];
   }
+  function gradeGap() {
+    stop();
+    var d = cur, t = trade, right = t.side === d.correct;
+    S.reps++;
+    if (right) { S.right++; S.streak++; S.best = Math.max(S.best, S.streak); } else S.streak = 0;
+    if (t.side !== "skip") S.taken++;
+    var by = S.by[d.k] || (S.by[d.k] = { n: 0, right: 0, missed: 0 });
+    by.n++; if (right) by.right++;
+    var missed = t.side === "skip" && d.correct !== "skip";
+    if (missed) { S.missed++; by.missed++; }
+    saveStats(); renderStats();
+    log.push({ i: d.i, k: d.k, kind: "gap", side: t.side, r: 0, right: right, correct: d.correct });
+    var call = d.correct === "long" ? "Long (call)" : d.correct === "short" ? "Short (put)" : "Skip";
+    var b = $("rBadge");
+    b.textContent = right ? "Right" : "Miss";
+    b.className = "rbadge " + (right ? "win" : "loss");
+    $("rKind").textContent = right ? "Right read" : "Wrong read";
+    if (d.correct === "skip") $("rTitle").textContent = right ? "No alert. The gap and the first candle don't agree." : "No alert on this open. The rule is to skip.";
+    else $("rTitle").textContent = right ? "Take it. The gap and the first candle agree." : "This open qualifies. The rule is to take the " + (d.correct === "long" ? "call" : "put") + ".";
+    var you = t.side === "skip" ? "You skipped" : "You went " + (t.side === "long" ? "long (call)" : "short (put)");
+    $("rRead").innerHTML = you + ". Right read: <b class='" + (right ? "ok" : "no") + "'>" + call + "</b>.";
+    $("rSetup").textContent = "Gap-and-Go · " + (d.correct === "skip" ? "no alert" : "alert");
+    $("rSee").setAttribute("data-rule", "gap-and-go");
+    var why = d.correct === "skip"
+      ? "<li><b>Why Skip:</b> " + (d.candle === "flat" ? "The first candle closed flat, so it does not agree with the gap." : "The first candle closed " + d.candle + " and the gap was " + gapSigned(d.gapPct) + ". They have to point the same way.") + "</li>"
+      : "<li><b>Why the " + (d.correct === "long" ? "call" : "put") + ":</b> the open gapped " + gapSigned(d.gapPct) + " and the first 5-minute candle closed " + d.candle + ".</li>";
+    $("rSum").innerHTML = why +
+      "<li><b>Guide exit, not a stock stop:</b> sell the option at +50% or at −50%, whichever comes first. If neither hits, close at 3:55 PM ET.</li>" +
+      "<li><b>This morning:</b> the replay has SPY bars only, so it does not grade an R and does not invent whether +50% or −50% printed.</li>";
+    state = "result";
+    show("pResult"); focusPanel(); setPlayLabel();
+  }
   function showResult() {
     stop();
     var d = cur, t = trade;
@@ -354,6 +506,11 @@
     show("pResult"); focusPanel(); setPlayLabel();
   }
   function cont() {
+    if (cur && cur.kind === "gap") {
+      nextDec = D.dec.length;
+      trade = null; cur = null; state = "playing"; show("pIdle"); play();
+      return;
+    }
     dropLine("entry"); dropLine("stop"); dropLine("target");
     nextDec++; trade = null; cur = null; state = "playing"; show("pIdle"); play();
   }
@@ -368,11 +525,15 @@
     var html = "";
     if (!log.length) html = "<div class='row'>No graded calls this session.</div>";
     log.forEach(function (x) {
-      html += "<div class='row'><span>" + clockOf(x.i) + " ET · " + (NAMES[x.k] || x.k) + "</span><span>You: " + x.side + " · right read: " + (x.correct === "skip" ? "skip" : "take " + x.correct) + " · " +
-        (x.side === "skip" ? "0R" : "<b class='" + (x.r > 0 ? "pos" : "neg") + "'>" + (x.r > 0 ? "+" : "") + x.r.toFixed(2) + "R</b>") + (x.right ? " ✓" : " ✗") + "</span></div>";
+      var name = x.kind === "gap" ? "Gap-and-Go" : (NAMES[x.k] || x.k);
+      var score = x.kind === "gap" ? "read only" : (x.side === "skip" ? "0R" : "<b class='" + (x.r > 0 ? "pos" : "neg") + "'>" + (x.r > 0 ? "+" : "") + x.r.toFixed(2) + "R</b>");
+      html += "<div class='row'><span>" + (x.kind === "gap" ? "9:35" : clockOf(x.i)) + " ET · " + name + "</span><span>You: " + x.side + " · right read: " + (x.correct === "skip" ? "skip" : "take " + x.correct) + " · " +
+        score + (x.right ? " ✓" : " ✗") + "</span></div>";
     });
-    var tot = log.reduce(function (a, x) { return a + x.r; }, 0);
-    if (log.length) html += "<div class='row'><span><b>Session total</b></span><span><b class='" + (tot > 0 ? "pos" : "neg") + "'>" + (tot > 0 ? "+" : "") + tot.toFixed(2) + "R</b> · " + log.filter(function (x) { return x.right; }).length + "/" + log.length + " right reads</span></div>";
+    var scored = log.filter(function (x) { return x.kind !== "gap"; });
+    var tot = scored.reduce(function (a, x) { return a + x.r; }, 0);
+    if (scored.length) html += "<div class='row'><span><b>Session total</b></span><span><b class='" + (tot > 0 ? "pos" : "neg") + "'>" + (tot > 0 ? "+" : "") + tot.toFixed(2) + "R</b> · " + log.filter(function (x) { return x.right; }).length + "/" + log.length + " right reads</span></div>";
+    else if (log.length) html += "<div class='row'><span><b>Session</b></span><span>" + log.filter(function (x) { return x.right; }).length + "/" + log.length + " right reads · option result not replayed</span></div>";
     $("doneList").innerHTML = html;
     show("pDone"); focusPanel();
     window.__orbDone = true;
@@ -398,17 +559,32 @@
   function hideToast() { $("toast").hidden = true; }
   function pctTxt(a, b) { return b ? Math.round(100 * a / b) + "%" : "–"; }
   function renderStats() {
-    $("stReps").textContent = S.reps; $("stAcc").textContent = pctTxt(S.right, S.reps); $("stWin").textContent = pctTxt(S.wins, S.taken);
+    var readOnly = strat.grade === "read";
+    $("stReps").textContent = S.reps; $("stAcc").textContent = pctTxt(S.right, S.reps);
+    $("stWinLabel").textContent = readOnly ? "option result (not replayed)" : "win rate (trades taken)";
+    $("stAvgLabel").textContent = readOnly ? "average R (not used here)" : "average R per trade";
+    $("stMissedLabel").textContent = readOnly ? "missed alerts (skipped a qualifying open)" : "missed rule trades (skipped one of the 2 rules)";
     var avg = S.taken ? S.sumR / S.taken : null;
-    $("stAvgR").textContent = avg === null ? "–" : (avg > 0 ? "+" : "") + avg.toFixed(2) + "R";
+    $("stWin").textContent = readOnly ? "–" : pctTxt(S.wins, S.taken);
+    $("stAvgR").textContent = readOnly || avg === null ? "–" : (avg > 0 ? "+" : "") + avg.toFixed(2) + "R";
     $("stStreak").textContent = S.streak; $("stBest").textContent = S.best; $("stMissed").textContent = S.missed;
     var rows = "";
-    Object.keys(NAMES).filter(function (k) { return RS.byK[k].role === "edge"; }).concat(Object.keys(NAMES).filter(function (k) { return RS.byK[k].role !== "edge"; })).forEach(function (k) { var b = S.by[k]; rows += "<tr><td>" + NAMES[k] + "</td><td>" + (b ? b.n : 0) + "</td><td>" + (b ? pctTxt(b.right, b.n) : "–") + "</td><td>" + (b ? b.missed : 0) + "</td></tr>"; });
+    if (readOnly) {
+      var b0 = S.by["gap-and-go"];
+      rows = "<tr><td>Gap-and-Go</td><td>" + (b0 ? b0.n : 0) + "</td><td>" + (b0 ? pctTxt(b0.right, b0.n) : "–") + "</td><td>" + (b0 ? b0.missed : 0) + "</td></tr>";
+    } else if (RS) {
+      Object.keys(NAMES).filter(function (k) { return RS.byK[k].role === "edge"; }).concat(Object.keys(NAMES).filter(function (k) { return RS.byK[k].role !== "edge"; })).forEach(function (k) { var b = S.by[k]; rows += "<tr><td>" + NAMES[k] + "</td><td>" + (b ? b.n : 0) + "</td><td>" + (b ? pctTxt(b.right, b.n) : "–") + "</td><td>" + (b ? b.missed : 0) + "</td></tr>"; });
+    }
     $("stSetups").innerHTML = rows;
-    var acc = S.reps ? S.right / S.reps : 0, earned = S.reps >= BADGE.reps && acc >= BADGE.acc && avg !== null && avg > BADGE.avgR;
+    var acc = S.reps ? S.right / S.reps : 0, earned = !readOnly && S.reps >= BADGE.reps && acc >= BADGE.acc && avg !== null && avg > BADGE.avgR;
     var bd = $("badge"); bd.className = "badge " + (earned ? "earned" : "locked");
-    bd.textContent = earned ? "✓ Ready for real money (start small)" : "Ready for real money: " + Math.min(S.reps, BADGE.reps) + "/" + BADGE.reps + " reps";
-    $("badgeRule").textContent = "The badge unlocks at " + BADGE.reps + " graded reps, " + Math.round(BADGE.acc * 100) + "%+ right reads and a positive average R. It's a practice milestone, not a promise of results. Stats are saved only in this browser.";
+    if (readOnly) {
+      bd.textContent = "Practice reads: " + S.reps;
+      $("badgeRule").textContent = "Gap-and-Go stats here are right reads on the open. The guide's +50% / −50% option record is in the Rules tab. This replay does not turn those reads into R. Stats are saved only in this browser.";
+    } else {
+      bd.textContent = earned ? "✓ Ready for real money (start small)" : "Ready for real money: " + Math.min(S.reps, BADGE.reps) + "/" + BADGE.reps + " reps";
+      $("badgeRule").textContent = "The badge unlocks at " + BADGE.reps + " graded reps, " + Math.round(BADGE.acc * 100) + "%+ right reads and a positive average R. It's a practice milestone, not a promise of results. Stats are saved only in this browser.";
+    }
   }
 
   $("btnPlay").addEventListener("click", function () { if (state === "playing" || state === "forward") pause(); else play(); });
@@ -416,9 +592,22 @@
   $("speed").addEventListener("input", function () { $("speedOut").textContent = speed() + "×"; });
   function niceDate(s, short) { return new Date(s + "T12:00:00Z").toLocaleDateString("en-US", { weekday: short ? "short" : "long", month: short ? "short" : "long", day: "numeric", year: "numeric", timeZone: "UTC" }); }
   document.querySelectorAll("[data-random]").forEach(function (b) { b.addEventListener("click", function () { state = "idle"; loadDay(); if (b.closest(".hero")) $("trainer").scrollIntoView({ behavior: "smooth", block: "start" }); }); });
+  function gapCalOptions() {
+    var deep = {};
+    ((gapIndex && gapIndex.days) || []).forEach(function (d) { deep[d.date] = d.id; });
+    return { pool: "deep", tabs: ["deep"], calendar: { deep: deep }, foot: strat.calFoot };
+  }
+  function openCalendar() {
+    var launch = function () {
+      var opt = strat.id === "gap-and-go" ? gapCalOptions() : ($("pool").value === "spx" ? "spx" : "deep");
+      window.ORB_CAL.open(function (p) { state = "idle"; loadDay(p.id); $("trainer").scrollIntoView({ behavior: "smooth", block: "start" }); }, opt);
+    };
+    if (strat.id === "gap-and-go" && !gapIndex) fetchJSON("data/gap-days.json").then(function (j) { gapIndex = j; launch(); }).catch(function (e) { alert("Couldn't load gap days (" + e.message + ")."); });
+    else launch();
+  }
   document.querySelectorAll("[data-open-cal]").forEach(function (b) { b.addEventListener("click", function () {
     if (state === "playing" || state === "forward") pause();
-    window.ORB_CAL.open(function (p) { state = "idle"; loadDay(p.id); $("trainer").scrollIntoView({ behavior: "smooth", block: "start" }); }, $("pool").value === "spx" ? "spx" : "deep");
+    openCalendar();
   }); });
   $("btnNext").addEventListener("click", function () { state = "idle"; loadDay(); });
   $("pool").addEventListener("change", function () { state = "idle"; loadDay(); });
@@ -446,11 +635,13 @@
   chartEl.addEventListener("pointerup", endDrag, true); chartEl.addEventListener("pointercancel", endDrag, true);
 
   // ---------- rules dialog ----------
-  var dlg = $("rulesDlg"), rulesBuilt = false;
+  var dlg = $("rulesDlg"), rulesBuilt = false, rulesFor = null;
   function openRules(k) { loadRuleset().then(function () { openRules2(k); }); }
   function openRules2(k) {
-    if (!rulesBuilt) { $("rulesBody").innerHTML = window.ORB_RULES.html(); rulesBuilt = true;
-      $("rulesBody").addEventListener("click", function (e) { var c = e.target.closest("[data-rule]"); if (c) { e.preventDefault(); jump(c.getAttribute("data-rule")); } }); }
+    if (!rulesBuilt || rulesFor !== strat.id) {
+      $("rulesBody").innerHTML = strat.rulesHtml ? strat.rulesHtml() : window.ORB_RULES.html();
+      rulesBuilt = true; rulesFor = strat.id;
+    }
     if (state === "playing" || state === "forward") { var wasFwd = state === "forward"; stop(); if (!wasFwd) state = "paused"; dlg.__resumeFwd = wasFwd; setPlayLabel(); }
     if (typeof dlg.showModal === "function") { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute("open", "");
     if (k) jump(k); else $("rulesBody").scrollTop = 0;
@@ -477,21 +668,18 @@
     else if (state === "decide" && (e.key === "l" || e.key === "s" || e.key === "k")) chooseSide({ l: "long", s: "short", k: "skip" }[e.key]);
   });
 
-  // share
-  (function () {
-    var u = encodeURIComponent(SHARE_URL), t = encodeURIComponent(SHARE_TEXT);
-    $("shX").href = "https://twitter.com/intent/tweet?text=" + t + "&url=" + u;
-    $("shTg").href = "https://t.me/share/url?url=" + u + "&text=" + t;
-    $("shFb").href = "https://www.facebook.com/sharer/sharer.php?u=" + u;
-    $("shRd").href = "https://www.reddit.com/submit?url=" + u + "&title=" + encodeURIComponent("ORB Replay Trainer: practice SPY and SPX opening-range setups");
-    $("shSms").href = "sms:?&body=" + t + "%20" + u;
-    $("shCopy").addEventListener("click", function () {
-      var done = function () { $("shCopy").textContent = "Copied ✓"; setTimeout(function () { $("shCopy").textContent = "Copy link"; }, 1800); };
-      if (navigator.clipboard) navigator.clipboard.writeText(SHARE_URL).then(done, function () { prompt("Copy this link:", SHARE_URL); });
-      else prompt("Copy this link:", SHARE_URL);
-    });
-    if (navigator.share) { $("shNative").hidden = false; $("shNative").addEventListener("click", function () { navigator.share({ title: "ORB Replay Trainer", text: SHARE_TEXT, url: SHARE_URL }).catch(function () {}); }); }
-  })();
+  $("shCopy").addEventListener("click", function () {
+    var done = function () { $("shCopy").textContent = "Copied ✓"; setTimeout(function () { $("shCopy").textContent = "Copy link"; }, 1800); };
+    var link = shareUrl();
+    if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, function () { prompt("Copy this link:", link); });
+    else prompt("Copy this link:", link);
+  });
+  if (navigator.share) { $("shNative").hidden = false; $("shNative").addEventListener("click", function () { navigator.share({ title: strat.label, text: strat.shareText, url: shareUrl() }).catch(function () {}); }); }
 
-  renderStats(); setPlayLabel(); loadDay();
+  $("rulesBody").addEventListener("click", function (e) { var c = e.target.closest("[data-rule]"); if (c) { e.preventDefault(); jump(c.getAttribute("data-rule")); } });
+
+  buildToggle();
+  setStrategy(readStrategyId(), { initial: true });
+  setPlayLabel();
+  loadDay();
 })();
