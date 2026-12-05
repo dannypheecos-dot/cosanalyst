@@ -17,7 +17,7 @@ const article: Article = {
   "asOf": "BTC $53,724 and ETH $1,536.54 on CoinGecko as of 2:14:35 AM PT Dec 3, 2026; Coinbase last trade BTC $53,558.22 and ETH $1,529.33 at 2:15:39 AM PT",
   "displayTime": "Dec 3, 2026 · 2:24 AM PT",
   "publishedAt": "2026-12-03T02:24:00-08:00",
-  "updatedAt": "2026-12-05T05:20:00-08:00",
+  "updatedAt": "2026-12-05T10:20:00-08:00",
   "ogImage": "/og/why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03-og.png",
   "ogAlt": "CosAnalyst card: Bitcoin just broke under $53,000. A two-year low is gone. A cream editorial card with a paper-cut gold coin stack toppling to the right, a red coin sliding off and a red down marker, plus chips reading BTC UNDER $53,000 and CUT A TWO-YEAR LOW.",
   "body": [
@@ -26,6 +26,10 @@ const article: Article = {
       "src": "/og/why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03.png",
       "alt": "CosAnalyst card: Bitcoin just broke under $53,000. A two-year low is gone. A cream editorial card with a paper-cut gold coin stack toppling to the right, a red coin sliding off and a red down marker, plus chips reading BTC UNDER $53,000 and CUT A TWO-YEAR LOW.",
       "caption": "Bitcoin broke under $53,000 in the early hours of Dec. 3, 2026, cutting through last month's two-year low as leveraged longs were flushed again. Prices as of about 2:15 AM PT. NOT ADVICE"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 5, 2026, 1:20 PM ET: OpenAI and Anthropic published a joint statement on recent advances in cryptography. They said researchers at both companies, while testing unreleased models in recent months, separately found weaknesses in some of the cryptography that protects the internet. They said the weaknesses are in the underlying mathematics and have always existed, that the findings do not affect NIST's post-quantum standards, and that they are not an immediate threat to the public. Both companies said they reported the weaknesses to the US government, which referred to them in its Dec. 2 announcement, and that they are moving their own systems to post-quantum cryptography in the first half of 2027. They are not publishing their methods or exact discovery timelines. Axios reported the administration also issued a statement aimed at calming encryption fears. Binance said it is moving its cold wallets to fresh addresses as a post-quantum precaution and putting at least $10 million toward Bitcoin and Ethereum security work. A Coinbase spot check at 1:15 PM ET showed bitcoin at $44,282 and ether at $1,346, up about 7.8% and 7.5% from the 8:09 AM ET check. Still not public: which schemes the weaknesses touch and whether they bear on the elliptic-curve signatures Bitcoin uses.**"
     },
     {
       "type": "p",

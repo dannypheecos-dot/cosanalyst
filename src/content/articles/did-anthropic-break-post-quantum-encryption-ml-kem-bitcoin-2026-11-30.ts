@@ -16,7 +16,7 @@ const article: Article = {
   "asOf": "Crypto prices as of about 11:12 AM PT Nov 30, 2026 (CoinGecko); ANT late morning PT (StockAnalysis)",
   "displayTime": "Nov 30, 2026 · 11:18 AM PT",
   "publishedAt": "2026-11-30T11:18:00-08:00",
-  "updatedAt": "2026-12-03T02:24:00-08:00",
+  "updatedAt": "2026-12-05T10:20:00-08:00",
   "ogImage": "/og/did-anthropic-break-post-quantum-encryption-ml-kem-bitcoin-2026-11-30-og.png",
   "ogAlt": "CosAnalyst card: Did Anthropic break post-quantum encryption? A cracked paper-cut padlock over a lattice grid, with chips reading QUANTUM ALGORITHM REPORTED and NOT RSA, NOT BITCOIN.",
   "body": [
@@ -25,6 +25,10 @@ const article: Article = {
       "src": "/og/did-anthropic-break-post-quantum-encryption-ml-kem-bitcoin-2026-11-30.png",
       "alt": "CosAnalyst card: Did Anthropic break post-quantum encryption? A cracked paper-cut padlock over a lattice grid, with chips reading QUANTUM ALGORITHM REPORTED and NOT RSA, NOT BITCOIN.",
       "caption": "Anthropic is reported to be preparing research on a quantum attack on ML-KEM, the lattice-based post-quantum encryption standard. Reports from the Guardian, Reuters and WIRED, Nov. 30, 2026 · NOT ADVICE"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 5, 2026, 1:20 PM ET: OpenAI and Anthropic published a joint statement on recent advances in cryptography. They said researchers at both companies, while testing unreleased models in recent months, separately found weaknesses in some of the cryptography that protects the internet. They said the weaknesses are in the underlying mathematics and have always existed, that the findings do not affect NIST's post-quantum standards, and that they are not an immediate threat to the public. Both companies said they reported the weaknesses to the US government, which referred to them in its Dec. 2 announcement, and that they are moving their own systems to post-quantum cryptography in the first half of 2027. They are not publishing their methods or exact discovery timelines. Axios reported the administration also issued a statement aimed at calming encryption fears. Binance said it is moving its cold wallets to fresh addresses as a post-quantum precaution and putting at least $10 million toward Bitcoin and Ethereum security work. A Coinbase spot check at 1:15 PM ET showed bitcoin at $44,282 and ether at $1,346, up about 7.8% and 7.5% from the 8:09 AM ET check. Still not public: which schemes the weaknesses touch and whether they bear on the elliptic-curve signatures Bitcoin uses.**"
     },
     {
       "type": "p",
