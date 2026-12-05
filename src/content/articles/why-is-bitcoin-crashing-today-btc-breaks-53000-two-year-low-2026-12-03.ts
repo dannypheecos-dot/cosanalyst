@@ -2,11 +2,11 @@ import type { Article } from "@/content/types";
 
 const article: Article = {
   "slug": "why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03",
-  "title": "Why Is Bitcoin Crashing Today? Under $45,000 After a $1.47 Billion Liquidation Hour",
-  "titleTag": "Why Is Bitcoin Crashing Today? Under $45K, $1.47B Liquidated",
-  "schemaHeadline": "Why Is Bitcoin Crashing Today? Under $45,000 After a $1.47 Billion Liquidation Hour",
-  "dek": "Bitcoin fell under $45,000 on Dec. 4 as about $1.47 billion in crypto positions were liquidated in an hour, per Cointelegraph, a day after it broke under $53,000 and last month's two-year low. Here is the tape, what the market is fearing, and why the official cryptography warnings are not a proven cause.",
-  "metaDescription": "Bitcoin fell under $45,000 on Dec. 4 after $1.47 billion in crypto positions were liquidated in an hour. What the tape showed, what outlets reported, and what is not proven.",
+  "title": "Why Is Bitcoin Crashing Today? It Hit $42,000 Before a Bounce",
+  "titleTag": "Why Is Bitcoin Crashing Today? It Hit $42K Before a Bounce",
+  "schemaHeadline": "Why Is Bitcoin Crashing Today? It Hit $42,000 Before a Bounce",
+  "dek": "Bitcoin briefly fell under $42,000 on Dec. 4, down nearly 20% on the day, as roughly $2 billion in levered positions were liquidated in under an hour and Reuters reported a margin call on Trump Media's bitcoin-backed loan. Then it bounced. Here is the tape, what outlets reported, and what is not proven.",
+  "metaDescription": "Bitcoin briefly fell under $42,000 on Dec. 4 as about $2 billion was liquidated in under an hour and Trump Media met a margin call, per Reuters. Then BTC bounced to near $44,700.",
   "date": "2026-12-03",
   "section": "crypto",
   "also": [
@@ -17,7 +17,7 @@ const article: Article = {
   "asOf": "BTC $53,724 and ETH $1,536.54 on CoinGecko as of 2:14:35 AM PT Dec 3, 2026; Coinbase last trade BTC $53,558.22 and ETH $1,529.33 at 2:15:39 AM PT",
   "displayTime": "Dec 3, 2026 · 2:24 AM PT",
   "publishedAt": "2026-12-03T02:24:00-08:00",
-  "updatedAt": "2026-12-04T15:15:00-08:00",
+  "updatedAt": "2026-12-04T16:15:00-08:00",
   "ogImage": "/og/why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03-og.png",
   "ogAlt": "CosAnalyst card: Bitcoin just broke under $53,000. A two-year low is gone. A cream editorial card with a paper-cut gold coin stack toppling to the right, a red coin sliding off and a red down marker, plus chips reading BTC UNDER $53,000 and CUT A TWO-YEAR LOW.",
   "body": [
@@ -26,6 +26,10 @@ const article: Article = {
       "src": "/og/why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03.png",
       "alt": "CosAnalyst card: Bitcoin just broke under $53,000. A two-year low is gone. A cream editorial card with a paper-cut gold coin stack toppling to the right, a red coin sliding off and a red down marker, plus chips reading BTC UNDER $53,000 and CUT A TWO-YEAR LOW.",
       "caption": "Bitcoin broke under $53,000 in the early hours of Dec. 3, 2026, cutting through last month's two-year low as leveraged longs were flushed again. Prices as of about 2:15 AM PT. NOT ADVICE"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 4, 2026, 7:15 PM ET: Bitcoin briefly fell under $42,000, down nearly 20% on the day, then bounced. Watcher Guru (6:11 PM ET) and The Kobeissi Letter (6:12 PM ET) said about $1.9 billion to $2 billion in levered positions were liquidated in 30 to 60 minutes, and Lookonchain counted $2.37 billion liquidated in the past hour at 6:28 PM ET. Watcher Guru said at 7:05 PM ET that $3.65 billion was liquidated in 24 hours, the crypto market's 5th largest single-day liquidation event on record. Reuters reported at about 6:27 PM ET, citing a person familiar with the matter, that Trump Media (DJT) received a margin call from its crypto lender Blockchain.com and transferred $25 million to cover it; Blockchain.com declined to comment. Trump Media borrowed $200 million from Blockchain.com and $250 million from Coinbase earlier this week against bitcoin collateral, per its SEC filing. Lookonchain also flagged Trump Media moving another 575.5 BTC, including 150 BTC to Binance; that is on-chain tracking, not a company statement. A Coinbase spot check at 7:12 PM ET showed bitcoin at $44,659.77, about 6% above the sub-$42,000 low and above our 6:11 PM ET check of $43,870.51, but still deep in the red for the day. Liquidation totals are outlet estimates from exchange data. A bounce after a flush does not tell you the selling is over, and none of this is a forecast.**"
     },
     {
       "type": "p",
@@ -229,6 +233,22 @@ const article: Article = {
     {
       "type": "h2",
       "text": "FAQ"
+    },
+    {
+      "type": "h3",
+      "text": "What was Bitcoin's low today?"
+    },
+    {
+      "type": "p",
+      "text": "Bitcoin briefly traded under $42,000 on Dec. 4, 2026, down nearly 20% on the day, during a liquidation wave that Watcher Guru and The Kobeissi Letter put at about $2 billion in under an hour. It then bounced; a Coinbase spot check at 7:12 PM ET showed $44,659.77."
+    },
+    {
+      "type": "h3",
+      "text": "Did Trump Media get a margin call on its bitcoin loan?"
+    },
+    {
+      "type": "p",
+      "text": "Yes, according to Reuters, which reported on Dec. 4, 2026, citing a person familiar with the matter, that Trump Media received a margin call from Blockchain.com on its bitcoin-backed loan and transferred $25 million to cover it. Blockchain.com declined to comment."
     },
     {
       "type": "h3",
