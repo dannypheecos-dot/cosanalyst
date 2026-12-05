@@ -2,11 +2,11 @@ import type { Article } from "@/content/types";
 
 const article: Article = {
   "slug": "why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03",
-  "title": "Why Is Bitcoin Crashing Today? It Hit $42,000 Before a Bounce",
-  "titleTag": "Why Is Bitcoin Crashing Today? It Hit $42K Before a Bounce",
-  "schemaHeadline": "Why Is Bitcoin Crashing Today? It Hit $42,000 Before a Bounce",
-  "dek": "Bitcoin briefly fell under $42,000 on Dec. 4, down nearly 20% on the day, as roughly $2 billion in levered positions were liquidated in under an hour and Reuters reported a margin call on Trump Media's bitcoin-backed loan. Then it bounced. Here is the tape, what outlets reported, and what is not proven.",
-  "metaDescription": "Bitcoin briefly fell under $42,000 on Dec. 4 as about $2 billion was liquidated in under an hour and Trump Media met a margin call, per Reuters. Then BTC bounced to near $44,700.",
+  "title": "Why Is Bitcoin Crashing Today? Under $42,000, Lowest Since Early 2024",
+  "titleTag": "Why Is Bitcoin Crashing Today? Under $42K, Lowest Since 2024",
+  "schemaHeadline": "Why Is Bitcoin Crashing Today? Under $42,000, Lowest Since Early 2024",
+  "dek": "Bitcoin fell back under $42,000 early Saturday, Dec. 5, its lowest level since early 2024, after a false rumor that Satoshi Nakamoto had moved coins. Ether slid toward $1,250. Here is the tape, what Arkham actually said, and what is not proven.",
+  "metaDescription": "Bitcoin fell under $42,000 on Dec. 5, lowest since early 2024, after a false Satoshi rumor. Arkham says the 50 BTC moved likely belongs to another early miner, not Satoshi.",
   "date": "2026-12-03",
   "section": "crypto",
   "also": [
@@ -17,7 +17,7 @@ const article: Article = {
   "asOf": "BTC $53,724 and ETH $1,536.54 on CoinGecko as of 2:14:35 AM PT Dec 3, 2026; Coinbase last trade BTC $53,558.22 and ETH $1,529.33 at 2:15:39 AM PT",
   "displayTime": "Dec 3, 2026 · 2:24 AM PT",
   "publishedAt": "2026-12-03T02:24:00-08:00",
-  "updatedAt": "2026-12-04T16:15:00-08:00",
+  "updatedAt": "2026-12-05T05:20:00-08:00",
   "ogImage": "/og/why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03-og.png",
   "ogAlt": "CosAnalyst card: Bitcoin just broke under $53,000. A two-year low is gone. A cream editorial card with a paper-cut gold coin stack toppling to the right, a red coin sliding off and a red down marker, plus chips reading BTC UNDER $53,000 and CUT A TWO-YEAR LOW.",
   "body": [
@@ -26,6 +26,10 @@ const article: Article = {
       "src": "/og/why-is-bitcoin-crashing-today-btc-breaks-53000-two-year-low-2026-12-03.png",
       "alt": "CosAnalyst card: Bitcoin just broke under $53,000. A two-year low is gone. A cream editorial card with a paper-cut gold coin stack toppling to the right, a red coin sliding off and a red down marker, plus chips reading BTC UNDER $53,000 and CUT A TWO-YEAR LOW.",
       "caption": "Bitcoin broke under $53,000 in the early hours of Dec. 3, 2026, cutting through last month's two-year low as leveraged longs were flushed again. Prices as of about 2:15 AM PT. NOT ADVICE"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 5, 2026, 8:20 AM ET: Bitcoin fell back under $42,000 early Saturday, below Friday night's low. Watcher Guru and The Kobeissi Letter flagged the break at 7:29 AM ET, with Kobeissi calling it the lowest level since February 2024 and saying ether hit its lowest since January 2023. A FinancialJuice wire at 8:08 AM ET had bitcoin down 13.8% at $41,399.77 and ether down 15.07% at $1,275.44. A Coinbase spot check at 8:09 AM ET showed bitcoin at $41,066.51 and ether at $1,252.14. The trigger this morning was a rumor that a Satoshi Nakamoto wallet had moved 50 BTC for the first time in about 17 years. Arkham said at 6:16 AM ET that the coins came from an early address with traits of the so-called Patoshi mining pattern, that 130 other 2009 to 2010 block rewards have moved since Dec. 3, 124 with the same behavior, and that it believes the moves are likely attributable to that one entity, not Satoshi. Arkham also called posts saying its labels were hacked misinformation, and Cointelegraph corrected an earlier post that had said so. The Kobeissi Letter estimated the rumor erased more than $50 billion in crypto market value in an hour. Separately, Lookonchain said at 8:03 AM ET that seven dormant wallets that received ether from Bitfinex four to five years ago moved 456,452 ETH (about $638 million) to new wallets; that is on-chain tracking, and who controls the wallets is not confirmed. Nobody has shown that any early coin moved because its key was broken. Weekend crypto trades on thin liquidity, and none of this is a forecast.**"
     },
     {
       "type": "p",
