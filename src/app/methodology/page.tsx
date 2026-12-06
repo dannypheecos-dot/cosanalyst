@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/pageMeta";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Methodology",
   description:
     "How CosAnalyst prints: verified tape, named sources, no invented books.",
-  alternates: { canonical: "/methodology/" },
-};
+  path: "/methodology/",
+});
 
 export default function Page() {
   return (

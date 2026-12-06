@@ -28,7 +28,7 @@ const article: Article = {
     },
     {
       "type": "callout",
-      "text": "**The Tail Wags the Dog.** This note is in that series. Start with [Episode 1: Chop day or trend day?](/articles/how-market-makers-hedge-options/). Then the [GEX 101 course](/learn/gex-101/) and the [replay trainer](/tools/gex-trainer/)."
+      "text": "**The Tail Wags the Dog.** This note is in that series. Start with [Episode 1: Chop day or trend day? What options dealers have to do](/articles/how-market-makers-hedge-options/). Then the [GEX 101 course](/learn/gex-101/) and the [replay trainer](/tools/gex-trainer/)."
     },
     {
       "type": "lede",

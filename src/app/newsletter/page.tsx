@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
+import { pageMeta } from "@/lib/pageMeta";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Newsletter",
-  description: `${site.newsletter} — write the desk. No auto-enroll.`,
-  alternates: { canonical: "/newsletter/" },
-};
+  description: `${site.newsletter}. Write the desk. No auto-enroll.`,
+  path: "/newsletter/",
+});
 
 export default function Page() {
   return (

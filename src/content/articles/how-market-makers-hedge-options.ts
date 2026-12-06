@@ -2,7 +2,7 @@ import type { Article } from "@/content/types";
 
 const article: Article = {
   slug: "how-market-makers-hedge-options",
-  title: "Chop day or trend day? Look at what options dealers have to do",
+  title: "Chop day or trend day? What options dealers have to do",
   dek: "Every time you buy a call, someone sells it to you. When enough of that hedging stacks up, it can steer SPY and QQQ.",
   metaDescription:
     "When options dealers hedge, SPY and QQQ can chop or trend. How gamma and dealer hedging work, and why GEX maps the regime, not the close.",

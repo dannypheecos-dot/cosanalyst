@@ -4,6 +4,7 @@ import { OrganizationJsonLd } from "@/components/JsonLd";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { asset } from "@/lib/asset";
 import { authorship } from "@/lib/authorship";
+import { brandTitle, homeTitle } from "@/lib/pageMeta";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -29,12 +30,12 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.tagline}`,
-    template: `%s — ${site.name}`,
+    default: homeTitle,
+    template: `%s | ${brandTitle}`,
   },
   description: site.description,
   applicationName: site.name,
-  authors: [{ name: authorship.personName, url: authorship.howPath }],
+  authors: [{ name: authorship.personName, url: authorship.aboutPath }],
   creator: authorship.personName,
   publisher: site.name,
   robots: {
@@ -53,24 +54,31 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: authorship.brandLine,
+    siteName: brandTitle,
     locale: "en_US",
-    url: site.url,
-    title: `${site.name} — ${site.tagline}`,
+    url: `${site.url}/`,
+    title: {
+      default: homeTitle,
+      template: `%s | ${brandTitle}`,
+    },
     description: site.description,
     images: [
       {
         url: "/og/home.png",
         width: 1200,
         height: 630,
-        alt: "CosAnalyst research desk — book fact, not a ticket",
+        alt: "CosAnalyst by Danny Phee. Book fact. Not a ticket.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    site: site.handle,
-    title: `${site.name} — ${site.tagline}`,
+    site: "@CosAnalyst",
+    creator: "@CosAnalyst",
+    title: {
+      default: homeTitle,
+      template: `%s | ${brandTitle}`,
+    },
     description: site.description,
     images: ["/og/home.png"],
   },

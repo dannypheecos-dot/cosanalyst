@@ -1,13 +1,12 @@
-import type { Metadata } from "next";
 import { Byline } from "@/components/Byline";
-import { authorship } from "@/lib/authorship";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "How we use AI",
   description:
     "Cos Analyst drafts and checks. Danny Phee sets the thesis and signs off. The desk does not place trades, make picks, or give personal advice.",
-  alternates: { canonical: authorship.howPath },
-};
+  path: "/how-we-use-ai/",
+});
 
 export default function Page() {
   return (

@@ -14,7 +14,9 @@ const hits = [];
 // finance.yahoo.com is a press citation host (Yahoo Finance article URLs).
 // Personal mailboxes (name@yahoo.com) and any other yahoo.com host stay forbidden.
 function scrubCitations(body) {
-  return body.replace(/finance\.yahoo\.com/gi, "");
+  return body
+    .replace(/finance\.yahoo\.com/gi, "")
+    .replace(/https:\/\/cosanalyst\.com\/about\/#danny-phee/gi, "");
 }
 
 const forbidden = [

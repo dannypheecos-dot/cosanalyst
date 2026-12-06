@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { NoteCard } from "@/components/NoteCard";
 import { Byline } from "@/components/Byline";
 import { listedArticles, toTeaser } from "@/content/articles";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Articles",
   description: "Verified CosAnalyst desk notes. Book fact. Not a ticket.",
-  alternates: { canonical: "/articles/" },
-};
+  path: "/articles/",
+});
 
 export default function Page() {
   return (

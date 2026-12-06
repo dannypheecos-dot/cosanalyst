@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import { Byline } from "@/components/Byline";
 import { ResearchArchive } from "@/components/ResearchArchive";
 import { articleTeasers, listedArticles } from "@/content/articles";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Research archive",
   description:
     "Searchable CosAnalyst desk notes. Simulated. Publisher + AI-assisted. Not a ticket.",
-  alternates: { canonical: "/research/archive/" },
-};
+  path: "/research/archive/",
+});
 
 export default function Page() {
   return (

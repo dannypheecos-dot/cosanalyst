@@ -2,6 +2,24 @@ import { organizationSchema, personSchema, websiteSchema, authorship } from "@/l
 import { faqPageSchema, type FaqPair } from "@/lib/faq";
 import { site } from "@/lib/site";
 
+export function ProfilePageJsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${site.url}/about/#profile`,
+    url: `${site.url}/about/`,
+    name: authorship.personName,
+    mainEntity: { "@id": authorship.personId },
+    isPartOf: { "@id": authorship.websiteId },
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+    />
+  );
+}
+
 export function OrganizationJsonLd() {
   const data = {
     "@context": "https://schema.org",
