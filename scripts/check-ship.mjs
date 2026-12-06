@@ -19,8 +19,10 @@ function scrubCitations(body) {
 
 const forbidden = [
   {
+    // The signed byline "Danny Phee" is published on purpose.
+    // Handles (danny-phee, dannyphee, dphee) and yahoo.com mail stay forbidden.
     name: "personal",
-    re: /danny[\s._-]*phee|danny-phee|\bdphee\b|dannyphee|yahoo\.com/gi,
+    re: /danny-phee|\bdphee\b|dannyphee|yahoo\.com/gi,
     scrub: true,
   },
   { name: "tanuki-brand", re: /tanuki|tanukitrade|gex\s*live/gi, scrub: false },

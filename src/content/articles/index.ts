@@ -108,12 +108,14 @@ import spy from "./spy-friday-gamma";
 import printZero from "./the-print-was-zero";
 import twoClocks from "./two-clocks-triple-witching-sp-rebalance-sep-2026";
 import washToRepair from "./wash-to-repair-week-sep-5-11";
+import hedgeOptions from "./how-market-makers-hedge-options";
 import whatIsGammaExposure from "./what-is-gamma-exposure";
 import wti from "./wti-not-a-ticket";
 import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  hedgeOptions,
   novJobsReport1204,
   teslaSpacexMerger1203,
   joblessClaims1969_1203,
@@ -261,8 +263,11 @@ export function getArticle(slug: string): PublishedArticle | undefined {
   return articles.find((article) => article.slug === slug);
 }
 
+/** Public index, homepage, and sitemap. Unlisted notes still have a page. */
+export const listedArticles: PublishedArticle[] = articles.filter((article) => !article.unlisted);
+
 export function articlesFor(section: SectionId): PublishedArticle[] {
-  return articles.filter(
+  return listedArticles.filter(
     (article) => article.section === section || article.also.includes(section),
   );
 }
@@ -295,7 +300,7 @@ export function toTeaser(article: PublishedArticle): ArticleTeaser {
   };
 }
 
-export function articleTeasers(list: PublishedArticle[] = articles): ArticleTeaser[] {
+export function articleTeasers(list: PublishedArticle[] = listedArticles): ArticleTeaser[] {
   return list.map(toTeaser);
 }
 

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { articles } from "@/content/articles";
+import { listedArticles } from "@/content/articles";
 import { absUrl, sitemapPaths } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "/" ? 1 : path === "/research/" ? 0.8 : 0.7,
   }));
 
-  const notes: MetadataRoute.Sitemap = articles.map((article) => ({
+  const notes: MetadataRoute.Sitemap = listedArticles.map((article) => ({
     url: absUrl(`/articles/${article.slug}/`),
     lastModified: new Date(article.updatedAt ?? article.publishedAt ?? `${article.date}T20:00:00.000Z`),
     changeFrequency: "weekly",

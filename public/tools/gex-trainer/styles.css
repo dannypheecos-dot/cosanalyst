@@ -38,6 +38,8 @@ h1 { font: 600 clamp(30px, 5vw, 46px)/1.08 var(--serif); margin: 0 0 8px; }
 h2 { font: 600 22px/1.2 var(--serif); margin: 0 0 8px; }
 h3 { font: 600 16px var(--serif); margin: 0 0 4px; }
 .lede { max-width: 740px; color: var(--ink2); margin: 0; }
+.byline-name { font-weight: 700; margin: 12px 0 0; }
+.hero .fine { max-width: 740px; margin: 4px 0 0; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0; }
 .seg { display: flex; flex-wrap: wrap; gap: 6px; }
 .seg button, .btn {

@@ -1,16 +1,11 @@
+import { organizationSchema, personSchema, websiteSchema, authorship } from "@/lib/authorship";
 import { faqPageSchema, type FaqPair } from "@/lib/faq";
 import { site } from "@/lib/site";
 
 export function OrganizationJsonLd() {
   const data = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: site.name,
-    url: site.url,
-    email: site.email,
-    sameAs: [site.xUrl, site.facebookUrl],
-    logo: `${site.url}/brand/fox-mark-arrow.png`,
-    description: site.description,
+    "@graph": [organizationSchema(), websiteSchema(), personSchema()],
   };
 
   return (
@@ -48,19 +43,12 @@ export function NewsArticleJsonLd({
     mainEntityOfPage: `${site.url}${path}`,
     ...(section ? { articleSection: section } : {}),
     image: (Array.isArray(image) ? image : [image]).map((src) => `${site.url}${src}`),
-    author: {
-      "@type": "Organization",
-      name: site.name,
-      url: site.url,
-    },
+    author: [
+      { "@id": authorship.personId },
+      { "@id": authorship.organizationId },
+    ],
     publisher: {
-      "@type": "Organization",
-      name: site.name,
-      url: site.url,
-      logo: {
-        "@type": "ImageObject",
-        url: `${site.url}/brand/fox-mark-arrow.png`,
-      },
+      "@id": authorship.organizationId,
     },
     isAccessibleForFree: true,
     speakable: {

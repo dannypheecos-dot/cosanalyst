@@ -11,9 +11,11 @@ import { articles, getArticle, isSectorRelevant } from "@/content/articles";
 import type { Block } from "@/content/types";
 import { asset } from "@/lib/asset";
 import { faqPairs } from "@/lib/faq";
+import { Byline } from "@/components/Byline";
 import { PublishTime } from "@/components/PublishTime";
+import { authorship } from "@/lib/authorship";
 import { sectionLabel } from "@/lib/format";
-import { absUrl, site } from "@/lib/site";
+import { absUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -35,14 +37,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: article.titleTag ? { absolute: article.titleTag } : title,
     description,
     alternates: { canonical: path },
+    authors: [{ name: authorship.personName, url: authorship.howPath }],
+    creator: authorship.personName,
+    publisher: "CosAnalyst",
+    robots: article.unlisted
+      ? { index: false, follow: false, googleBot: { index: false, follow: false } }
+      : undefined,
     openGraph: {
       type: "article",
+      siteName: authorship.brandLine,
       title,
       description,
       url: path,
+      authors: [authorship.personName],
       publishedTime: article.publishedAt ?? article.date,
       modifiedTime: article.updatedAt ?? article.publishedAt ?? article.date,
-      siteName: site.name,
       images: [
         {
           url: imageUrl,
@@ -129,9 +138,9 @@ export default async function ArticlePage({ params }: Props) {
               updatedAt={article.updatedAt}
               label={article.displayTime}
             />
-            {article.asOf ? <> · {article.asOf}</> : null} · {site.name} ·{" "}
-            {site.publisherLine} · {site.tagline}
+            {article.asOf ? <> · {article.asOf}</> : null}
           </p>
+          <Byline />
         </header>
         <aside className="article-promo">
           <TelegramPromo titleId="article-telegram-promo-title" />

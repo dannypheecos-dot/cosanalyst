@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { Byline } from "@/components/Byline";
 import { ResearchArchive } from "@/components/ResearchArchive";
-import { articleTeasers, articles } from "@/content/articles";
+import { articleTeasers, listedArticles } from "@/content/articles";
 
 export const metadata: Metadata = {
   title: "Research",
@@ -17,10 +18,11 @@ export default function Page() {
           <p className="kicker">Publication</p>
           <h1>Research</h1>
           <p>
-            {articles.length} verified desk notes. Search and filter the
+            {listedArticles.length} verified desk notes. Search and filter the
             archive. CosAnalyst.com is the publication home. We do not invent
             GEX, CMT, or FedWatch.
           </p>
+          <Byline />
         </div>
         <ResearchArchive articles={articleTeasers()} />
       </div>

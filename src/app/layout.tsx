@@ -3,6 +3,7 @@ import { IBM_Plex_Mono, Newsreader, Source_Sans_3 } from "next/font/google";
 import { OrganizationJsonLd } from "@/components/JsonLd";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { asset } from "@/lib/asset";
+import { authorship } from "@/lib/authorship";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -33,8 +34,8 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  authors: [{ name: site.name, url: site.url }],
-  creator: site.name,
+  authors: [{ name: authorship.personName, url: authorship.howPath }],
+  creator: authorship.personName,
   publisher: site.name,
   robots: {
     index: true,
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: site.name,
+    siteName: authorship.brandLine,
     locale: "en_US",
     url: site.url,
     title: `${site.name} — ${site.tagline}`,

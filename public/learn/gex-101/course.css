@@ -1,3 +1,5 @@
+.byline-name { font-weight: 700; margin: 12px 0 0; }
+.hero .fine { max-width: 720px; }
 .progress {
   position: sticky;
   top: 0;

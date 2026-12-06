@@ -64,4 +64,6 @@ export type Article = {
   /** Extra NewsArticle schema images (16:9, 4:3, 1:1 hero crops), site-relative. */
   schemaImages?: string[];
   body: Block[];
+  /** Built, but left out of the index, sitemap, and search. */
+  unlisted?: boolean;
 };

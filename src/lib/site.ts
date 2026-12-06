@@ -104,6 +104,7 @@ export const sitemapPaths = [
   "/orb-trainer/",
   "/funding-tracker/",
   "/about/",
+  "/how-we-use-ai/",
   "/methodology/",
   "/disclosure/",
   "/contact/",
