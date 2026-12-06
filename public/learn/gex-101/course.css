@@ -1,0 +1,29 @@
+.progress {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+  font-weight: 700;
+}
+.meter { height: 8px; background: #fff; border: 1px solid var(--line); border-radius: 99px; margin-top: 6px; overflow: hidden; }
+.meter span { display: block; height: 100%; background: var(--mint); width: 0; }
+.lesson { scroll-margin-top: 72px; background: var(--paper2); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin: 14px 0; }
+.lesson p { color: var(--ink2); }
+.diagram { width: 100%; max-width: 560px; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; margin: 8px 0 12px; }
+.see { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.quiz { margin-top: 12px; }
+.q { margin: 10px 0; padding-top: 8px; border-top: 1px solid var(--line); }
+.q label { display: block; margin: 4px 0; min-height: 44px; }
+.q .why { display: none; margin: 6px 0 0; }
+.q.graded .why { display: block; }
+.q.right { outline: 2px solid var(--mintd); border-radius: 8px; }
+.q.wrong { outline: 2px solid var(--red); border-radius: 8px; }
+.todo { background: #fff7e0; border: 1px solid #e8d39a; border-radius: 12px; padding: 12px; }
+.finish { background: var(--ink); color: var(--paper); border-radius: 14px; padding: 16px; margin: 16px 0; }
+.finish a { color: var(--ink); background: var(--mint); }
+.finish[hidden] { display: none; }
+@media (max-width: 720px) {
+  .lesson { padding: 12px; }
+}
