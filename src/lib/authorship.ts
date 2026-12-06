@@ -16,12 +16,15 @@ export const authorship = {
   personId: `${site.url}/about/#danny-phee`,
   organizationId: `${site.url}/#organization`,
   websiteId: `${site.url}/#website`,
-  /**
-   * Safe sameAs only. The attribution spec file was not in the workspace,
-   * so this list is the desk's already published X account and nothing else.
-   * TODO: add any further safe sameAs from that spec. Do not invent profiles.
-   */
-  sameAs: [site.xUrl] as readonly string[],
+  /** Short bio. Also the About meta description and Person description. */
+  personDescription:
+    "Las Vegas-based investor and trader who built and runs Cos Analyst, an AI market-research desk.",
+  personSameAs: ["https://dannyphee.com", "https://x.com/DannyPhee"] as readonly string[],
+  /** @CosAnalyst organization profile. Personal profiles stay on the Person node. */
+  organizationSameAs: [site.xUrl] as readonly string[],
+  headshotJpg: "/assets/img/danny-phee-headshot.jpg",
+  headshotWebp: "/assets/img/danny-phee-headshot.webp",
+  headshotOg: "/assets/img/danny-phee-headshot-og.jpg",
 } as const;
 
 export function personSchema() {
@@ -30,9 +33,17 @@ export function personSchema() {
     "@id": authorship.personId,
     name: authorship.personName,
     url: `${site.url}${authorship.aboutPath}`,
+    image: {
+      "@type": "ImageObject",
+      url: `${site.url}${authorship.headshotJpg}`,
+      contentUrl: `${site.url}${authorship.headshotWebp}`,
+      width: 800,
+      height: 800,
+      caption: authorship.personName,
+    },
+    description: authorship.personDescription,
     worksFor: { "@id": authorship.organizationId },
-    sameAs: [...authorship.sameAs],
-    description: "Directs the CosAnalyst research and signs off on every piece.",
+    sameAs: [...authorship.personSameAs],
   };
 }
 
@@ -44,7 +55,7 @@ export function organizationSchema() {
     alternateName: "Cos Analyst",
     url: site.url,
     email: site.email,
-    sameAs: [...authorship.sameAs],
+    sameAs: [...authorship.organizationSameAs],
     logo: `${site.url}/brand/fox-mark-arrow.png`,
     description: site.description,
   };

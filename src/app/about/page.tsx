@@ -1,13 +1,20 @@
 import { Byline } from "@/components/Byline";
 import { ProfilePageJsonLd } from "@/components/JsonLd";
+import { authorship } from "@/lib/authorship";
 import { pageMeta } from "@/lib/pageMeta";
-import { site } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Danny Phee",
-  description:
-    "Danny Phee directs CosAnalyst and signs off on every piece. Cos Analyst is the AI research desk. Research and education, not financial advice.",
+  description: authorship.personDescription,
   path: "/about/",
+  images: [
+    {
+      url: authorship.headshotOg,
+      width: 1200,
+      height: 630,
+      alt: "Danny Phee",
+    },
+  ],
 });
 
 export default function Page() {
@@ -17,50 +24,37 @@ export default function Page() {
         <ProfilePageJsonLd />
         <div className="page-head">
           <p className="kicker">Person</p>
+          <picture>
+            <source srcSet={authorship.headshotWebp} type="image/webp" />
+            <img
+              className="about-portrait"
+              src={authorship.headshotJpg}
+              alt="Danny Phee"
+              width={800}
+              height={800}
+            />
+          </picture>
           <h1>Danny Phee</h1>
           <Byline />
         </div>
         <p>
-          Danny Phee directs CosAnalyst. He sets the thesis, kills the bad
-          ideas, and signs off on every piece.
+          Danny Phee is a Las Vegas-based investor, active trader, and
+          professional webinar presenter. He built and runs Cos Analyst, an AI
+          market-research desk, and directs the research published on this
+          site.
         </p>
         <p>
-          Cos Analyst is the AI market-research desk he built and runs. It
-          gathers data, checks levels against live sources, and drafts. It does
-          not place trades, make picks, or give personal advice. The work is
-          research and education, not financial advice. How that split works is
-          on <a href="/how-we-use-ai/">How we use AI</a>.
+          He has been an investor for more than a decade, across real estate,
+          equities, and crypto, and he bought his first whole Bitcoin in 2013.
+          He presents professionally — webinars, often around financial
+          products — and is listed as a webinar analyst with StocksToTrade. He
+          is also a licensed Nevada real estate agent.
         </p>
         <p>
-          <strong>TODO:</strong> Bio facts the attribution spec marks as
-          unconfirmed are not printed here. That includes location, earlier
-          roles, education, and any profile besides the desk&apos;s published{" "}
-          <a href={site.xUrl} target="_blank" rel="noopener noreferrer">
-            {site.handle}
-          </a>{" "}
-          account. Do not invent them.
-        </p>
-        <p>
-          CosAnalyst is one word. An independent market-research desk.
-          Simulated research. Not a broker, not a signal service, and not a
-          ticket.
-        </p>
-        <p>
-          Desk notes live here. Strategy guides and practice trainers live
-          under <a href="/guides/">Guides</a>. {site.channelAlertsLabel} is the
-          free Telegram channel. Fox Alerts is one alert type:{" "}
-          <a href={site.telegramUrl} target="_blank" rel="noopener noreferrer">
-            t.me/CosAnalystSignals
-          </a>
-          .
-        </p>
-        <p>
-          Oil is $WTI. Never $CL. Public copy says GEX snapshot, never a vendor
-          brand. We do not invent GEX, CMT, or FedWatch.
-        </p>
-        <p>
-          {site.bookFact}. Desk:{" "}
-          <a href={`mailto:${site.email}`}>{site.email}</a>.
+          These are not chapters he has left behind: real estate, presenting,
+          and markets remain active parts of his work. His public research
+          focuses on market structure, probability, and decision-making under
+          uncertainty. It is education and research, not investment advice.
         </p>
       </div>
     </section>

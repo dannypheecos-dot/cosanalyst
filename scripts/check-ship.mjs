@@ -16,7 +16,11 @@ const hits = [];
 function scrubCitations(body) {
   return body
     .replace(/finance\.yahoo\.com/gi, "")
-    .replace(/https:\/\/cosanalyst\.com\/about\/#danny-phee/gi, "");
+    // Published on purpose: About person id, headshot files, and the two Person sameAs URLs.
+    .replace(/#danny-phee/gi, "")
+    .replace(/danny-phee-headshot/gi, "")
+    .replace(/https?:\\?\/\\?\/(?:www\.)?dannyphee\.com/gi, "")
+    .replace(/x\.com\\?\/DannyPhee/gi, "");
 }
 
 const forbidden = [
