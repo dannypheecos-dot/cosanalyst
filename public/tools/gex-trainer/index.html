@@ -4,19 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GEX Replay Trainer | CosAnalyst by Danny Phee</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="Practice reading dealer gamma levels on a past session. Hidden review page. Not financial advice.">
+<meta name="description" content="Replay a real session with gamma flip, call wall, and put wall calculated from the public option chain. Not financial advice.">
 <link rel="canonical" href="https://cosanalyst.com/tools/gex-trainer/">
 <meta property="og:site_name" content="CosAnalyst by Danny Phee">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GEX Replay Trainer | CosAnalyst by Danny Phee">
-<meta property="og:description" content="Practice reading dealer gamma levels on a past session. Hidden review page. Not financial advice.">
+<meta property="og:description" content="Replay a real session with gamma flip, call wall, and put wall calculated from the public option chain. Not financial advice.">
 <meta property="og:url" content="https://cosanalyst.com/tools/gex-trainer/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:site" content="@CosAnalyst">
 <meta name="twitter:creator" content="@CosAnalyst">
 <meta name="twitter:title" content="GEX Replay Trainer | CosAnalyst by Danny Phee">
-<meta name="twitter:description" content="Practice reading dealer gamma levels on a past session. Hidden review page. Not financial advice.">
+<meta name="twitter:description" content="Replay a real session with gamma flip, call wall, and put wall calculated from the public option chain. Not financial advice.">
 <meta name="theme-color" content="#F5EFE3">
 <link rel="icon" href="/orb-trainer/assets/fox-mark.png" type="image/png">
 <link rel="stylesheet" href="styles.css">
@@ -25,7 +24,7 @@
 <a class="skip" href="#trainer">Skip to the trainer</a>
 <header class="top">
   <a class="brand" href="https://cosanalyst.com/"><img src="/orb-trainer/assets/fox-mark.png" alt="" width="28" height="28"> CosAnalyst</a>
-  <span class="tag">Hidden review · not in the public nav</span>
+  <span class="tag">Public practice</span>
 </header>
 <main>
   <div id="courseBanner" class="banner">
@@ -36,7 +35,7 @@
   <section class="hero">
     <p class="kicker">GEX Replay Trainer</p>
     <h1>Read the map before you read the move.</h1>
-    <p class="lede">Replay a session with the gamma levels that were already on the board. A level changes only when the clock reaches that print. Nothing from later in the day is drawn early.</p>
+    <p class="lede">Replay a real session. The public copy draws one chain print at the close: gamma flip, call wall, and put wall, calculated here from the public option chain. Candles are the real session. It is not an intraday series.</p>
     <p class="byline-name">By Danny Phee &amp; Cos Analyst (AI research desk)</p>
     <p class="fine">Researched with <a href="/how-we-use-ai/">Cos Analyst</a>, the AI market-research desk Danny Phee built and runs. Danny directs the research and signs off on every piece.</p>
   </section>
@@ -143,7 +142,7 @@
       <button id="calNext" class="btn" type="button" aria-label="Next month">→</button>
     </div>
     <div id="calGrid" class="grid"></div>
-    <p class="fine">Green days have a file. A dashed day is a sample tape. A gray day has no file yet.</p>
+    <p class="fine">Green days have a real file. A gray day has no file yet. The daily job adds the latest close after the cash session.</p>
   </div>
 </dialog>
 <script src="/orb-trainer/vendor/lightweight-charts.standalone.production.js"></script>

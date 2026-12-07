@@ -1,6 +1,6 @@
 {
-  "sample": true,
-  "notice": "SAMPLE files are invented. Dates with no file are not a print of zero. They have not been fetched.",
+  "sample": false,
+  "notice": "Levels are calculated from the public option chain. A missing date has not been captured. Invented sample tapes are not published.",
   "historyStart": "2026-07-06",
   "through": "2026-12-06",
   "tradingDays": [
@@ -116,29 +116,37 @@
   "symbols": {
     "SPY": {
       "dates": [
-        "2026-12-03",
         "2026-12-04"
       ],
-      "sample": true
+      "sampleDates": [],
+      "sample": false,
+      "note": ""
     },
     "QQQ": {
       "dates": [
-        "2026-12-03",
         "2026-12-04"
       ],
-      "sample": true
+      "sampleDates": [],
+      "sample": false,
+      "note": ""
     },
     "SPX": {
-      "dates": [],
+      "dates": [
+        "2026-12-04"
+      ],
+      "sampleDates": [],
       "sample": false,
-      "note": "No sample file. The fetch script tries this symbol when a key is set."
+      "note": ""
     },
     "NDX": {
-      "dates": [],
+      "dates": [
+        "2026-12-04"
+      ],
+      "sampleDates": [],
       "sample": false,
-      "note": "No sample file. The fetch script tries this symbol when a key is set."
+      "note": ""
     }
   },
-  "candleNote": "Sample tapes are 1-minute so both chart speeds can be reviewed. A real fetch uses 1-minute bars for about the last 30 days and 5-minute bars for about the last 60 days. Older sessions use 15-minute bars when the levels key is set, otherwise hourly bars.",
+  "candleNote": "1-minute bars for about the last 30 days, 5-minute bars for about 60 days, hourly bars before that.",
   "generatedOn": "2026-12-06"
 }

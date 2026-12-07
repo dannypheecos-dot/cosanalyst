@@ -2,35 +2,10 @@ name: GEX session files
 
 on:
   schedule:
-    # 9:05 ET pre-market, 9:45 ET open, 16:20 ET after the close.
-    # Two UTC hours cover eastern daylight and eastern standard time.
-    # The script exits 0 when the New York clock is outside the matching window.
-    - cron: "5 13 * * 1-5"
-    - cron: "5 14 * * 1-5"
-    - cron: "45 13 * * 1-5"
-    - cron: "45 14 * * 1-5"
+    # After the cash close, eastern daylight and eastern standard time.
     - cron: "20 20 * * 1-5"
     - cron: "20 21 * * 1-5"
   workflow_dispatch:
-    inputs:
-      mode:
-        description: daily capture or full backfill
-        type: choice
-        options: [daily, backfill]
-        default: daily
-      session:
-        description: Used by daily mode
-        type: choice
-        options: [auto, premarket, open, close]
-        default: auto
-      from:
-        description: Backfill start YYYY-MM-DD
-        type: string
-        default: "2026-07-06"
-      to:
-        description: Backfill end YYYY-MM-DD, or today
-        type: string
-        default: today
 
 permissions:
   contents: write
@@ -40,22 +15,16 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  fetch:
+  capture:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Fetch session files
-        env:
-          TANUKI_API_KEY: ${{ secrets.TANUKI_API_KEY }}
-          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'daily' }}
-          SESSION: ${{ github.event_name == 'workflow_dispatch' && inputs.session || 'auto' }}
-          FROM: ${{ github.event_name == 'workflow_dispatch' && inputs.from || '2026-07-06' }}
-          TO: ${{ github.event_name == 'workflow_dispatch' && inputs.to || 'today' }}
-        run: node scripts/gex/fetch.mjs --mode="$MODE" --session="$SESSION" --from="$FROM" --to="$TO"
+      - name: Capture the public option chain
+        run: node scripts/gex/cboe-capture.mjs
       - name: Commit session files
         run: |
           git add public/data/gex
@@ -64,5 +33,5 @@ jobs:
             exit 0
           fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-            commit -m "Update gamma session files"
+            commit -m "Update public gamma session files"
           git push
