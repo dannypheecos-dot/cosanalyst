@@ -67,6 +67,7 @@
         <div>
           <div class="chart-wrap">
             <div id="chart" class="chart" role="img" aria-label="Replay chart"></div>
+            <div id="profile" class="profile" hidden></div>
             <div id="band" class="band" hidden></div>
             <div id="tip" class="tip" hidden></div>
           </div>
@@ -109,6 +110,7 @@
         <aside class="panel" aria-live="polite">
           <p id="regime" class="regime"></p>
           <p id="focusNote" class="fine" hidden></p>
+          <div id="flow" class="flow"></div>
           <div id="card"></div>
           <div id="summary" class="summary" hidden></div>
           <h3>Level updates so far</h3>
@@ -125,7 +127,8 @@
     <p>The <b>gamma flip</b> (also called the zero-gamma level) is the price where dealer behavior switches from calming the market to amplifying it. Above it, calming is more likely. Below it, speed is more likely.</p>
     <p>The <b>call wall</b> is the biggest call-gamma strike, often overhead. The <b>put wall</b> is the biggest put-gamma strike, often underneath. Walls are zones, not exact lines. <b>Secondary levels</b> are the next strikes and the edges of the band around the flip.</p>
     <p><b>Same-day</b> means options that expire today (0DTE). <b>All-expiry</b> means the whole listed book. They can disagree. Total gamma on the badge is the all-expiry book.</p>
-    <p>The <b>expected-move box</b> is a band the same-day options market is pricing as a normal range. It is a range target, not a promise. <b>Order flow</b> is the live buying and selling. This page does not show order flow, so a level by itself is not a trade.</p>
+    <p>The <b>expected-move box</b> is a band the same-day options market is pricing as a normal range. It is a range target, not a promise.</p>
+    <p><b>Order flow</b> is the buying and selling that actually prints. <b>Bid volume</b> is selling that hits the bid. <b>Ask volume</b> is buying that lifts the ask. This file does not have that split. The panel estimates it: a candle that closes up counts as buy volume, and a candle that closes down counts as sell volume. <b>Delta</b> is buy volume minus sell volume. <b>Cumulative delta</b> adds those deltas from the open. The bars on the left are a <b>volume profile</b>: how much volume traded at each price. <b>POC</b> is the price with the most volume. The <b>value area</b> is the band around the POC that holds about 70% of the volume. A level by itself is not a trade. In testing, this estimate is context, not a standalone trigger. The 2:1 line is a guide, not a hard stop and not a filled order.</p>
     <p>Prints update through the day. In <b>Live updates</b> a line moves only when the replay clock passes that print. <b>Lock to pre-market</b> keeps the morning map. <b>Lock to opening levels</b> freezes the first print after the open and ignores later ones. A faint line is the prior price of a level that just moved.</p>
     <p>"Near flat" on this page means net gamma is under 8% of the prior close's size. That cutoff is a reading aid, not a market rule.</p>
   </details>

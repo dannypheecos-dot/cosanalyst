@@ -73,6 +73,14 @@ select { font: 14px var(--sans); min-height: 44px; padding: 6px 8px; border: 1px
 .band { position: absolute; left: 0; right: 68px; background: rgba(31, 138, 91, 0.13); border-top: 1px dashed rgba(31, 138, 91, 0.7); border-bottom: 1px dashed rgba(31, 138, 91, 0.7); pointer-events: none; z-index: 2; }
 .band.focus { background: rgba(31, 138, 91, 0.24); }
 .tip { position: absolute; z-index: 4; left: 8px; top: 8px; max-width: min(420px, 90%); background: var(--ink); color: var(--paper); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+.profile { position: absolute; left: 8px; top: 0; bottom: 0; width: 72px; pointer-events: none; z-index: 2; }
+.profile i { position: absolute; right: 0; height: 3px; background: rgba(31, 138, 91, 0.55); border-radius: 2px; }
+.profile i.poc { background: #1a1d1c; height: 4px; }
+.flow { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin: 0 0 10px; font-size: 14px; }
+.flow h3 { margin: 0 0 6px; font-size: 15px; }
+.flow p { margin: 0 0 6px; }
+.flow a { margin-right: 12px; }
+.flow .est { color: #8a5a00; font-weight: 700; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 0 4px; }
 .speed { display: flex; gap: 4px; margin-left: auto; }
 .jumps { display: flex; flex-wrap: wrap; gap: 6px; }

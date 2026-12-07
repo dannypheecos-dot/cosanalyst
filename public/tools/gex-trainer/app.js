@@ -20,10 +20,13 @@ import {
   resample,
   resolveTouch,
   todayET,
+  touchFlow,
   touchesAt,
   tradingDays,
   trainingCall,
+  estimatedFlow,
   visibleSnapshots,
+  volumeProfile,
   windowEndIndex,
 } from "./rules.mjs";
 
@@ -489,10 +492,138 @@ function render() {
     to: count + 3,
   });
   placeBand();
+  paintProfile();
+  paintFlow();
   paintLog();
   paintSummary();
   const last = state.idx >= state.day.bars.length - 1;
   $("play").textContent = state.playing ? "Pause" : $("card").dataset.blocking === "1" ? "Resume" : last ? "Replay" : "Play";
+}
+
+function fmtVol(n) {
+  const v = Math.abs(Number(n) || 0);
+  const sign = n < 0 ? "−" : "";
+  if (v >= 1e6) return `${sign}${(v / 1e6).toFixed(2)}M`;
+  if (v >= 1e3) return `${sign}${(v / 1e3).toFixed(1)}k`;
+  return `${sign}${Math.round(v)}`;
+}
+
+function revealedBars() {
+  const m = minute();
+  return (state.day?.bars || []).filter((bar) => bar.m <= m);
+}
+
+function paintProfile() {
+  const host = $("profile");
+  if (!state.day || !chartState.series) {
+    host.hidden = true;
+    return;
+  }
+  const bars = revealedBars();
+  const profile = volumeProfile(bars);
+  host.replaceChildren();
+  if (!profile.bins.length) {
+    host.hidden = true;
+  } else {
+    host.hidden = false;
+    const max = Math.max(...profile.bins.map((row) => row.volume));
+    for (const row of profile.bins) {
+      const y = chartState.series.priceToCoordinate(row.price);
+      if (y == null) continue;
+      const bar = document.createElement("i");
+      if (row.price === profile.poc) bar.className = "poc";
+      bar.style.top = `${y}px`;
+      bar.style.width = `${Math.max(4, (row.volume / max) * 72)}px`;
+      bar.title = `Volume at ${fmtPx(row.price)}`;
+      host.append(bar);
+    }
+  }
+}
+
+function paintFlow() {
+  const host = $("flow");
+  if (!host || !state.day) return;
+  const bars = revealedBars();
+  const flow = estimatedFlow(bars);
+  const last = flow.at(-1);
+  const profile = volumeProfile(bars);
+  host.replaceChildren();
+  const title = document.createElement("h3");
+  title.textContent = "Order flow";
+  host.append(title);
+  const est = document.createElement("p");
+  est.className = "est";
+  const index = state.day.symbol === "SPX" || state.day.symbol === "NDX";
+  est.textContent = `Estimated, not a real footprint. These files have no bid, no ask, and no aggressor flag. A candle that closes up counts as buy volume. A candle that closes down counts as sell volume. Delta is buy volume minus sell volume. A bar with at least 8× the volume of earlier ordinary bars is left out, because the public chart sometimes prints a spike.${index ? " On an index, the volume is the figure on the public chart, not a share tape." : ""}`;
+  host.append(est);
+  const learn = document.createElement("a");
+  learn.href = "/learn/order-flow/#plain-english";
+  learn.textContent = "Order flow in plain English";
+  host.append(learn);
+  if (!last) {
+    host.append(paragraph("No volume on the candles revealed so far."));
+    return;
+  }
+  host.append(paragraph(last.spike
+    ? `Latest revealed bar: the public chart printed ${fmtVol(last.volume)}, at least 8× the ordinary bars before it. That spike is left out of delta so one print does not swamp the session.`
+    : `Latest revealed bar: estimated buy ${fmtVol(last.buy)}, estimated sell ${fmtVol(last.sell)}, estimated delta ${fmtVol(last.delta)}.`));
+  host.append(paragraph(`Cumulative delta, estimated, from the open through this candle: ${fmtVol(last.cumDelta)}.`));
+  if (profile.poc != null) {
+    const poc = document.createElement("p");
+    poc.append(document.createTextNode(`Developing volume profile: POC ${fmtPx(profile.poc)}, value area ${fmtPx(profile.val)} to ${fmtPx(profile.vah)}. `));
+    const link = document.createElement("a");
+    link.href = "/learn/order-flow/#profile";
+    link.textContent = "What POC and value area mean";
+    poc.append(link);
+    host.append(poc);
+  }
+  const touch = latestTouch();
+  if (!touch) {
+    host.append(paragraph("No GEX level touch on the candles revealed so far."));
+    return;
+  }
+  const seen = state.day.bars.filter((bar) => bar.m <= minute());
+  const read = touchFlow(seen, touch.index, touch.price, touch.approach);
+  const names = { "push-through": "push-through", absorption: "absorption", tag: "a tag of the level" };
+  const line = document.createElement("p");
+  line.append(document.createTextNode(`${fmtMin(touch.minute)} ${touch.name} at ${fmtPx(touch.price)}: estimated delta ${fmtVol(read.delta)}. The candle looks like ${names[read.pressure] || read.pressure}. `));
+  const wall = document.createElement("a");
+  wall.href = "/learn/order-flow/#wall";
+  wall.textContent = "Absorption vs push-through";
+  line.append(wall);
+  if (touch.id === "HVL") {
+    line.append(document.createTextNode(" "));
+    const flip = document.createElement("a");
+    flip.href = "/learn/order-flow/#flip";
+    flip.textContent = "Gamma flip, chop, and trend";
+    line.append(flip);
+  }
+  host.append(line);
+  const why = document.createElement("p");
+  const whyLink = document.createElement("a");
+  whyLink.href = "/learn/order-flow/#why-it-matters";
+  whyLink.textContent = "Why this matters at a GEX level";
+  why.append(whyLink);
+  host.append(why);
+  const guide = document.createElement("p");
+  const way = read.stance === "continuation" ? "with the push" : "back the way price came";
+  guide.textContent = `2:1 ${read.stance} guide, ${way}. Not a hard stop and not a filled order. Entry ${fmtPx(read.entry)}, guide stop ${fmtPx(read.stop)}, guide target ${fmtPx(read.target)}. Outcome on candles already revealed: ${read.guide}. If one later candle spans both prices, the path inside that candle is unknown, so the guide is unclear.`;
+  host.append(guide);
+  const scalp = document.createElement("a");
+  scalp.href = "/learn/order-flow/#scalp";
+  scalp.textContent = "How to read the guide";
+  host.append(scalp);
+}
+
+function latestTouch() {
+  const view = opts();
+  const bars = state.day.bars;
+  let found = null;
+  for (let i = 0; i <= state.idx && i < bars.length; i++) {
+    const hits = touchesAt(bars, state.day.snapshots, i, view);
+    if (hits[0]) found = { ...hits[0], index: i };
+  }
+  return found;
 }
 
 function placeBand() {

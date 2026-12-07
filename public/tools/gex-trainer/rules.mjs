@@ -657,6 +657,182 @@ export function resample(bars, size) {
   return out;
 }
 
+/**
+ * Estimated buy/sell split. These candles have no bid, ask, or aggressor flag.
+ * A candle that closes above its open counts as buy volume. A candle that closes
+ * below its open counts as sell volume. A doji follows the prior close, then splits.
+ */
+/** A bar at least 8× the median volume of earlier ordinary bars. Judged only from bars already seen. */
+export function volumeSpikes(bars) {
+  const flags = [];
+  const ordinary = [];
+  for (const bar of bars || []) {
+    const volume = Math.max(0, Number(bar.v) || 0);
+    let spike = false;
+    if (ordinary.length >= 15 && volume > 0) {
+      const sorted = [...ordinary].sort((a, b) => a - b);
+      const median = sorted[Math.floor(sorted.length / 2)];
+      spike = median > 0 && volume >= median * 8;
+    }
+    flags.push(spike);
+    if (!spike && volume > 0) ordinary.push(volume);
+  }
+  return flags;
+}
+
+export function estimatedFlow(bars) {
+  const rows = [];
+  const spikes = volumeSpikes(bars);
+  let cum = 0;
+  for (let i = 0; i < (bars || []).length; i++) {
+    const bar = bars[i];
+    const volume = Math.max(0, Number(bar.v) || 0);
+    const prev = i > 0 ? bars[i - 1] : null;
+    let side = 0;
+    if (bar.c > bar.o) side = 1;
+    else if (bar.c < bar.o) side = -1;
+    else if (prev && bar.c > prev.c) side = 1;
+    else if (prev && bar.c < prev.c) side = -1;
+    const spike = spikes[i];
+    const used = spike ? 0 : volume;
+    const buy = side > 0 ? used : side < 0 ? 0 : used / 2;
+    const sell = side < 0 ? used : side > 0 ? 0 : used / 2;
+    const delta = buy - sell;
+    cum += delta;
+    rows.push({
+      m: bar.m,
+      buy,
+      sell,
+      delta,
+      cumDelta: cum,
+      volume,
+      spike,
+      estimated: true,
+    });
+  }
+  return rows;
+}
+
+function niceBin(span) {
+  if (!Number.isFinite(span) || span <= 0) return 0.01;
+  const raw = span / 36;
+  const pow = 10 ** Math.floor(Math.log10(raw));
+  const steps = [1, 2, 2.5, 5, 10];
+  for (const step of steps) {
+    if (step * pow >= raw * 0.999) return step * pow;
+  }
+  return 10 * pow;
+}
+
+/** Session or developing volume-at-price from candle volume spread across each bar's range. */
+export function volumeProfile(bars) {
+  const spikes = volumeSpikes(bars);
+  const list = (bars || []).filter((bar, i) => !spikes[i] && Number(bar.v) > 0 && Number.isFinite(bar.l) && Number.isFinite(bar.h));
+  if (!list.length) return { bins: [], poc: null, vah: null, val: null, total: 0, bin: null };
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const bar of list) {
+    lo = Math.min(lo, bar.l);
+    hi = Math.max(hi, bar.h);
+  }
+  const bin = niceBin(hi - lo);
+  const buckets = new Map();
+  let total = 0;
+  for (const bar of list) {
+    const start = Math.floor(bar.l / bin) * bin;
+    const end = Math.max(start, Math.floor(bar.h / bin) * bin);
+    const count = Math.round((end - start) / bin) + 1;
+    const share = bar.v / count;
+    for (let i = 0; i < count; i++) {
+      const price = Math.round((start + i * bin) * 10000) / 10000;
+      buckets.set(price, (buckets.get(price) || 0) + share);
+      total += share;
+    }
+  }
+  const bins = [...buckets.entries()].map(([price, volume]) => ({ price, volume })).sort((a, b) => a.price - b.price);
+  let poc = bins[0];
+  for (const row of bins) if (row.volume > poc.volume) poc = row;
+  const target = total * 0.7;
+  let included = poc.volume;
+  let low = bins.indexOf(poc);
+  let high = low;
+  while (included < target && (low > 0 || high < bins.length - 1)) {
+    const down = low > 0 ? bins[low - 1].volume : -1;
+    const up = high < bins.length - 1 ? bins[high + 1].volume : -1;
+    if (up >= down) {
+      high += 1;
+      included += bins[high].volume;
+    } else {
+      low -= 1;
+      included += bins[low].volume;
+    }
+  }
+  return {
+    bins,
+    poc: poc.price,
+    vah: bins[high].price,
+    val: bins[low].price,
+    total,
+    bin,
+  };
+}
+
+/**
+ * Read one level touch from the candle that reached it, plus a 2:1 guide
+ * scored only on later candles. Same-bar stop and target is "unclear"
+ * because a candle does not say which price printed first.
+ */
+export function touchFlow(bars, index, level, approach) {
+  const bar = bars?.[index];
+  if (!bar || level == null) return null;
+  const flow = estimatedFlow(bars.slice(0, index + 1)).at(-1);
+  const fromAbove = approach === "above";
+  const pushed = fromAbove ? bar.c < level : bar.c > level;
+  const tagged = bar.l <= level && bar.h >= level;
+  const closedBack = fromAbove ? bar.c >= level : bar.c <= level;
+  let pressure = "tag";
+  if (pushed) pressure = "push-through";
+  else if (tagged && closedBack) pressure = "absorption";
+  const continuation = pressure === "push-through";
+  const long = continuation ? !fromAbove : fromAbove;
+  const entry = bar.c;
+  let stop = long ? bar.l : bar.h;
+  if (long && stop >= entry) stop = entry * (1 - 0.0015);
+  if (!long && stop <= entry) stop = entry * (1 + 0.0015);
+  const risk = Math.abs(entry - stop);
+  const target = long ? entry + 2 * risk : entry - 2 * risk;
+  let guide = "still ahead";
+  for (let i = index + 1; i < (bars || []).length; i++) {
+    const next = bars[i];
+    const stopHit = long ? next.l <= stop : next.h >= stop;
+    const targetHit = long ? next.h >= target : next.l <= target;
+    if (stopHit && targetHit) {
+      guide = "unclear";
+      break;
+    }
+    if (stopHit) {
+      guide = "guide stopped";
+      break;
+    }
+    if (targetHit) {
+      guide = "guide reached";
+      break;
+    }
+  }
+  return {
+    delta: flow?.delta ?? 0,
+    cumDelta: flow?.cumDelta ?? 0,
+    pressure,
+    spike: Boolean(flow?.spike),
+    stance: continuation ? "continuation" : "reversal",
+    guide,
+    entry,
+    stop,
+    target,
+    estimated: true,
+  };
+}
+
 export function parseStart(value) {
   if (!value) return null;
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(value).trim());
