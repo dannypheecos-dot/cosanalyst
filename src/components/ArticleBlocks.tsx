@@ -1,3 +1,4 @@
+import { HedgeDiagram } from "@/components/hedge-diagrams";
 import { RichText } from "@/components/RichText";
 import type { Article, Block } from "@/content/types";
 import { asset } from "@/lib/asset";
@@ -65,6 +66,15 @@ function BlockView({
             </div>
           ))}
         </div>
+      );
+    case "diagram":
+      return (
+        <figure className="shot diagram">
+          <HedgeDiagram id={block.id} />
+          <figcaption>
+            <RichText text={block.caption} />
+          </figcaption>
+        </figure>
       );
     case "figure":
       return (
