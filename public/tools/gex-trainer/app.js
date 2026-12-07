@@ -6,6 +6,7 @@ import {
   boxAt,
   buildCoach,
   dayRegime,
+  defaultGuides,
   fmtGex,
   fmtMin,
   fmtPx,
@@ -19,6 +20,8 @@ import {
   priorSnapshot,
   resample,
   resolveTouch,
+  scoreManagedCall,
+  summarizeScorecard,
   todayET,
   touchFlow,
   touchesAt,
@@ -33,6 +36,7 @@ import {
 const LC = window.LightweightCharts;
 const $ = (id) => document.getElementById(id);
 const SCORE_KEY = "cos.gexTrainer.score.v1";
+const CARD_KEY = "cos.gexTrainer.scorecard.v1";
 const BANNER_KEY = "cos.gexTrainer.courseBanner";
 const FOCUS = {
   putwall: ["P1", "P2"],
@@ -167,6 +171,13 @@ function paintTickers() {
 }
 
 function bind() {
+  $("scoreExport").addEventListener("click", exportScorecard);
+  $("scoreClear").addEventListener("click", () => {
+    if (!loadScorecard().length) return;
+    if (!confirm("Clear every logged call in this browser?")) return;
+    localStorage.removeItem(CARD_KEY);
+    render();
+  });
   $("dismissBanner").addEventListener("click", () => {
     localStorage.setItem(BANNER_KEY, "1");
     $("courseBanner").hidden = true;
@@ -494,6 +505,7 @@ function render() {
   placeBand();
   paintProfile();
   paintFlow();
+  paintScorecard();
   paintLog();
   paintSummary();
   const last = state.idx >= state.day.bars.length - 1;
@@ -613,6 +625,278 @@ function paintFlow() {
   scalp.href = "/learn/order-flow/#scalp";
   scalp.textContent = "How to read the guide";
   host.append(scalp);
+}
+
+function loadScorecard() {
+  try {
+    const rows = JSON.parse(localStorage.getItem(CARD_KEY) || "[]");
+    return Array.isArray(rows) ? rows : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveScorecard(rows) {
+  localStorage.setItem(CARD_KEY, JSON.stringify(rows));
+}
+
+function flipSideAt(minute) {
+  const snap = activeSnapshot(state.day.snapshots, minute, opts().lock);
+  const hvl = snap?.books?.all?.levels?.HVL?.strike;
+  if (hvl == null) return "unknown";
+  const prev = [...state.day.bars].reverse().find((bar) => bar.m < minute);
+  const px = prev ? prev.c : state.day.bars.find((bar) => bar.m === minute)?.o;
+  if (px == null) return "unknown";
+  return px > hvl ? "above" : "below";
+}
+
+function nextMinute(minute) {
+  const next = state.day.bars.find((bar) => bar.m > minute);
+  return next ? next.m : minute + 1;
+}
+
+function refreshScorecard() {
+  const rows = loadScorecard();
+  if (!state.day) return rows;
+  const now = minute();
+  const sessionDone = state.idx >= state.day.bars.length - 1;
+  let changed = false;
+  for (const row of rows) {
+    if (row.symbol !== state.day.symbol || row.date !== state.day.date) continue;
+    const seen = state.day.bars.filter((bar) => bar.m <= now);
+    const scored = scoreManagedCall(seen, {
+      side: row.side,
+      entry: row.entry,
+      stop: row.stop,
+      target: row.target,
+      houseRule: row.houseRule,
+      fromMinute: row.fromMinute,
+      sessionDone,
+    });
+    const same = row.outcome === scored.outcome && row.r === scored.r && row.resolved === scored.resolved && row.giveback === scored.giveback;
+    if (!same) {
+      row.outcome = scored.outcome;
+      row.r = scored.r;
+      row.saw1r = scored.saw1r;
+      row.giveback = scored.giveback;
+      row.resolved = scored.resolved;
+      changed = true;
+    }
+  }
+  if (changed) saveScorecard(rows);
+  return rows;
+}
+
+function fmtR(value) {
+  if (!Number.isFinite(value)) return "—";
+  const sign = value > 0 ? "+" : "";
+  return `${sign}${value.toFixed(2)}R`;
+}
+
+function paintScorecard() {
+  const form = $("scoreForm");
+  const stats = $("scoreStats");
+  const log = $("scoreLog");
+  if (!form || !stats || !log) return;
+  const rows = refreshScorecard();
+  const touch = state.day ? latestTouch() : null;
+  const key = touch ? `${state.day.symbol}|${state.day.date}|${touch.minute}|${touch.id}|${touch.bookId || "all"}` : "";
+  if (form.dataset.key !== key) {
+    form.dataset.key = key;
+    form.replaceChildren();
+    if (!touch) {
+      form.append(paragraph("Play to a put wall, call wall, or gamma flip, then log the call."));
+    } else {
+      const logged = rows.some((row) => row.id === key);
+      const approach = touch.approach === "below" ? "below" : "above";
+      const setup = document.createElement("select");
+      setup.id = "scoreSetup";
+      for (const [value, label] of [["fade", "Fade (reversal)"], ["break", "Break (continuation)"]]) {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        setup.append(option);
+      }
+      const side = document.createElement("select");
+      side.id = "scoreSide";
+      for (const value of ["long", "short"]) {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value[0].toUpperCase() + value.slice(1);
+        side.append(option);
+      }
+      const suggest = () => (setup.value === "fade" ? (approach === "above" ? "long" : "short") : (approach === "above" ? "short" : "long"));
+      side.value = suggest();
+      const entry = numberField("scoreEntry", "Entry", null);
+      const stop = numberField("scoreStop", "Stop guide", null);
+      const target = numberField("scoreTarget", "Target guide", null);
+      const refill = () => {
+        const next = defaultGuides(state.day.bars[touch.index], touch.price, side.value);
+        const entryPx = Math.round(next.entry * 100) / 100;
+        const stopPx = Math.round(next.stop * 100) / 100;
+        const sign = side.value === "short" ? -1 : 1;
+        const risk = sign * (entryPx - stopPx);
+        entry.value = Number.isFinite(entryPx) ? entryPx.toFixed(2) : "";
+        stop.value = Number.isFinite(stopPx) ? stopPx.toFixed(2) : "";
+        target.value = risk > 0 ? (entryPx + sign * 2 * risk).toFixed(2) : "";
+      };
+      refill();
+      const syncTarget = () => {
+        const entryPx = Number(entry.value);
+        const stopPx = Number(stop.value);
+        const sign = side.value === "short" ? -1 : 1;
+        const risk = sign * (entryPx - stopPx);
+        if (risk > 0) target.value = (entryPx + sign * 2 * risk).toFixed(2);
+      };
+      entry.addEventListener("change", syncTarget);
+      stop.addEventListener("change", syncTarget);
+      setup.addEventListener("change", () => {
+        side.value = suggest();
+        refill();
+      });
+      side.addEventListener("change", refill);
+      const fields = document.createElement("div");
+      fields.className = "fields";
+      fields.append(labeled("Call", setup), labeled("Side", side), labeled("Entry", entry), labeled("Stop guide", stop), labeled("Target guide", target));
+      form.append(paragraph(`${fmtMin(touch.minute)} ${touch.name} at ${fmtPx(touch.price)}, approached from ${approach}. Price is ${flipSideAt(touch.minute)} the flip on the print already on the clock.`));
+      form.append(fields);
+      const button = document.createElement("button");
+      button.className = "btn primary";
+      button.type = "button";
+      button.textContent = logged ? "Already logged" : "Log this call";
+      button.disabled = logged;
+      button.addEventListener("click", () => logScoreCall(touch, key));
+      form.append(button);
+      const learn = document.createElement("a");
+      learn.href = "/learn/order-flow/#scorecard";
+      learn.textContent = "How to use the scorecard";
+      form.append(document.createElement("br"), learn);
+    }
+  }
+  stats.replaceChildren();
+  const table = document.createElement("table");
+  const head = document.createElement("tr");
+  for (const label of ["Setup", "Count", "Win rate", "Average R", "Winners turned losers"]) {
+    const cell = document.createElement("th");
+    cell.textContent = label;
+    head.append(cell);
+  }
+  table.append(head);
+  for (const group of summarizeScorecard(rows)) {
+    const tr = document.createElement("tr");
+    const give = group.saw1r ? `${group.givebacks} of ${group.saw1r} that reached +1R` : "—";
+    const cells = [
+      group.label,
+      String(group.count),
+      group.winRate == null ? "—" : `${Math.round(group.winRate * 100)}%`,
+      fmtR(group.averageR),
+      give,
+    ];
+    for (const text of cells) {
+      const td = document.createElement("td");
+      td.textContent = text;
+      tr.append(td);
+    }
+    table.append(tr);
+  }
+  stats.append(table);
+  log.replaceChildren();
+  const recent = [...rows].reverse().slice(0, 8);
+  if (!recent.length) log.append(paragraph("No calls logged yet."));
+  for (const row of recent) {
+    const line = document.createElement("p");
+    line.className = "logline";
+    const result = row.resolved ? `${row.outcome}, ${fmtR(row.r)}` : row.outcome;
+    line.textContent = `${row.date} ${row.symbol} ${fmtMin(row.minute)} ${row.setup} ${row.side} ${row.levelName}: ${result}`;
+    log.append(line);
+  }
+}
+
+function labeled(text, control) {
+  const label = document.createElement("label");
+  label.className = "field";
+  label.append(document.createTextNode(text), control);
+  return label;
+}
+
+function numberField(id, name, value) {
+  const input = document.createElement("input");
+  input.id = id;
+  input.name = name;
+  input.type = "number";
+  input.step = "0.01";
+  input.value = Number.isFinite(value) ? value.toFixed(2) : "";
+  return input;
+}
+
+function logScoreCall(touch, id) {
+  const entry = Number($("scoreEntry").value);
+  const stop = Number($("scoreStop").value);
+  const target = Number($("scoreTarget").value);
+  const side = $("scoreSide").value;
+  const row = {
+    id,
+    symbol: state.day.symbol,
+    date: state.day.date,
+    minute: touch.minute,
+    levelId: touch.id,
+    levelName: touch.name,
+    levelPrice: touch.price,
+    setup: $("scoreSetup").value,
+    side,
+    flipSide: flipSideAt(touch.minute),
+    entry,
+    stop,
+    target,
+    fromMinute: nextMinute(touch.minute),
+    houseRule: $("houseRule").checked,
+    outcome: "open",
+    r: null,
+    saw1r: false,
+    giveback: false,
+    resolved: false,
+  };
+  const scored = scoreManagedCall(state.day.bars.filter((bar) => bar.m <= minute()), {
+    ...row,
+    sessionDone: state.idx >= state.day.bars.length - 1,
+  });
+  if (!scored.ok) {
+    $("scoreForm").append(paragraph("The stop has to sit on the losing side of the entry, and the target on the winning side."));
+    return;
+  }
+  Object.assign(row, {
+    outcome: scored.outcome,
+    r: scored.r,
+    saw1r: scored.saw1r,
+    giveback: scored.giveback,
+    resolved: scored.resolved,
+  });
+  const rows = loadScorecard().filter((item) => item.id !== id);
+  rows.push(row);
+  saveScorecard(rows);
+  $("scoreForm").dataset.key = "";
+  paintScorecard();
+}
+
+function exportScorecard() {
+  const rows = loadScorecard();
+  const header = ["date", "symbol", "time", "level", "levelPrice", "setup", "side", "flipSide", "entry", "stop", "target", "houseRule", "outcome", "r", "saw1r", "giveback"];
+  const lines = [header.join(",")];
+  for (const row of rows) {
+    const cells = [
+      row.date, row.symbol, fmtMin(row.minute), row.levelName, row.levelPrice, row.setup, row.side, row.flipSide,
+      row.entry, row.stop, row.target, row.houseRule ? "yes" : "no", row.outcome,
+      Number.isFinite(row.r) ? row.r.toFixed(4) : "", row.saw1r ? "yes" : "no", row.giveback ? "yes" : "no",
+    ];
+    lines.push(cells.map((cell) => `"${String(cell ?? "").replaceAll('"', '""')}"`).join(","));
+  }
+  const blob = new Blob([lines.join("\n")], { type: "text/csv" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "gex-scorecard.csv";
+  link.click();
+  URL.revokeObjectURL(url);
 }
 
 function latestTouch() {

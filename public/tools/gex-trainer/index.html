@@ -111,6 +111,19 @@
           <p id="regime" class="regime"></p>
           <p id="focusNote" class="fine" hidden></p>
           <div id="flow" class="flow"></div>
+          <section id="scorecard" class="flow scorecard" aria-label="Practice scorecard">
+            <h3>Practice scorecard</h3>
+            <p class="fine">Log your own call at a level touch, then let the replay grade it. The log stays in this browser. Nothing is uploaded.</p>
+            <label><input id="houseRule" type="checkbox" checked> House rule: at +1R, move the stop guide to the entry and leave the target at 2R</label>
+            <p class="fine">That is the management that was tested. Out of sample it was 77 trades, 38% wins and 13% scratches, average +0.24R, and the range still included zero. A small, uncertain edge. Not a promise and not a filled order.</p>
+            <div id="scoreForm"></div>
+            <div id="scoreStats"></div>
+            <div id="scoreLog"></div>
+            <div class="choices">
+              <button id="scoreExport" class="btn" type="button">Export CSV</button>
+              <button id="scoreClear" class="btn ghost" type="button">Clear log</button>
+            </div>
+          </section>
           <div id="card"></div>
           <div id="summary" class="summary" hidden></div>
           <h3>Level updates so far</h3>
@@ -128,7 +141,7 @@
     <p>The <b>call wall</b> is the biggest call-gamma strike, often overhead. The <b>put wall</b> is the biggest put-gamma strike, often underneath. Walls are zones, not exact lines. <b>Secondary levels</b> are the next strikes and the edges of the band around the flip.</p>
     <p><b>Same-day</b> means options that expire today (0DTE). <b>All-expiry</b> means the whole listed book. They can disagree. Total gamma on the badge is the all-expiry book.</p>
     <p>The <b>expected-move box</b> is a band the same-day options market is pricing as a normal range. It is a range target, not a promise.</p>
-    <p><b>Order flow</b> is the buying and selling that actually prints. <b>Bid volume</b> is selling that hits the bid. <b>Ask volume</b> is buying that lifts the ask. This file does not have that split. The panel estimates it: a candle that closes up counts as buy volume, and a candle that closes down counts as sell volume. <b>Delta</b> is buy volume minus sell volume. <b>Cumulative delta</b> adds those deltas from the open. The bars on the left are a <b>volume profile</b>: how much volume traded at each price. <b>POC</b> is the price with the most volume. The <b>value area</b> is the band around the POC that holds about 70% of the volume. A level by itself is not a trade. In testing, this estimate is context, not a standalone trigger. The 2:1 line is a guide, not a hard stop and not a filled order.</p>
+    <p><b>Order flow</b> is the buying and selling that actually prints. <b>Bid volume</b> is selling that hits the bid. <b>Ask volume</b> is buying that lifts the ask. This file does not have that split. The panel estimates it: a candle that closes up counts as buy volume, and a candle that closes down counts as sell volume. <b>Delta</b> is buy volume minus sell volume. <b>Cumulative delta</b> adds those deltas from the open. The bars on the left are a <b>volume profile</b>: how much volume traded at each price. <b>POC</b> is the price with the most volume. The <b>value area</b> is the band around the POC that holds about 70% of the volume. A level by itself is not a trade. In testing, this estimate is context, not a standalone trigger, and it did not improve the scalp results. The 2:1 line is a guide, not a hard stop and not a filled order. The practice scorecard grades the call you log. The house rule moves the stop guide to the entry after price trades +1R.</p>
     <p>Prints update through the day. In <b>Live updates</b> a line moves only when the replay clock passes that print. <b>Lock to pre-market</b> keeps the morning map. <b>Lock to opening levels</b> freezes the first print after the open and ignores later ones. A faint line is the prior price of a level that just moved.</p>
     <p>"Near flat" on this page means net gamma is under 8% of the prior close's size. That cutoff is a reading aid, not a market rule.</p>
   </details>

@@ -81,6 +81,12 @@ select { font: 14px var(--sans); min-height: 44px; padding: 6px 8px; border: 1px
 .flow p { margin: 0 0 6px; }
 .flow a { margin-right: 12px; }
 .flow .est { color: #8a5a00; font-weight: 700; }
+.scorecard table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0; }
+.scorecard th, .scorecard td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.scorecard .fields { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin: 8px 0; }
+.scorecard label.field { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.scorecard input, .scorecard select { font: inherit; padding: 6px 8px; min-height: 40px; }
+.scorecard .logline { margin: 0 0 4px; font-size: 13px; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 0 4px; }
 .speed { display: flex; gap: 4px; margin-left: auto; }
 .jumps { display: flex; flex-wrap: wrap; gap: 6px; }
