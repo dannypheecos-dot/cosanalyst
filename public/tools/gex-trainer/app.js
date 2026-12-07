@@ -262,7 +262,7 @@ async function loadDay() {
       const button = document.createElement("button");
       button.className = "btn";
       button.type = "button";
-      button.textContent = "Open the SPY sample tape";
+      button.textContent = "Open the latest SPY day";
       button.addEventListener("click", () => {
         state.symbol = "SPY";
         state.date = state.manifest.symbols.SPY.dates.at(-1);
@@ -301,7 +301,7 @@ async function loadDay() {
 
 function paintSample() {
   const banner = $("sampleBanner");
-  if (state.day?.sample) {
+  if (state.day?.sample || state.day?.notice) {
     banner.hidden = false;
     banner.textContent = state.day.notice || "SAMPLE. Invented tape. Not a real session.";
   } else banner.hidden = true;
@@ -417,6 +417,14 @@ function render() {
       ? ` The same-day book is ${regime.dteSign}. Total gamma above uses the all-expiry book.`
       : "";
     $("regime").textContent = `${regime.line} Net gamma ${fmtGex(regime.netGex)}.${disagree}`;
+  } else if (snap) {
+    pill.textContent = "Close print";
+    pill.className = "pill quiet";
+    $("regime").textContent = "This file has the closing chain only, so there is no open regime.";
+  } else {
+    pill.textContent = "No print yet";
+    pill.className = "pill quiet";
+    $("regime").textContent = "";
   }
   const focusNote = $("focusNote");
   if (state.focus) {
