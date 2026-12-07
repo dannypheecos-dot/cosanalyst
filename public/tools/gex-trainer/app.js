@@ -94,6 +94,7 @@ function opts() {
     showSecondary: $("showSecondary").checked,
     showBox: $("showBox").checked,
     showGhost: $("showGhost").checked,
+    showCross: $("showCross").checked,
     lock: $("lock").value,
   };
 }
@@ -217,7 +218,7 @@ function bind() {
   for (const button of document.querySelectorAll("[data-jump]")) {
     button.addEventListener("click", () => requestSeek(Number(button.dataset.jump)));
   }
-  for (const id of ["show0d", "showAll", "showSecondary", "showBox", "showGhost", "lock", "autoPause", "training", "quizOn"]) {
+  for (const id of ["show0d", "showAll", "showSecondary", "showBox", "showGhost", "showCross", "lock", "autoPause", "training", "quizOn"]) {
     $(id).addEventListener("change", () => render());
   }
   document.addEventListener("keydown", (event) => {
@@ -453,6 +454,21 @@ function render() {
       axisLabelVisible: !level.ghost,
       ...styleFor(level),
     }));
+  }
+  if (view.showCross && state.day.crossCheck?.levels) {
+    for (const [id, row] of Object.entries(state.day.crossCheck.levels)) {
+      if (row?.strike == null) continue;
+      if (!["P1", "HVL", "C1"].includes(id)) continue;
+      const name = id === "HVL" ? "chain flip" : id === "P1" ? "chain put" : "chain call";
+      chartState.lines.push(chartState.series.createPriceLine({
+        price: row.strike,
+        axisLabelVisible: true,
+        color: "#5B4B8A",
+        lineWidth: 2,
+        lineStyle: LC.LineStyle.Dashed,
+        title: `${name} ${fmtPx(row.strike)}`,
+      }));
+    }
   }
   const times = new Set(bars.map((b) => barTime(b.m)));
   const markers = coachLog().map((card) => {

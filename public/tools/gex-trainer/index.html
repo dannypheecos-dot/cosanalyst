@@ -35,7 +35,7 @@
   <section class="hero">
     <p class="kicker">GEX Replay Trainer</p>
     <h1>Read the map before you read the move.</h1>
-    <p class="lede">Replay a real session. The public copy draws one chain print at the close: gamma flip, call wall, and put wall, calculated here from the public option chain. Candles are the real session. It is not an intraday series.</p>
+    <p class="lede">Replay a real session. Levels update only when the clock reaches that print. Where we have calculated a public-chain cross-check, you can draw it on top. Candles are the real session.</p>
     <p class="byline-name">By Danny Phee &amp; Cos Analyst (AI research desk)</p>
     <p class="fine">Researched with <a href="/how-we-use-ai/">Cos Analyst</a>, the AI market-research desk Danny Phee built and runs. Danny directs the research and signs off on every piece.</p>
   </section>
@@ -93,6 +93,7 @@
             <label><input id="showSecondary" type="checkbox"> Secondary levels</label>
             <label><input id="showBox" type="checkbox" checked> Expected-move box</label>
             <label><input id="showGhost" type="checkbox" checked> Prior level</label>
+            <label><input id="showCross" type="checkbox"> Public chain cross-check</label>
             <label>Map
               <select id="lock">
                 <option value="live">Live updates</option>
@@ -128,7 +129,7 @@
     <p>Prints update through the day. In <b>Live updates</b> a line moves only when the replay clock passes that print. <b>Lock to pre-market</b> keeps the morning map. <b>Lock to opening levels</b> freezes the first print after the open and ignores later ones. A faint line is the prior price of a level that just moved.</p>
     <p>"Near flat" on this page means net gamma is under 8% of the prior close's size. That cutoff is a reading aid, not a market rule.</p>
   </details>
-  <p class="disclaimer">Not financial advice. Book fact, not a ticket. Nothing here is a guarantee, a signal, or a promise of profit. Levels are a map. You can be early, wrong, and still lose money. Sample files are invented and are labeled SAMPLE.</p>
+  <p class="disclaimer">Not financial advice. Book fact, not a ticket. Nothing here is a guarantee, a signal, or a promise of profit. Levels are a map. You can be early, wrong, and still lose money.</p>
 </main>
 <dialog id="cal" class="cal">
   <header>
@@ -142,7 +143,7 @@
       <button id="calNext" class="btn" type="button" aria-label="Next month">→</button>
     </div>
     <div id="calGrid" class="grid"></div>
-    <p class="fine">Green days have a real file. A gray day has no file yet. The daily job adds the latest close after the cash session.</p>
+    <p class="fine">Green days have a session file back to July 6. A gray day has no file yet.</p>
   </div>
 </dialog>
 <script src="/orb-trainer/vendor/lightweight-charts.standalone.production.js"></script>
