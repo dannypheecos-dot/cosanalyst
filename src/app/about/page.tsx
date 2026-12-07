@@ -23,7 +23,6 @@ export default function Page() {
       <div className="wrap">
         <ProfilePageJsonLd />
         <div className="page-head">
-          <p className="kicker">Person</p>
           <picture>
             <source srcSet={authorship.headshotWebp} type="image/webp" />
             <img
