@@ -6,12 +6,11 @@ const article: Article = {
   dek: "Every time you buy a call, someone sells it to you. When enough of that hedging stacks up, it can steer SPY and QQQ.",
   metaDescription:
     "When options dealers hedge, SPY and QQQ can chop or trend. How gamma and dealer hedging work, and why GEX maps the regime, not the close.",
-  date: "2026-12-13",
-  publishedAt: "2026-12-13T12:00:00-05:00",
+  date: "2026-12-06",
+  publishedAt: "2026-12-06T12:00:00-05:00",
   section: "options",
   also: ["research", "equities", "markets"],
   kicker: "The Tail Wags the Dog · Episode 1",
-  unlisted: true,
   ogImage: "/og/home.png",
   ogAlt: "Chop day or trend day? Options dealers hedge, and that flow can calm SPY and QQQ or speed them up.",
   body: [
