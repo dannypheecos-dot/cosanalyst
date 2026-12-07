@@ -134,8 +134,8 @@ const article: Article = {
     {
       type: "diagram",
       id: "level-ladder",
-      alt: "A price ladder. Call wall overhead, gamma flip in the middle, put wall underneath. Arrows show a usual lean, not a forecast.",
-      caption: "Illustrative. Call wall overhead, put wall underneath, gamma flip where the hedge changes job.",
+      alt: "A price ladder. Call wall overhead, where dealers often sell a rip. Gamma flip in the middle. Put wall underneath, where dealers often buy a dip. Arrows show a usual lean, not a forecast.",
+      caption: "Illustrative. Dealers often sell a rip at the call wall and buy a dip at the put wall. The gamma flip is where the hedge changes job.",
     },
     {
       type: "p",

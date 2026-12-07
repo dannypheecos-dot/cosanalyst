@@ -233,7 +233,7 @@ function GammaSigns() {
 
 function LevelLadder() {
   return (
-    <Frame label="Illustrative ladder. Call wall overhead, gamma flip in the middle, put wall underneath. Arrows show the usual lean, not a forecast." height={500}>
+    <Frame label="Illustrative ladder. Call wall overhead, where dealers often sell a rip. Gamma flip in the middle. Put wall underneath, where dealers often buy a dip. Arrows show a usual lean, not a forecast." height={500}>
       <text x="20" y="34" fill={brick} fontSize="12" fontWeight="700" letterSpacing="0.08em">
         ILLUSTRATIVE MAP
       </text>
@@ -264,9 +264,9 @@ function LevelLadder() {
       <text x="72" y="374" fill={muted} fontSize="14">
         Heavy puts underneath
       </text>
-      <polygon points="234,392 250,392 250,408 271,436 292,408 292,392 308,392" fill={brick} />
-      <text x="196" y="462" fill={brick} fontSize="13">
-        Often sell into a drop
+      <polygon points="250,428 292,428 292,414 308,414 271,388 234,414 250,414" fill={brick} />
+      <text x="204" y="456" fill={brick} fontSize="13">
+        Often buy a dip
       </text>
     </Frame>
   );
