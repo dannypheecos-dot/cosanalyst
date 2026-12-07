@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { NoteCard } from "@/components/NoteCard";
-import { articles, toTeaser } from "@/content/articles";
+import { Byline } from "@/components/Byline";
+import { listedArticles, toTeaser } from "@/content/articles";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Articles",
   description: "Verified CosAnalyst desk notes. Book fact. Not a ticket.",
-  alternates: { canonical: "/articles/" },
-};
+  path: "/articles/",
+});
 
 export default function Page() {
   return (
@@ -16,13 +17,14 @@ export default function Page() {
           <p className="kicker">Publication</p>
           <h1>Articles</h1>
           <p>
-            {articles.length} verified notes. CosAnalyst.com is the publication
+            {listedArticles.length} verified notes. CosAnalyst.com is the publication
             home. The searchable archive lives at{" "}
             <a href="/research/">/research/</a>.
           </p>
+          <Byline />
         </div>
         <div className="grid">
-          {articles.map((article) => (
+          {listedArticles.map((article) => (
             <NoteCard key={article.slug} article={toTeaser(article)} />
           ))}
         </div>

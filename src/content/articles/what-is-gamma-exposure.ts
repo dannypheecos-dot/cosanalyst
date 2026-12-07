@@ -27,6 +27,10 @@ const article: Article = {
       "text": "As of Fri Sep 25, 2026, 1:10 AM PT. Worked example uses Thu Sep 24 US cash. BOOK FACT · NOT A TICKET · SIMULATED RESEARCH"
     },
     {
+      "type": "callout",
+      "text": "**The Tail Wags the Dog.** This note is in that series. Start with [Episode 1: Chop day or trend day? What options dealers have to do](/articles/how-market-makers-hedge-options/). Then the [GEX 101 course](/learn/gex-101/) and the [replay trainer](/tools/gex-trainer/)."
+    },
+    {
       "type": "lede",
       "text": "Gamma exposure (GEX) is an estimate of how options dealers may have to buy or sell the underlying as price moves. Gamma is how fast an option's delta changes, and delta is how much the option moves with the stock. When dealers resize those hedges, the flow can dampen or amplify the tape. The map describes a volatility regime, not a forecast of direction."
     },
@@ -204,7 +208,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "This is the first Cos gamma explainer. Next in the series (still being written): positive vs negative gamma, the gamma flip, call walls and put walls, and dealer hedging. Four slices of the same mechanism."
+      "text": "This is the parent gamma explainer in **The Tail Wags the Dog**. [Episode 1](/articles/how-market-makers-hedge-options/) is the mechanism. The neighbors are [positive versus negative gamma](/articles/positive-vs-negative-gamma/) and [the gamma flip](/articles/gamma-flip/). Practice sits on the [GEX 101 course](/learn/gex-101/) and the [replay trainer](/tools/gex-trainer/)."
     },
     {
       "type": "h2",

@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
 import { UnpublishedLedger } from "@/components/UnpublishedLedger";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Members",
+  description: "Unpublished CosAnalyst membership page.",
+  path: "/members/",
   robots: { index: false, follow: true },
-  alternates: { canonical: "/members/" },
-};
+});
 
 export default function Page() {
   return (

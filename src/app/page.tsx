@@ -4,13 +4,13 @@ import { NoteCard } from "@/components/NoteCard";
 import { TelegramMark } from "@/components/TelegramMark";
 import { TelegramPromo } from "@/components/TelegramPromo";
 import { publishedBookViews } from "@/content/book";
-import { articles, toTeaser } from "@/content/articles";
+import { listedArticles, toTeaser } from "@/content/articles";
 import { formatDate } from "@/lib/format";
 import { site } from "@/lib/site";
 
 export default function HomePage() {
-  const latest = articles[0];
-  const secondary = articles.slice(1, 4);
+  const latest = listedArticles[0];
+  const secondary = listedArticles.slice(1, 4);
   const latestHref = latest ? `/articles/${latest.slug}/` : "/research/";
   const book = publishedBookViews();
 

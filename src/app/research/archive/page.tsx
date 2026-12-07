@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
+import { Byline } from "@/components/Byline";
 import { ResearchArchive } from "@/components/ResearchArchive";
-import { articleTeasers, articles } from "@/content/articles";
+import { articleTeasers, listedArticles } from "@/content/articles";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Research archive",
   description:
     "Searchable CosAnalyst desk notes. Simulated. Publisher + AI-assisted. Not a ticket.",
-  alternates: { canonical: "/research/archive/" },
-};
+  path: "/research/archive/",
+});
 
 export default function Page() {
   return (
@@ -17,9 +18,10 @@ export default function Page() {
           <p className="kicker">Publication</p>
           <h1>Research archive</h1>
           <p>
-            {articles.length} verified desk notes. Same book as{" "}
+            {listedArticles.length} verified desk notes. Same book as{" "}
             <a href="/research/">/research/</a>.
           </p>
+          <Byline />
         </div>
         <ResearchArchive articles={articleTeasers()} />
       </div>

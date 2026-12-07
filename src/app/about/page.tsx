@@ -1,53 +1,59 @@
-import type { Metadata } from "next";
-import { site } from "@/lib/site";
+import { Byline } from "@/components/Byline";
+import { ProfilePageJsonLd } from "@/components/JsonLd";
+import { authorship } from "@/lib/authorship";
+import { pageMeta } from "@/lib/pageMeta";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "CosAnalyst is an independent research desk. Book fact. Not a ticket.",
-  alternates: { canonical: "/about/" },
-};
+export const metadata = pageMeta({
+  title: "Danny Phee",
+  description: authorship.personDescription,
+  path: "/about/",
+  images: [
+    {
+      url: authorship.headshotOg,
+      width: 1200,
+      height: 630,
+      alt: "Danny Phee",
+    },
+  ],
+});
 
 export default function Page() {
   return (
     <section className="section legal-page">
       <div className="wrap">
+        <ProfilePageJsonLd />
         <div className="page-head">
-          <p className="kicker">The desk</p>
-          <h1>About CosAnalyst</h1>
-          <p>
-            CosAnalyst is one word. An independent market-research desk.
-            Publisher + AI-assisted. Simulated research. Not a broker, not a
-            signal service, and not a ticket.
-          </p>
+          <picture>
+            <source srcSet={authorship.headshotWebp} type="image/webp" />
+            <img
+              className="about-portrait"
+              src={authorship.headshotJpg}
+              alt="Danny Phee"
+              width={800}
+              height={800}
+            />
+          </picture>
+          <h1>Danny Phee</h1>
+          <Byline />
         </div>
         <p>
-          The publication follows a simple order: media, then research, then
-          track record, then membership. We look established by being careful —
-          not by inventing CAGR, subscriber counts, testimonials, AUM, or live
-          quotes we did not print.
+          Danny Phee is a Las Vegas-based investor, active trader, and
+          professional webinar presenter. He built and runs Cos Analyst, an AI
+          market-research desk, and directs the research published on this
+          site.
         </p>
         <p>
-          Desk notes live here. Strategy guides and practice trainers live
-          under <a href="/guides/">Guides</a>. {site.channelAlertsLabel} is the
-          free Telegram channel. Fox Alerts is
-          one alert type:{" "}
-          <a href={site.telegramUrl} target="_blank" rel="noopener noreferrer">
-            t.me/CosAnalystSignals
-          </a>
-          .
+          He has been an investor for more than a decade, across real estate,
+          equities, and crypto, and he bought his first whole Bitcoin in 2013.
+          He presents professionally — webinars, often around financial
+          products — and is listed as a webinar analyst with StocksToTrade. He
+          is also a licensed Nevada real estate agent.
         </p>
         <p>
-          Oil is $WTI. Never $CL. Public copy says GEX snapshot, never a vendor
-          brand. We do not invent GEX, CMT, or FedWatch.
-        </p>
-        <p>
-          {site.bookFact}. Desk:{" "}
-          <a href={`mailto:${site.email}`}>{site.email}</a>.{" "}
-          <a href={site.xUrl} target="_blank" rel="noopener noreferrer">
-            {site.handle}
-          </a>
-          .
+          These are not chapters he has left behind: real estate, presenting,
+          and markets remain active parts of his work. His public research
+          focuses on market structure, probability, and decision-making under
+          uncertainty. It is education and research, not investment advice.
         </p>
       </div>
     </section>

@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
 import { TelegramMark } from "@/components/TelegramMark";
 import { asset } from "@/lib/asset";
+import { pageMeta } from "@/lib/pageMeta";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Projects",
   description:
-    "Strategy guides, Funding Liquidity Tracker, Vertical Spread Trainer, ORB Replay Trainer, and Free SPY, QQQ & IWM Trade Alerts. CosAnalyst stays the publication.",
-  alternates: { canonical: "/projects/" },
-};
+    "Strategy guides, Funding Liquidity Tracker, Vertical Spread Trainer, ORB Replay Trainer, and free SPY, QQQ, and IWM trade alerts. CosAnalyst stays the publication.",
+  path: "/projects/",
+});
 
 export default function Page() {
   return (

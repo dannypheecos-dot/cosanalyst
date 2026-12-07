@@ -14,6 +14,7 @@ const article: Article = {
   "body": [
     {"type": "figure", "src": "/og/positive-vs-negative-gamma.png", "alt": "Positive vs negative gamma: dampen vs amplify. Thu Neg γ and Fri Pos γ QQQ class. @CosAnalyst. BOOK FACT · NOT A TICKET", "caption": "Same hedge engine. Opposite job. · BOOK FACT · NOT A TICKET"},
     {"type": "callout", "text": "As of Mon Sep 28, 2026, ~1:00 AM PT. Worked examples use Thu Sep 24 and Fri Sep 25 US cash. BOOK FACT · NOT A TICKET · SIMULATED RESEARCH"},
+    {"type": "callout", "text": "**The Tail Wags the Dog.** This note is in that series. Start with [Episode 1: Chop day or trend day? What options dealers have to do](/articles/how-market-makers-hedge-options/). Then the [GEX 101 course](/learn/gex-101/) and the [replay trainer](/tools/gex-trainer/)."},
     {"type": "lede", "text": "**Negative gamma** means the estimated dealer book is short gamma, so hedges tend to chase price and amplify swings. Positive gamma is the opposite job: dealers fade extremes and dampen the tape. Neither sign is bullish or bearish. Both describe the character of the move, not where it has to finish."},
     {"type": "p", "text": "Thursday Nasdaq opened under a put wall in a Negative Gamma book and still closed higher."},
     {"type": "p", "text": "Friday the same index sat in Positive Gamma, closed under the call wall and above the flip, and the tape felt sticky instead of stretched."},

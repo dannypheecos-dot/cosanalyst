@@ -23,6 +23,10 @@ const article: Article = {
     "text": "As of Tue Sep 29, 2026, ~12:56 AM PT. Worked example Thu Sep 24 US cash. Fri Sep 25 contrast. No live Tuesday flip stamped. BOOK FACT · NOT A TICKET · SIMULATED RESEARCH"
   },
   {
+    "type": "callout",
+    "text": "**The Tail Wags the Dog.** This note is in that series. Start with [Episode 1: Chop day or trend day? What options dealers have to do](/articles/how-market-makers-hedge-options/). Then the [GEX 101 course](/learn/gex-101/) and the [replay trainer](/tools/gex-trainer/)."
+  },
+  {
     "type": "lede",
     "text": "The **gamma flip** is an estimated price where dealer gamma changes sign. Cos prints it as **HVL** on the sheet. Above that level, hedges are more likely to fade extremes and dampen the tape. Below it, they are more likely to chase and amplify. Crossing the flip changes how the session behaves. The number is a regime boundary, not a magnet, and it moves with price, time, and new open interest."
   },

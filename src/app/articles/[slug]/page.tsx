@@ -11,8 +11,11 @@ import { articles, getArticle, isSectorRelevant } from "@/content/articles";
 import type { Block } from "@/content/types";
 import { asset } from "@/lib/asset";
 import { faqPairs } from "@/lib/faq";
+import { Byline } from "@/components/Byline";
 import { PublishTime } from "@/components/PublishTime";
+import { authorship } from "@/lib/authorship";
 import { sectionLabel } from "@/lib/format";
+import { brandTitle } from "@/lib/pageMeta";
 import { absUrl, site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,18 +34,27 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = article.metaDescription ?? article.dek;
   const imageUrl = article.ogImage.startsWith("https://") ? article.ogImage : absUrl(article.ogImage);
 
+  const documentTitle = article.titleTag ?? title;
+
   return {
-    title: article.titleTag ? { absolute: article.titleTag } : title,
+    title: documentTitle,
     description,
     alternates: { canonical: path },
+    authors: [{ name: authorship.personName, url: authorship.aboutPath }],
+    creator: authorship.personName,
+    publisher: site.name,
+    robots: article.unlisted
+      ? { index: false, follow: false, googleBot: { index: false, follow: false } }
+      : undefined,
     openGraph: {
       type: "article",
-      title,
+      siteName: brandTitle,
+      title: documentTitle,
       description,
-      url: path,
+      url: absUrl(path),
+      authors: [authorship.personName],
       publishedTime: article.publishedAt ?? article.date,
       modifiedTime: article.updatedAt ?? article.publishedAt ?? article.date,
-      siteName: site.name,
       images: [
         {
           url: imageUrl,
@@ -54,7 +66,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      site: "@CosAnalyst",
+      creator: "@CosAnalyst",
+      title: documentTitle,
       description,
       images: [imageUrl],
     },
@@ -129,9 +143,9 @@ export default async function ArticlePage({ params }: Props) {
               updatedAt={article.updatedAt}
               label={article.displayTime}
             />
-            {article.asOf ? <> · {article.asOf}</> : null} · {site.name} ·{" "}
-            {site.publisherLine} · {site.tagline}
+            {article.asOf ? <> · {article.asOf}</> : null}
           </p>
+          <Byline />
         </header>
         <aside className="article-promo">
           <TelegramPromo titleId="article-telegram-promo-title" />

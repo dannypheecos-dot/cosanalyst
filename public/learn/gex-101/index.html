@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GEX 101 | CosAnalyst by Danny Phee</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Four short lessons on gamma exposure, chop days, trend days, and the levels on the map. Hidden review page. Not financial advice.">
+<link rel="canonical" href="https://cosanalyst.com/learn/gex-101/">
+<meta property="og:site_name" content="CosAnalyst by Danny Phee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GEX 101 | CosAnalyst by Danny Phee">
+<meta property="og:description" content="Four short lessons on gamma exposure, chop days, trend days, and the levels on the map. Hidden review page. Not financial advice.">
+<meta property="og:url" content="https://cosanalyst.com/learn/gex-101/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@CosAnalyst">
+<meta name="twitter:creator" content="@CosAnalyst">
+<meta name="twitter:title" content="GEX 101 | CosAnalyst by Danny Phee">
+<meta name="twitter:description" content="Four short lessons on gamma exposure, chop days, trend days, and the levels on the map. Hidden review page. Not financial advice.">
+<meta name="theme-color" content="#F5EFE3">
+<link rel="icon" href="/orb-trainer/assets/fox-mark.png" type="image/png">
+<link rel="stylesheet" href="/tools/gex-trainer/styles.css">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<a class="skip" href="#what-gamma-is">Skip to the lessons</a>
+<header class="top">
+  <a class="brand" href="https://cosanalyst.com/"><img src="/orb-trainer/assets/fox-mark.png" alt="" width="28" height="28"> CosAnalyst</a>
+  <a class="tag" href="/tools/gex-trainer/">Replay trainer</a>
+</header>
+<main>
+  <section class="hero">
+    <p class="kicker">GEX 101</p>
+    <h1>Four lessons, then you practice.</h1>
+    <p class="lede">Gamma exposure is a map of how options dealers may have to hedge. It is not a direction and not a promise. Read the map, then go press play on a tape.</p>
+    <p class="byline-name">By Danny Phee &amp; Cos Analyst (AI research desk)</p>
+    <p class="fine">Researched with <a href="/how-we-use-ai/">Cos Analyst</a>, the AI market-research desk Danny Phee built and runs. Danny directs the research and signs off on every piece.</p>
+  </section>
+  <div class="progress" id="progress"><span id="progressText">0 of 4 lessons finished</span><div class="meter" aria-hidden="true"><span id="meter"></span></div></div>
+
+  <aside class="todo">
+    <h2>TODO after backfill</h2>
+    <p>The buttons below are wired so the links can be reviewed. They open <strong>sample tapes</strong>, which are invented. They are not real sessions. After a real backfill, replace each link with a clear day and rename the button to "See it on a real day".</p>
+    <ul>
+      <li>Lesson 1: a strong negative-gamma trend day. Suggested params: <code>t</code>, <code>d</code>, <code>start=09:30</code>, <code>focus=flip</code>.</li>
+      <li>Lesson 2: a clean positive-gamma chop day with price above the flip, and a negative-gamma trend day with price below the flip.</li>
+      <li>Lesson 3: a day a wall held, and a day a wall broke. Use <code>focus=callwall</code> or <code>focus=putwall</code> and a <code>start</code> just before the touch.</li>
+      <li>Lesson 4: a tight positive-gamma day that stays inside the expected-move box, and a wide negative-gamma day that leaves it. Use <code>focus=box</code>.</li>
+    </ul>
+  </aside>
+
+  <article class="lesson" id="what-gamma-is">
+    <p class="kicker">Lesson 1 of 4</p>
+    <h2>What gamma exposure is, and why it can move the market</h2>
+    <svg class="diagram" viewBox="0 0 560 220" role="img" aria-label="Positive gamma hedges lean back toward price. Negative gamma hedges chase price.">
+      <rect x="16" y="16" width="250" height="188" rx="12" fill="#FBF8F1" stroke="#1F8A5B"/>
+      <rect x="294" y="16" width="250" height="188" rx="12" fill="#FBF8F1" stroke="#C53D32"/>
+      <text x="141" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="18">Positive gamma</text>
+      <text x="419" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="18">Negative gamma</text>
+      <text x="141" y="78" text-anchor="middle" font-size="13" fill="#3B403E">Buy the dip. Sell the rip.</text>
+      <text x="419" y="78" text-anchor="middle" font-size="13" fill="#3B403E">Sell the drop. Buy the rally.</text>
+      <line x1="70" y1="150" x2="130" y2="110" stroke="#1F8A5B" stroke-width="3"/>
+      <line x1="210" y1="150" x2="150" y2="110" stroke="#1F8A5B" stroke-width="3"/>
+      <line x1="360" y1="110" x2="330" y2="160" stroke="#C53D32" stroke-width="3"/>
+      <line x1="470" y1="110" x2="510" y2="160" stroke="#C53D32" stroke-width="3"/>
+      <text x="141" y="180" text-anchor="middle" font-size="13" fill="#1F8A5B">Hedges calm price</text>
+      <text x="419" y="180" text-anchor="middle" font-size="13" fill="#C53D32">Hedges speed price up</text>
+    </svg>
+    <p>Options dealers sell a lot of the calls and puts that customers buy. They hedge so a small move in the underlying does not blow up the book. <strong>Gamma</strong> is how fast that hedge has to change when price ticks. <strong>Gamma exposure (GEX)</strong> is a map of that hedge, built from listed options. It is an estimate. The real inventory is not public.</p>
+    <p><strong>Positive gamma</strong> means the hedge tends to buy dips and sell rips. That leaning back calms price. The day can feel stuck, choppy, or mean-reverting: pushes fade.</p>
+    <p><strong>Negative gamma</strong> means the hedge tends to sell into drops and buy into rallies. That chase speeds price up. Ranges get bigger than the headline. The sign is not a buy or a sell. A negative-gamma day can still close green.</p>
+    <p>The biggest strikes matter because that is where the hedge can be the largest. Price often reacts there. A big strike is a crowded area, not a promise that it holds.</p>
+    <div class="see">
+      <a class="btn primary" href="/tools/gex-trainer/?t=SPY&amp;d=2026-12-04&amp;start=09:30&amp;focus=flip">See it on the sample tape</a>
+    </div>
+    <form class="quiz" data-lesson="1">
+      <div class="q">
+        <p><strong>1.</strong> When the dealer book is positive gamma, what do the hedges tend to do?</p>
+        <label><input type="radio" name="q1" value="a"> Buy dips and sell rips, which calms price.</label>
+        <label><input type="radio" name="q1" value="b"> Sell every dip, no matter what.</label>
+        <label><input type="radio" name="q1" value="c"> Nothing. Gamma is a stock split.</label>
+        <p class="why" data-ok="a">Positive gamma leans against the move. It calms. It does not pick the close.</p>
+      </div>
+      <div class="q">
+        <p><strong>2.</strong> Negative gamma tends to do what?</p>
+        <label><input type="radio" name="q2" value="a"> Freeze price in a one-tick range.</label>
+        <label><input type="radio" name="q2" value="b"> Speed moves up, because hedges chase.</label>
+        <label><input type="radio" name="q2" value="c"> Guarantee a red close.</label>
+        <p class="why" data-ok="b">Chase makes ranges feel too big. The close can still be up.</p>
+      </div>
+      <div class="q">
+        <p><strong>3.</strong> Why do the biggest strikes matter?</p>
+        <label><input type="radio" name="q3" value="a"> They are always the high of the day.</label>
+        <label><input type="radio" name="q3" value="b"> That is where the hedge can be largest, so price often reacts.</label>
+        <label><input type="radio" name="q3" value="c"> They promise a reversal.</label>
+        <p class="why" data-ok="b">Size marks a crowded area. It is not an order to fade or to chase.</p>
+      </div>
+      <button class="btn primary" type="submit">Check lesson 1</button>
+      <p class="fine result"></p>
+    </form>
+  </article>
+
+  <article class="lesson" id="chop-or-trend">
+    <p class="kicker">Lesson 2 of 4</p>
+    <h2>Chop day or trend day</h2>
+    <svg class="diagram" viewBox="0 0 560 230" role="img" aria-label="Four combinations of gamma sign and price versus the flip.">
+      <rect x="150" y="16" width="250" height="36" rx="8" fill="#1A1D1C"/>
+      <text x="275" y="40" text-anchor="middle" fill="#F5EFE3" font-size="14">Gamma flip: calming above, faster below</text>
+      <rect x="40" y="70" width="220" height="64" rx="8" fill="#E7F8EF" stroke="#1F8A5B"/>
+      <text x="150" y="96" text-anchor="middle" font-size="14">Positive, above the flip</text>
+      <text x="150" y="116" text-anchor="middle" font-size="13" fill="#1F8A5B">Expect chop</text>
+      <rect x="300" y="70" width="220" height="64" rx="8" fill="#F8E6E3" stroke="#C53D32"/>
+      <text x="410" y="96" text-anchor="middle" font-size="14">Negative, above the flip</text>
+      <text x="410" y="116" text-anchor="middle" font-size="13" fill="#C53D32">Not a trend yet</text>
+      <rect x="40" y="148" width="220" height="64" rx="8" fill="#FFF7E0" stroke="#B7791F"/>
+      <text x="150" y="174" text-anchor="middle" font-size="14">Positive, below the flip</text>
+      <text x="150" y="194" text-anchor="middle" font-size="13" fill="#B7791F">Mixed until it repairs</text>
+      <rect x="300" y="148" width="220" height="64" rx="8" fill="#F8E6E3" stroke="#C53D32"/>
+      <text x="410" y="174" text-anchor="middle" font-size="14">Negative, below the flip</text>
+      <text x="410" y="194" text-anchor="middle" font-size="13" fill="#C53D32">Expect a trend</text>
+    </svg>
+    <p>Before the open, read two things. First, the sign of <strong>total gamma</strong> (the whole listed book, not only the options that expire today). Second, whether price is above or below the <strong>gamma flip</strong>, the price where dealer behavior switches from calming the market to amplifying it.</p>
+    <p><strong>Positive and above the flip:</strong> expect chop and mean reversion. Fades can work after a push fails. <strong>Negative and below the flip:</strong> expect a trend and a wider range. Walls are more likely to break. <strong>Near zero</strong> net gamma is a mixed day. Do not force either script.</p>
+    <p>The other two corners are messy on purpose. Positive gamma under the flip is a book that wants to calm, with price already on the fast side. Negative gamma above the flip can amplify, but a trend is not confirmed until the flip is lost.</p>
+    <p>A strategy can seem to "stop working" when the weather changed. The same fade that paid on calm days gets run over on a negative-gamma trend day. Check the sign and the flip before you blame the setup.</p>
+    <div class="see">
+      <a class="btn" href="/tools/gex-trainer/?t=SPY&amp;d=2026-12-03&amp;start=09:30&amp;focus=flip">Sample chop day</a>
+      <a class="btn" href="/tools/gex-trainer/?t=SPY&amp;d=2026-12-04&amp;start=09:30&amp;focus=regime">Sample trend day</a>
+    </div>
+    <form class="quiz" data-lesson="2">
+      <div class="q">
+        <p><strong>1.</strong> Positive gamma, and price is above the flip before the open. What do you expect?</p>
+        <label><input type="radio" name="q1" value="a"> Chop and mean reversion.</label>
+        <label><input type="radio" name="q1" value="b"> A guaranteed trend day.</label>
+        <label><input type="radio" name="q1" value="c"> The market is closed.</label>
+        <p class="why" data-ok="a">That is the calm corner. Expect chop. Do not expect a promise.</p>
+      </div>
+      <div class="q">
+        <p><strong>2.</strong> Negative gamma, and price is below the flip. What do you expect?</p>
+        <label><input type="radio" name="q2" value="a"> A tiny range.</label>
+        <label><input type="radio" name="q2" value="b"> A trend and a wider range.</label>
+        <label><input type="radio" name="q2" value="c"> A sure short.</label>
+        <p class="why" data-ok="b">The book can amplify. Direction is still not guaranteed.</p>
+      </div>
+      <div class="q">
+        <p><strong>3.</strong> A strategy seems to stop working for a week. What is a common reason?</p>
+        <label><input type="radio" name="q3" value="a"> The gamma weather changed, so the same play is in the wrong conditions.</label>
+        <label><input type="radio" name="q3" value="b"> The strategy was always fake.</label>
+        <label><input type="radio" name="q3" value="c"> A wall moved by one cent, so the whole idea died.</label>
+        <p class="why" data-ok="a">Check the sign and which side of the flip price is on before you throw the play out.</p>
+      </div>
+      <button class="btn primary" type="submit">Check lesson 2</button>
+      <p class="fine result"></p>
+    </form>
+  </article>
+
+  <article class="lesson" id="key-levels">
+    <p class="kicker">Lesson 3 of 4</p>
+    <h2>Call wall, put wall, and the flip</h2>
+    <svg class="diagram" viewBox="0 0 560 200" role="img" aria-label="Walls drawn as thick zones around a flip line, with price weaving between them.">
+      <rect x="40" y="28" width="480" height="28" rx="8" fill="rgba(26,29,28,0.12)" stroke="#1A1D1C"/>
+      <text x="280" y="47" text-anchor="middle" font-size="13">Call wall zone</text>
+      <line x1="40" y1="100" x2="520" y2="100" stroke="#1F8A5B" stroke-width="3"/>
+      <text x="500" y="92" text-anchor="end" font-size="13" fill="#1F8A5B">Gamma flip</text>
+      <rect x="40" y="144" width="480" height="28" rx="8" fill="rgba(197,61,50,0.15)" stroke="#C53D32"/>
+      <text x="280" y="163" text-anchor="middle" font-size="13">Put wall zone</text>
+      <polyline points="60,120 120,80 180,110 240,70 300,108 360,90 420,118 500,86" fill="none" stroke="#1A1D1C" stroke-width="2"/>
+    </svg>
+    <p>Three landmarks show up on almost every map. The <strong>call wall</strong> is the biggest call-gamma strike, often overhead. The <strong>put wall</strong> is the biggest put-gamma strike, often underneath. The <strong>gamma flip</strong> sits between them when the book is orderly. Draw them as zones. A print of 504 is an area, not a single penny.</p>
+    <p>In <strong>positive gamma</strong>, walls tend to hold. Look for a reversal only after order flow (the live buying and selling) shows the push failing. In <strong>negative gamma</strong>, walls tend to break. Look for continuation only if aggressive flow holds beyond the level.</p>
+    <p>Never trade the first touch blindly. The first tag is information. The next few bars, and the next levels print, tell you whether the zone held, broke, or was only wicked through.</p>
+    <p>Same-day levels (options that expire today, called 0DTE) move faster than the all-expiry book. A same-day put wall can slide down while the bigger book barely budges. That slide often means new puts were traded and dealers re-hedged. If a wall jumps to the other side of price, the old wall was overrun.</p>
+    <div class="see">
+      <a class="btn" href="/tools/gex-trainer/?t=SPY&amp;d=2026-12-03&amp;start=10:00&amp;focus=callwall">Sample: a wall that held</a>
+      <a class="btn" href="/tools/gex-trainer/?t=SPY&amp;d=2026-12-04&amp;start=09:30&amp;focus=putwall">Sample: a wall that broke</a>
+    </div>
+    <form class="quiz" data-lesson="3">
+      <div class="q">
+        <p><strong>1.</strong> In positive gamma, a wall is more likely to what?</p>
+        <label><input type="radio" name="q1" value="a"> Hold, if the push fails.</label>
+        <label><input type="radio" name="q1" value="b"> Always break on the first touch.</label>
+        <label><input type="radio" name="q1" value="c"> Be ignored.</label>
+        <p class="why" data-ok="a">Calm books fade edges. Still wait for the push to fail.</p>
+      </div>
+      <div class="q">
+        <p><strong>2.</strong> In negative gamma, a wall is more likely to what?</p>
+        <label><input type="radio" name="q2" value="a"> Refund the trade.</label>
+        <label><input type="radio" name="q2" value="b"> Break, if aggressive flow holds beyond it.</label>
+        <label><input type="radio" name="q2" value="c"> Vanish from the map.</label>
+        <p class="why" data-ok="b">A break needs a hold beyond the level. The first tag is not enough.</p>
+      </div>
+      <div class="q">
+        <p><strong>3.</strong> The first touch of a wall is what?</p>
+        <label><input type="radio" name="q3" value="a"> Always the entry.</label>
+        <label><input type="radio" name="q3" value="b"> Not a blind trade. Wait until the push fails or flow holds beyond it.</label>
+        <label><input type="radio" name="q3" value="c"> Always a fade.</label>
+        <p class="why" data-ok="b">First touch is information. Confirmation comes after.</p>
+      </div>
+      <button class="btn primary" type="submit">Check lesson 3</button>
+      <p class="fine result"></p>
+    </form>
+  </article>
+
+  <article class="lesson" id="sizing">
+    <p class="kicker">Lesson 4 of 4</p>
+    <h2>Size, entries, and managing the trade</h2>
+    <svg class="diagram" viewBox="0 0 560 200" role="img" aria-label="A tight range inside the expected-move box, and a wide range that leaves it.">
+      <rect x="30" y="40" width="230" height="120" rx="10" fill="rgba(31,138,91,0.15)" stroke="#1F8A5B"/>
+      <text x="145" y="28" text-anchor="middle" font-size="13">Positive day: tighter box</text>
+      <polyline points="50,110 80,90 110,120 140,100 170,115 210,95 240,108" fill="none" stroke="#1A1D1C" stroke-width="2"/>
+      <text x="145" y="180" text-anchor="middle" font-size="13" fill="#1F8A5B">Quicker profits, fade edges</text>
+      <rect x="300" y="30" width="230" height="140" rx="10" fill="rgba(197,61,50,0.12)" stroke="#C53D32"/>
+      <text x="415" y="22" text-anchor="middle" font-size="13">Negative day: wider range</text>
+      <polyline points="320,60 360,80 400,110 440,150 500,160" fill="none" stroke="#1A1D1C" stroke-width="2"/>
+      <text x="415" y="188" text-anchor="middle" font-size="13" fill="#C53D32">Smaller size or a wider stop</text>
+    </svg>
+    <p>The same dollar stop does not mean the same risk on every day. On a <strong>negative-gamma</strong> day the range is usually bigger, so size down or widen the stop. Otherwise a normal wiggle stops you out of a move that was just being loud.</p>
+    <p>On a <strong>positive-gamma</strong> day, take profits quicker and fade edges. The hedge is trying to pull price back. Holding for a huge trend on a chop day is how a good fade turns into a give-back.</p>
+    <p>On a trend day, trail a winner instead of scratching it the first time it breathes. The invalidation is the gamma flip, or the old wall you used as the line. If price reclaims that line and holds, the trend idea is wrong.</p>
+    <p>Use the <strong>0DTE expected-move box</strong> (the band priced by options that expire today) as a realistic range target. Inside a positive day, that box is often enough. On a negative day, price can leave the box. Leaving it is information, not a broken calculator. The box is not a guaranteed high and low.</p>
+    <div class="see">
+      <a class="btn" href="/tools/gex-trainer/?t=SPY&amp;d=2026-12-03&amp;start=09:30&amp;focus=box">Sample: tight day, inside the box</a>
+      <a class="btn" href="/tools/gex-trainer/?t=SPY&amp;d=2026-12-04&amp;start=09:30&amp;focus=box">Sample: wide day, leaves the box</a>
+    </div>
+    <form class="quiz" data-lesson="4">
+      <div class="q">
+        <p><strong>1.</strong> On a negative-gamma day you generally do what?</p>
+        <label><input type="radio" name="q1" value="a"> Size down or use a wider stop, because the range is bigger.</label>
+        <label><input type="radio" name="q1" value="b"> Size up, because it is safer.</label>
+        <label><input type="radio" name="q1" value="c"> Use the same tiny stop you use on a chop day.</label>
+        <p class="why" data-ok="a">Bigger range means the same stop is a larger share of a normal wiggle.</p>
+      </div>
+      <div class="q">
+        <p><strong>2.</strong> On a positive-gamma day you generally do what?</p>
+        <label><input type="radio" name="q2" value="a"> Hold for a huge trend.</label>
+        <label><input type="radio" name="q2" value="b"> Take profits quicker and fade edges.</label>
+        <label><input type="radio" name="q2" value="c"> Ignore the expected-move box.</label>
+        <p class="why" data-ok="b">Calm hedges pull price back. Pay yourself before the chop gives it back.</p>
+      </div>
+      <div class="q">
+        <p><strong>3.</strong> The same-day expected-move box is what?</p>
+        <label><input type="radio" name="q3" value="a"> A realistic range target, not a promise.</label>
+        <label><input type="radio" name="q3" value="b"> A guaranteed high and low.</label>
+        <label><input type="radio" name="q3" value="c"> Only for futures, never for SPY or QQQ.</label>
+        <p class="why" data-ok="a">Use it as a range. Negative-gamma days can leave it.</p>
+      </div>
+      <button class="btn primary" type="submit">Check lesson 4</button>
+      <p class="fine result"></p>
+    </form>
+  </article>
+
+  <section id="finish" class="finish" hidden>
+    <h2>You finished the four lessons.</h2>
+    <p>Now practice it: open the Replay Trainer.</p>
+    <a class="btn" href="/tools/gex-trainer/?t=SPY&amp;d=2026-12-04&amp;start=09:30&amp;focus=flip">Open the Replay Trainer</a>
+  </section>
+  <p class="disclaimer">Not financial advice. Book fact, not a ticket. These lessons describe how a hedge map is often read. They do not promise a win, a direction, or a filled order. Sample tapes are invented.</p>
+</main>
+<script src="course.js"></script>
+</body>
+</html>

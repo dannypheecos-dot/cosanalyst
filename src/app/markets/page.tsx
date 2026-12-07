@@ -1,15 +1,15 @@
 import { PublishTime } from "@/components/PublishTime";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { articlesFor, toTeaser } from "@/content/articles";
 import { formatDate } from "@/lib/format";
+import { pageMeta } from "@/lib/pageMeta";
 import { sections, type SectionId } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Markets",
   description: "Desk tape versus the echo. Cash close, not the midday card.",
-  alternates: { canonical: "/markets/" },
-};
+  path: "/markets/",
+});
 
 const COVERAGE: SectionId[] = [
   "macro",
