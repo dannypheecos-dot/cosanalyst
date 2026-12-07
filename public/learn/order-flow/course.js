@@ -15,11 +15,11 @@ function save(state) {
 
 function paint() {
   const state = load();
-  const ids = ["0", "1", "2", "3", "4", "5"];
+  const ids = ["0", "1", "2", "3", "4", "5", "6"];
   const count = ids.filter((id) => state.done[id]).length;
-  document.getElementById("progressText").textContent = `${count} of 6 lessons finished`;
-  document.getElementById("meter").style.width = `${(count / 6) * 100}%`;
-  document.getElementById("finish").hidden = count < 6;
+  document.getElementById("progressText").textContent = `${count} of 7 lessons finished`;
+  document.getElementById("meter").style.width = `${(count / 7) * 100}%`;
+  document.getElementById("finish").hidden = count < 7;
 }
 
 for (const form of document.querySelectorAll("form.quiz")) {
