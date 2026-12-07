@@ -833,6 +833,131 @@ export function touchFlow(bars, index, level, approach) {
   };
 }
 
+/** Entry at the touch close, stop 2 basis points past the test wick, target 2R. */
+export function defaultGuides(bar, level, side) {
+  const px = Number(level);
+  const entry = Number(bar?.c);
+  const buf = Number.isFinite(px) ? px * 0.0002 : 0;
+  const stop = side === "short"
+    ? Math.max(px, Number(bar?.h)) + buf
+    : Math.min(px, Number(bar?.l)) - buf;
+  const sign = side === "short" ? -1 : 1;
+  const risk = sign * (entry - stop);
+  if (!(risk > 0) || !Number.isFinite(entry) || !Number.isFinite(stop)) {
+    return { entry, stop, target: null, risk: null };
+  }
+  return { entry, stop, target: entry + sign * 2 * risk, risk };
+}
+
+/**
+ * Score one logged call on the bars the replay has revealed.
+ * With the house rule, the stop moves to the entry once price trades +1R,
+ * and the target stays at 2R. If one bar trades both the active stop and
+ * the target, the stop is counted. A candle does not say which price printed first.
+ */
+export function scoreManagedCall(bars, spec) {
+  const side = spec?.side === "short" ? "short" : "long";
+  const sign = side === "long" ? 1 : -1;
+  const entry = Number(spec?.entry);
+  const stop0 = Number(spec?.stop);
+  const risk = sign * (entry - stop0);
+  const target = Number.isFinite(Number(spec?.target)) ? Number(spec.target) : entry + sign * 2 * risk;
+  const blank = { ok: false, outcome: "invalid", r: null, saw1r: false, giveback: false, resolved: false };
+  if (!(risk > 0) || !Number.isFinite(target) || sign * (target - entry) <= 0) return blank;
+  const one = entry + sign * risk;
+  const startAt = spec?.fromMinute == null
+    ? 0
+    : (bars || []).findIndex((bar) => bar.m >= spec.fromMinute);
+  const list = startAt < 0 ? [] : (bars || []).slice(startAt);
+  let stopNow = stop0;
+  let saw1r = false;
+  let moved = false;
+  const reached = (bar, price) => (sign > 0 ? bar.h >= price : bar.l <= price);
+  const through = (bar, price) => (sign > 0 ? bar.l <= price : bar.h >= price);
+  const finish = (outcome, r, saw, giveback) => ({
+    ok: true,
+    outcome,
+    r,
+    saw1r: !!saw,
+    giveback: !!giveback,
+    resolved: true,
+  });
+
+  for (const bar of list) {
+    const gappedTarget = sign > 0 ? bar.o >= target : bar.o <= target;
+    const gappedStop = sign > 0 ? bar.o <= stopNow : bar.o >= stopNow;
+    if (gappedTarget && !gappedStop) {
+      const r = sign * (bar.o - entry) / risk;
+      return finish("2R hit", r, true, false);
+    }
+    if (gappedStop) {
+      const r = sign * (bar.o - entry) / risk;
+      if (moved && r >= -1e-9) return finish("scratched", 0, true, false);
+      return finish("stopped", r, saw1r, saw1r && r < -1e-9);
+    }
+    const stopHit = through(bar, stopNow);
+    const targetHit = reached(bar, target);
+    const hit1 = reached(bar, one);
+    if (stopHit && (targetHit || (hit1 && !moved))) {
+      const r = sign * (stopNow - entry) / risk;
+      if (moved && r >= -1e-9) return finish("scratched", 0, true, false);
+      return finish("stopped", r, false, false);
+    }
+    if (stopHit) {
+      const r = sign * (stopNow - entry) / risk;
+      if (moved && r >= -1e-9) return finish("scratched", 0, true, false);
+      return finish("stopped", r, saw1r, saw1r && r < -1e-9);
+    }
+    if (targetHit) {
+      return finish("2R hit", sign * (target - entry) / risk, true, false);
+    }
+    if (hit1 && !saw1r) {
+      saw1r = true;
+      if (spec?.houseRule) {
+        stopNow = entry;
+        moved = true;
+      }
+    }
+  }
+
+  if (saw1r && spec?.sessionDone && list.length) {
+    const r = sign * (list[list.length - 1].c - entry) / risk;
+    return finish("1R hit", r, true, r < -1e-9);
+  }
+  if (spec?.sessionDone && list.length) {
+    const r = sign * (list[list.length - 1].c - entry) / risk;
+    return finish("marked", r, false, false);
+  }
+  return { ok: true, outcome: saw1r ? "1R hit" : "open", r: null, saw1r, giveback: false, resolved: false };
+}
+
+function packScore(rows) {
+  const resolved = (rows || []).filter((row) => row.resolved && Number.isFinite(row.r));
+  const saw = resolved.filter((row) => row.saw1r);
+  const givebacks = resolved.filter((row) => row.giveback).length;
+  if (!resolved.length) {
+    return { count: 0, winRate: null, averageR: null, givebacks: 0, saw1r: 0 };
+  }
+  const wins = resolved.filter((row) => row.r > 1e-9).length;
+  const averageR = resolved.reduce((sum, row) => sum + row.r, 0) / resolved.length;
+  return { count: resolved.length, winRate: wins / resolved.length, averageR, givebacks, saw1r: saw.length };
+}
+
+/** Resolved calls only. A scratch is not a win. A winner-turned-loser reached +1R and finished red. */
+export function summarizeScorecard(rows) {
+  const list = rows || [];
+  const groups = [
+    ["All calls", list],
+    ["Fade", list.filter((row) => row.setup === "fade")],
+    ["Break", list.filter((row) => row.setup === "break")],
+    ["Above the flip", list.filter((row) => row.flipSide === "above")],
+    ["Below the flip", list.filter((row) => row.flipSide === "below")],
+  ];
+  const names = [...new Set(list.map((row) => row.levelName).filter(Boolean))].sort();
+  for (const name of names) groups.push([name, list.filter((row) => row.levelName === name)]);
+  return groups.map(([label, group]) => ({ label, ...packScore(group) }));
+}
+
 export function parseStart(value) {
   if (!value) return null;
   const m = /^(\d{1,2}):(\d{2})$/.exec(String(value).trim());
