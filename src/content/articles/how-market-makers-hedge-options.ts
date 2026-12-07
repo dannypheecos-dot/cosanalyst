@@ -32,6 +32,12 @@ const article: Article = {
       text: "Flat, here, means they try not to care whether the market goes up or down. The way they do that is with the underlying itself. If selling you that call leaves them exposed to a rally, they buy some of the stock, the ETF, or the futures that move with it. If the leftover risk leans the other way, they sell. That offset is the hedge.",
     },
     {
+      type: "diagram",
+      id: "hedge-loop",
+      alt: "Three steps. You buy a call. The market maker sells it to you. Then they buy shares so a rally is not their bet.",
+      caption: "The basic loop: your call, their sale, then a share hedge so they can stay neutral.",
+    },
+    {
       type: "p",
       text: "The same idea holds if you buy a put. Someone sold that too. They still want to stay neutral, and they still use the underlying to get there. The direction of any one hedge depends on the position. The habit is the same. Adjust as the price moves.",
     },
@@ -40,8 +46,26 @@ const article: Article = {
       text: "The catch is that the right size of the hedge does not stay still. As SPY or QQQ ticks around, the option's sensitivity to the underlying changes. Dealers have to adjust. Buy a little more. Sell a little more. All session long.",
     },
     {
+      type: "diagram",
+      id: "delta-dial",
+      alt: "A dial from 0 to 1. Near 0 the share hedge is tiny. At 0.50 it is about half. At 1 it is almost the whole position.",
+      caption: "Delta is the dial. It runs from 0 to 1, and the share hedge grows as it rises.",
+    },
+    {
+      type: "diagram",
+      id: "share-example",
+      alt: "An example, not a real order. Delta 0.50 means buy about 50 shares. If delta rises to 0.70, buy about 20 more.",
+      caption: "Example only. One call controls 100 shares, so delta 0.50 starts near 50 shares.",
+    },
+    {
       type: "p",
       text: "One word for how fast that sensitivity changes is gamma. Add up a rough estimate of that hedging pressure across the strikes and expirations that are open, and you get what traders call gamma exposure, or GEX. GEX is a map of how dealers may have to buy or sell if the price keeps moving.",
+    },
+    {
+      type: "diagram",
+      id: "gamma-stair",
+      alt: "An example staircase. At prices 100, 101, 102, and 103 the share hedge steps from 40 to 55 to 72 to 90.",
+      caption: "Example only. Gamma is why the hedge is a staircase, not one trade that sits still.",
     },
     {
       type: "p",
@@ -92,6 +116,12 @@ const article: Article = {
       type: "p",
       text: "Negative gamma does not promise a trend day. It means if a move gets going, dealer hedging is more likely to add to it than to fade it. It also does not tell you which way the first move will go.",
     },
+    {
+      type: "diagram",
+      id: "gamma-signs",
+      alt: "Long gamma: price up, they sell, and price down, they buy. Short gamma: price up, they buy more, and price down, they sell more. A tendency, not a promise.",
+      caption: "Long gamma pushes back on the move. Short gamma can add to it. Neither one is a guarantee.",
+    },
     { type: "h2", text: "A tendency, not a law" },
     {
       type: "p",
@@ -100,6 +130,12 @@ const article: Article = {
     {
       type: "p",
       text: "The map itself can change during the session. Options expire. Traders open and close positions. Price moving from one cluster of strikes to another can change how dealers have to hedge. Morning and afternoon are not always the same book.",
+    },
+    {
+      type: "diagram",
+      id: "level-ladder",
+      alt: "A price ladder. Call wall overhead, where dealers often sell a rip. Gamma flip in the middle. Put wall underneath, where dealers often buy a dip. Arrows show a usual lean, not a forecast.",
+      caption: "Illustrative. Dealers often sell a rip at the call wall and buy a dip at the put wall. The gamma flip is where the hedge changes job.",
     },
     {
       type: "p",

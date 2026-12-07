@@ -33,7 +33,13 @@ export type Block =
   | { type: "callout"; text: string }
   | { type: "list"; items: string[] }
   | { type: "quote"; text: string; cite?: string }
-  | { type: "table"; columns: string[]; rows: string[][]; caption?: string };
+  | { type: "table"; columns: string[]; rows: string[][]; caption?: string }
+  | {
+      type: "diagram";
+      id: "hedge-loop" | "delta-dial" | "share-example" | "gamma-stair" | "gamma-signs" | "level-ladder";
+      alt: string;
+      caption: string;
+    };
 
 export type Article = {
   slug: string;

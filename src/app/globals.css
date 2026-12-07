@@ -999,6 +999,17 @@ figure.shot figcaption {
   margin-top: 0.45rem;
 }
 
+figure.diagram {
+  max-width: 24rem;
+}
+
+figure.diagram svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+}
+
 .callout {
   border: 1px solid var(--forest-soft);
   background: color-mix(in srgb, var(--forest-soft) 55%, var(--ivory));
