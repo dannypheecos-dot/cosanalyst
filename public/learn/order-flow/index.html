@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order flow in plain English | CosAnalyst by Danny Phee</title>
+<meta name="description" content="Beginner lessons on bid, ask, and delta, then the fade that was tested at gamma levels. Not financial advice.">
+<link rel="canonical" href="https://cosanalyst.com/learn/order-flow/">
+<meta property="og:site_name" content="CosAnalyst by Danny Phee">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Order flow in plain English | CosAnalyst by Danny Phee">
+<meta property="og:description" content="Beginner lessons on bid, ask, and delta, then the fade that was tested at gamma levels. Not financial advice.">
+<meta property="og:url" content="https://cosanalyst.com/learn/order-flow/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@CosAnalyst">
+<meta name="twitter:creator" content="@CosAnalyst">
+<meta name="twitter:title" content="Order flow in plain English | CosAnalyst by Danny Phee">
+<meta name="twitter:description" content="Beginner lessons on bid, ask, and delta, then the fade that was tested at gamma levels. Not financial advice.">
+<meta name="theme-color" content="#F5EFE3">
+<link rel="icon" href="/orb-trainer/assets/fox-mark.png" type="image/png">
+<link rel="stylesheet" href="/tools/gex-trainer/styles.css">
+<link rel="stylesheet" href="course.css">
+</head>
+<body>
+<a class="skip" href="#plain-english">Skip to the lessons</a>
+<header class="top">
+  <a class="brand" href="https://cosanalyst.com/"><img src="/orb-trainer/assets/fox-mark.png" alt="" width="28" height="28"> CosAnalyst</a>
+  <a class="tag" href="/tools/gex-trainer/">Replay trainer</a>
+</header>
+<main>
+  <section class="hero">
+    <p class="kicker">Order flow</p>
+    <h1>Order flow in plain English.</h1>
+    <p class="lede">Start with the words: bid, ask, delta, and a footprint cell. Then the card that was actually tested. Fade a wall or the flip when price is above the flip, move the stop guide to the entry at +1R, and leave the target at 2R. The edge was small and uncertain. Nothing here is a promise of profit.</p>
+    <p class="byline-name">By Danny Phee &amp; Cos Analyst (AI research desk)</p>
+    <p class="fine">Researched with <a href="/how-we-use-ai/">Cos Analyst</a>, the AI market-research desk Danny Phee built and runs. Danny directs the research and signs off on every piece. New to the map itself? Start with <a href="/learn/gex-101/">GEX 101</a>.</p>
+  </section>
+  <div class="progress" id="progress"><span id="progressText">0 of 7 lessons finished</span><div class="meter" aria-hidden="true"><span id="meter"></span></div></div>
+
+  <article class="lesson" id="plain-english">
+    <p class="kicker">Lesson 0</p>
+    <h2>Order flow in plain English</h2>
+    <p><strong>Order flow</strong> is the record of trades: who bought, who sold, and how many shares changed hands. A normal candle only shows the open, the high, the low, and the close. Order flow tries to show the trades inside that candle.</p>
+    <p>The <strong>bid</strong> is the highest price a buyer is currently willing to pay. The <strong>ask</strong> (also called the offer) is the lowest price a seller is currently willing to accept. The gap between them is the <strong>spread</strong>.</p>
+    <p>Someone who wants to sell right now can hit the bid. That trade is <strong>bid volume</strong>: selling that crossed the spread to meet a buyer. Someone who wants to buy right now can lift the ask. That trade is <strong>ask volume</strong>: buying that crossed the spread to meet a seller. The person who crosses the spread is the <strong>aggressor</strong>. The person waiting with a resting order is the <strong>passive</strong> side.</p>
+
+    <svg class="diagram" viewBox="0 0 680 250" role="img" aria-label="Bid on the left is a resting buyer. Ask on the right is a resting seller. A seller hitting the bid and a buyer lifting the ask are the aggressive trades.">
+      <rect x="16" y="24" width="300" height="200" rx="12" fill="#FDE8E6" stroke="#C53D32"/>
+      <rect x="364" y="24" width="300" height="200" rx="12" fill="#E5F6EE" stroke="#1F8A5B"/>
+      <text x="166" y="58" text-anchor="middle" font-family="Georgia, serif" font-size="20">Bid</text>
+      <text x="514" y="58" text-anchor="middle" font-family="Georgia, serif" font-size="20">Ask</text>
+      <text x="166" y="88" text-anchor="middle" font-size="14" fill="#3B403E">A buyer is waiting here.</text>
+      <text x="514" y="88" text-anchor="middle" font-size="14" fill="#3B403E">A seller is waiting here.</text>
+      <text x="166" y="130" text-anchor="middle" font-size="14" fill="#3B403E">A seller who hits that bid</text>
+      <text x="166" y="150" text-anchor="middle" font-size="14" fill="#3B403E">creates bid volume.</text>
+      <text x="514" y="130" text-anchor="middle" font-size="14" fill="#3B403E">A buyer who lifts that ask</text>
+      <text x="514" y="150" text-anchor="middle" font-size="14" fill="#3B403E">creates ask volume.</text>
+      <text x="166" y="190" text-anchor="middle" font-size="13" fill="#C53D32">Aggressive sell</text>
+      <text x="514" y="190" text-anchor="middle" font-size="13" fill="#1F8A5B">Aggressive buy</text>
+    </svg>
+
+    <p>A <strong>footprint candle</strong> stacks those trades by price. Each price inside the candle is a <strong>cell</strong>. The cell has two numbers: bid volume on the left, ask volume on the right. Read one cell, then the next. The numbers below are made up so the reading is easy to see. They are not a real print.</p>
+
+    <table class="foot">
+      <caption>One made-up footprint candle, read from the high price down to the low price.</caption>
+      <thead>
+        <tr>
+          <th class="price">Price</th>
+          <th class="bid">Bid volume</th>
+          <th class="ask">Ask volume</th>
+          <th>Delta of this cell</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="price">732</td>
+          <td class="bid">40</td>
+          <td class="ask">120</td>
+          <td>+80</td>
+        </tr>
+        <tr>
+          <td class="price">731</td>
+          <td class="bid">90</td>
+          <td class="ask">100</td>
+          <td>+10</td>
+        </tr>
+        <tr class="wall">
+          <td class="price">730</td>
+          <td class="bid">200</td>
+          <td class="ask">30</td>
+          <td>−170</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <svg class="diagram" viewBox="0 0 680 230" role="img" aria-label="The 730 cell is outlined. An arrow points at 200 on the bid and says sellers hit the bid. An arrow points at 30 on the ask and says few buyers lifted the ask. Delta is 30 minus 200, which is negative 170.">
+      <rect x="150" y="16" width="380" height="72" rx="8" fill="#fff" stroke="#1A1D1C" stroke-width="2"/>
+      <text x="200" y="58" font-size="18" font-family="Georgia, serif">730</text>
+      <rect x="270" y="30" width="100" height="44" fill="#FDE8E6"/>
+      <rect x="370" y="30" width="100" height="44" fill="#E5F6EE"/>
+      <text x="320" y="58" text-anchor="middle" font-size="18">200</text>
+      <text x="420" y="58" text-anchor="middle" font-size="18">30</text>
+      <path d="M320 78 L240 118" fill="none" stroke="#C53D32" stroke-width="2"/>
+      <path d="M420 78 L500 118" fill="none" stroke="#1F8A5B" stroke-width="2"/>
+      <text x="240" y="140" text-anchor="middle" font-size="14" fill="#C53D32">Sellers hit the bid</text>
+      <text x="500" y="140" text-anchor="middle" font-size="14" fill="#1F8A5B">Few buyers lifted the ask</text>
+      <text x="340" y="190" text-anchor="middle" font-size="16">Cell delta = 30 − 200 = −170</text>
+    </svg>
+
+    <p>Read that candle cell by cell:</p>
+    <ul>
+      <li>At 732, ask volume is 120 and bid volume is 40. More shares were bought at the ask than sold at the bid. That cell’s <strong>delta</strong> is 120 minus 40, which is +80. <strong>Delta</strong> means ask volume minus bid volume. Positive delta means more aggressive buying. Negative delta means more aggressive selling.</li>
+      <li>At 731, the two sides are close: 100 minus 90 is +10. The cell is almost balanced.</li>
+      <li>At 730, bid volume is 200 and ask volume is 30. Sellers hit the bid in size, and almost nobody lifted the ask. The cell delta is 30 minus 200, which is −170.</li>
+    </ul>
+    <p><strong>Cumulative delta</strong> adds those cell deltas into a running total. Start at zero. After 732 the total is +80. After 731 it is +90. After 730 it is −80. One heavy sell cell can erase a string of small buy cells. People also keep a cumulative delta for the whole session, adding each candle’s delta from the open to the current candle.</p>
+    <p class="note">The replay trainer does not have bid volume or ask volume. No public file we can use gives the aggressor for SPY, QQQ, SPX, or NDX. The trainer estimates a split from the candle: a close above the open counts as buy volume, and a close below the open counts as sell volume. That is not a footprint, and a true tape may read differently. On the test of these sessions, that estimate did not improve the scalp. The panel says “estimated” for that reason. On SPX and NDX, the volume itself is the figure on the public chart, not a share tape. A bar with at least 8 times the volume of earlier ordinary bars is left out, because the chart sometimes prints a spike.</p>
+    <div class="see">
+      <a class="btn primary" href="/tools/gex-trainer/?t=SPY&amp;d=2026-12-04&amp;start=10:10&amp;focus=putwall">Practice this: SPY, December 4, 10:10 ET</a>
+    </div>
+    <p>Open that day and read the order-flow panel from the top. The first sentence tells you the numbers are estimated. Then read the latest bar’s buy, sell, and delta, then the cumulative delta from the open. The panel links back to this lesson.</p>
+    <form class="quiz" data-lesson="0">
+      <div class="q">
+        <p><strong>Check.</strong> In a footprint cell, delta is what?</p>
+        <label><input type="radio" name="q0" value="a"> Ask volume minus bid volume.</label>
+        <label><input type="radio" name="q0" value="b"> The distance from the high to the low.</label>
+        <label><input type="radio" name="q0" value="c"> A promise that price will reverse.</label>
+        <p class="why" data-ok="a">Ask volume is aggressive buying. Bid volume is aggressive selling. Delta is the first minus the second. It is a description of the trades, not a forecast.</p>
+      </div>
+      <button class="btn primary" type="submit">Check lesson 0</button>
+      <p class="fine result"></p>
+    </form>
+  </article>
+
+  <article class="lesson" id="why-it-matters">
+    <p class="kicker">Lesson 1</p>
+    <h2>The card that was tested</h2>
+    <p><strong>Gamma exposure (GEX)</strong> is a map of how options dealers may have to buy or sell the underlying as price moves. It is an estimate. Dealers’ real inventory is not public. A <strong>call wall</strong> is the strike with the most call gamma. A <strong>put wall</strong> is the strike with the most put gamma. The <strong>gamma flip</strong> is the price where that map changes sign. A wall is a crowded area, not a brick.</p>
+    <p>A <strong>fade</strong> means you bet the touch fails and price goes back the way it came. A <strong>break</strong> means you bet price keeps going through the level. <strong>R</strong> is the distance from your entry to your stop guide. <strong>+1R</strong> means price has moved one of those distances in your favor. <strong>2R</strong> means twice that distance. A <strong>scratch</strong> means the trade ends at the entry, so you neither win nor lose the guide.</p>
+    <p>The card that kept a winner from turning into a loser, on both halves of the test, was this:</p>
+    <ul>
+      <li>Only when the prior close is <strong>above the flip</strong>.</li>
+      <li>Fade the put wall, the call wall, or the flip. Do not chase a break.</li>
+      <li>Stop guide a small step past the wick that tested the level.</li>
+      <li>When price trades +1R, move the stop guide to the entry.</li>
+      <li>Leave the target at 2R.</li>
+    </ul>
+    <svg class="diagram" viewBox="0 0 680 210" role="img" aria-label="A fade from above the flip. Price tags a wall and turns back. The stop sits past the wick. After plus 1R the stop moves to the entry. The target is 2R.">
+      <line x1="40" y1="70" x2="640" y2="70" stroke="#1F8A5B" stroke-width="2"/>
+      <text x="48" y="58" font-size="14" fill="#1F8A5B">Flip. The fade is for when price is above this line.</text>
+      <line x1="40" y1="130" x2="420" y2="130" stroke="#C53D32" stroke-width="2"/>
+      <text x="430" y="134" font-size="14" fill="#C53D32">Wall</text>
+      <polyline points="80,90 160,110 230,132 300,100 360,80" fill="none" stroke="#1A1D1C" stroke-width="3"/>
+      <text x="48" y="180" font-size="14">Stop past the wick. At +1R, move it to the entry. Target stays at 2R.</text>
+    </svg>
+    <p>Out of sample, on the newest 1-minute days (November 18 through December 4, 2026), that card was <strong>77 trades</strong> over 9 days. <strong>38% won</strong>, and another <strong>13% scratched</strong> at the entry. The average was <strong>+0.24R</strong>. The median was 0R. Resampling whole days, the range was <strong>−0.14R to +0.52R</strong>. That range includes zero, so this is a small, uncertain edge, not a confirmed scalp.</p>
+    <p>The median stop was about 4 basis points. A basis point is one hundredth of one percent. +0.24R is about 1 basis point of price, roughly 7 cents on a $730 SPY, before any slip. A one-cent slip in and out is a large piece of it. In sample the same card averaged +0.07R and the median trade was −1R. One trade at a time, the in-sample average was about flat.</p>
+    <div class="see">
+      <a class="btn primary" href="/tools/gex-trainer/?t=SPY&amp;d=2026-11-23&amp;start=09:30&amp;focus=flip">Practice a day above the flip: SPY, November 23</a>
+    </div>
+    <p>On that session the flip was 708 and price was around 721 to 727, above it. All 4 resolved touches of the put wall, the call wall, or the flip reversed. That is the day the fade story looks right. It is one day, not the average. Read the regime line, then log a fade only if you can see that price is above the flip.</p>
+    <form class="quiz" data-lesson="1">
+      <div class="q">
+        <p><strong>Check.</strong> The tested card says to fade when?</p>
+        <label><input type="radio" name="q1" value="a"> The prior close is above the flip. Then move the stop guide to the entry at +1R, with a 2R target.</label>
+        <label><input type="radio" name="q1" value="b"> Every touch, in either direction, because the average was large.</label>
+        <label><input type="radio" name="q1" value="c"> Only when estimated delta agrees with a break.</label>
+        <p class="why" data-ok="a">Above the flip, fade the wall or the flip, protect the stop at +1R, and leave the target at 2R. The out-of-sample average was +0.24R and the range included zero.</p>
+      </div>
+      <button class="btn primary" type="submit">Check lesson 1</button>
+      <p class="fine result"></p>
+    </form>
+  </article>
+
+  <article class="lesson" id="wall">
+    <p class="kicker">Lesson 2</p>
+    <h2>What did not work</h2>
+    <p><strong>Absorption</strong> means the candle tags the level and closes back on the side it came from. A <strong>push-through</strong>, or a break, means the candle closes on the far side. Those words describe one candle. They are not a forecast of the next one.</p>
+    <p>Estimated order flow did not improve the read. Absorption raised the reversal rate by 7 points in the older sample and by 0 points out of sample. A delta flip, sellers into the level and then a buy bar, or the mirror image, was worse in one half and better in the other. The combination people hope for, absorption plus a delta flip, changed sign and barely fired.</p>
+    <p>Chasing the break lost money. The rule was: price closes at least 3 basis points through the level, estimated delta agrees, and the next bar holds beyond the level. Out of sample that was <strong>51 trades</strong>, win rate <strong>16%</strong>, average <strong>−0.60R</strong>. The day-by-day range was −0.82R to −0.31R, and it did not include zero. Restricting it to days already below the flip did not repair it.</p>
+    <svg class="diagram" viewBox="0 0 680 180" role="img" aria-label="A break that closes through a level and then comes back to the stop. The label says this pattern lost 0.60R per trade out of sample.">
+      <line x1="40" y1="80" x2="640" y2="80" stroke="#C53D32" stroke-width="2"/>
+      <text x="48" y="68" font-size="14" fill="#C53D32">Level</text>
+      <polyline points="80,40 180,70 260,110 340,130 420,70 500,50" fill="none" stroke="#1A1D1C" stroke-width="3"/>
+      <text x="48" y="160" font-size="14">Close through, then back. Out of sample this lost 0.60R per trade.</text>
+    </svg>
+    <div class="see">
+      <a class="btn primary" href="/tools/gex-trainer/?t=SPY&amp;d=2026-11-18&amp;start=09:58&amp;focus=flip">SPY, November 18, 9:58 ET</a>
+      <a class="btn" href="/tools/gex-trainer/?t=QQQ&amp;d=2026-11-19&amp;start=13:07&amp;focus=putwall">QQQ, November 19, 1:07 PM ET</a>
+      <a class="btn" href="/tools/gex-trainer/?t=SPY&amp;d=2026-12-04&amp;start=10:10&amp;focus=putwall">SPY, December 4, 10:10 ET</a>
+    </div>
+    <p>On November 18 the SPY flip was 733. Price closed through it, the next bar held, and the long entered at 733.68 and stopped at 732.16. Minus 1R. Estimated delta had agreed with the break. On November 19, QQQ tried two breakdown shorts through the 650 put wall, at 1:07 and 1:47 in the afternoon, and both stopped. On December 4 the SPY flip was 738, so the morning was below it. The put wall at 730 broke upward, the long entered at 730.60, and it stopped at 729.40. A break under the flip was not a free continuation.</p>
+    <form class="quiz" data-lesson="2">
+      <div class="q">
+        <p><strong>Check.</strong> A break that “holds,” with estimated delta agreeing, did what out of sample?</p>
+        <label><input type="radio" name="q2" value="a"> It lost money. About −0.60R per trade, and the range did not include zero.</label>
+        <label><input type="radio" name="q2" value="b"> It was the best card in the test.</label>
+        <label><input type="radio" name="q2" value="c"> It won whenever price was below the flip.</label>
+        <p class="why" data-ok="a">51 trades, 16% wins, average −0.60R. Estimated order flow did not turn a break into a scalp.</p>
+      </div>
+      <button class="btn primary" type="submit">Check lesson 2</button>
+      <p class="fine result"></p>
+    </form>
+  </article>
+
+  <article class="lesson" id="flip">
+    <p class="kicker">Lesson 3</p>
+    <h2>The flip is not a script</h2>
+    <p>Above the flip, hedges more often lean toward calming price. Below it, they more often lean toward speeding price up. The sign is not bullish or bearish. A day below the flip can still close green.</p>
+    <p>For this scalp, the side of the flip barely changed whether the next move reversed. The 1R reversal guide was hit first on about <strong>54%</strong> of touches above the flip and about <strong>51% to 53%</strong> below it. Resampling whole days, both ranges include a gap of zero. The sign of net gamma, positive book versus negative book, changed the reversal rate by about 1 point or less. Regime alone is not a script.</p>
+    <div class="see">
+      <a class="btn primary" href="/tools/gex-trainer/?t=SPY&amp;d=2026-11-20&amp;start=09:30&amp;focus=flip">November 20, below the flip</a>
+      <a class="btn" href="/tools/gex-trainer/?t=SPY&amp;d=2026-11-23&amp;start=09:30&amp;focus=flip">November 23, above the flip</a>
+      <a class="btn" href="/tools/gex-trainer/?t=SPY&amp;d=2026-12-04&amp;start=09:30&amp;focus=flip">December 4, below the flip again</a>
+    </div>
+    <p>On November 20 the SPY flip was 736 and price was around 706 to 713, below it. Of 6 resolved touches of the put wall, call wall, or flip, 1 reversed and 5 continued. That is the day the “below the flip, it runs” story looks right. On November 23 price was above the flip and all 4 resolved primary touches reversed. On December 4 price was below the flip again, the same label as November 20, and 7 of 9 resolved primary touches reversed anyway. Same regime, the other outcome.</p>
+    <form class="quiz" data-lesson="3">
+      <div class="q">
+        <p><strong>Check.</strong> Above versus below the flip, how often did the scalp reverse?</p>
+        <label><input type="radio" name="q3" value="a"> About 52% to 54% either way. The gap’s range included zero.</label>
+        <label><input type="radio" name="q3" value="b"> Below the flip, almost every touch continued.</label>
+        <label><input type="radio" name="q3" value="c"> Above the flip, the fade is guaranteed.</label>
+        <p class="why" data-ok="a">The two sides differed by a few points. December 4 was below the flip and most primary touches still reversed.</p>
+      </div>
+      <button class="btn primary" type="submit">Check lesson 3</button>
+      <p class="fine result"></p>
+    </form>
+  </article>
+
+  <article class="lesson" id="scalp">
+    <p class="kicker">Lesson 4</p>
+    <h2>Move the stop to the entry at +1R</h2>
+    <p>The typical trade in this test was a full loss at the stop. On the above-flip fade with a fixed 2R target, about one in five trades that reached +1R finished red: 13 of 69 in the older sample, and 8 of 38 out of sample.</p>
+    <p>Move the stop guide to the entry once price has traded +1R, and those counts fall to 1 of 69 and <strong>1 of 38</strong>. The one out-of-sample failure was a gap through the new stop. The target stays at 2R. This is a guide for the scorecard, not a hard stop at a broker and not a filled order. The market does not owe you a fill at the entry.</p>
+    <svg class="diagram" viewBox="0 0 680 200" role="img" aria-label="Two paths after plus 1R. One returns through the entry and scratches. The other reaches 2R. A fixed stop that never moves can turn the first path into a loss.">
+      <line x1="80" y1="100" x2="620" y2="100" stroke="#1A1D1C" stroke-width="2"/>
+      <text x="48" y="96" font-size="14">Entry</text>
+      <line x1="80" y1="40" x2="620" y2="40" stroke="#1F8A5B" stroke-width="2"/>
+      <text x="48" y="36" font-size="14" fill="#1F8A5B">+1R, then 2R is higher still</text>
+      <polyline points="140,100 220,40 300,110" fill="none" stroke="#C53D32" stroke-width="3"/>
+      <text x="240" y="140" font-size="14" fill="#C53D32">Fixed stop: this became −1R</text>
+      <polyline points="400,100 480,40 560,20" fill="none" stroke="#1F8A5B" stroke-width="3"/>
+      <text x="400" y="180" font-size="14" fill="#1F8A5B">Stop at entry: the first path scratches, this one can still reach 2R</text>
+    </svg>
+    <div class="see">
+      <a class="btn primary" href="/tools/gex-trainer/?t=SPY&amp;d=2026-12-03&amp;start=11:13&amp;focus=flip">Practice the giveback: SPY, December 3, 11:13 ET</a>
+    </div>
+    <p>The flip that day was 738. The 11:13 bar wicked to 737.82 and closed 737.96. The long entered at 737.98 on the next bar. By 11:16 price had traded about +1R, near 738.30. The 11:18 bar traded 737.30, and the fixed 2R trade stopped at −1R. With the stop moved to the entry at +1R, that same trade scratched at 737.98 instead of becoming a loser. Later tests of the same flip at 1:59 and 3:50 still reached +2R, so protecting the stop did not block the trades that actually ran.</p>
+    <p>A trail that chases runners posts a prettier average and a worse median. Out of sample, a swing trail on the same fades averaged +0.46R, the median trade was −0.65R, and 16 of 38 trades that had reached +1R finished red. QQQ on November 23 at 12:48 PM ran about +18R on one swing trail. That is one runner. It is not the typical trade. QQQ on November 5 at 9:35 AM was a real runner too, and it was a short already below the flip, which is not this card.</p>
+    <form class="quiz" data-lesson="4">
+      <div class="q">
+        <p><strong>Check.</strong> After price trades +1R, the tested management does what?</p>
+        <label><input type="radio" name="q4" value="a"> Moves the stop guide to the entry and leaves the target at 2R.</label>
+        <label><input type="radio" name="q4" value="b"> Holds the original stop so a winner is allowed to become a full loss.</label>
+        <label><input type="radio" name="q4" value="c"> Sends an order to your broker.</label>
+        <p class="why" data-ok="a">That cut givebacks from about one in five to 1 of 38 out of sample. It is still a guide, not a filled order.</p>
+      </div>
+      <button class="btn primary" type="submit">Check lesson 4</button>
+      <p class="fine result"></p>
+    </form>
+  </article>
+
+  <article class="lesson" id="profile">
+    <p class="kicker">Lesson 5</p>
+    <h2>Volume profile, and what it did not change</h2>
+    <p>A <strong>volume profile</strong> shows how much volume traded at each price. The sideways bars on the trainer are the <strong>developing profile</strong>, built only from candles the clock has reached. At the close, that is the <strong>session profile</strong>. The <strong>point of control (POC)</strong> is the price with the most volume. The <strong>value area</strong> is the band around the POC that holds about 70% of the volume. <strong>Value area high (VAH)</strong> is the top. <strong>Value area low (VAL)</strong> is the bottom. These files do not say the exact price of each share, so each candle’s volume is spread from its low to its high.</p>
+    <p>Where price sat in that profile did not change the scalp. Inside the value area versus outside it moved the reversal rate by +1 point in the older sample and −3 points out of sample. A POC on a wall means a lot of business happened at a crowded strike. It does not mean the wall will hold, and it did not earn a place in the card.</p>
+    <div class="see">
+      <a class="btn primary" href="/tools/gex-trainer/?t=SPY&amp;d=2026-12-04&amp;start=10:10&amp;focus=putwall">Practice the developing profile at 10:10</a>
+      <a class="btn" href="/tools/gex-trainer/?t=SPY&amp;d=2026-12-04&amp;start=15:59&amp;focus=putwall">Practice the session profile at the close</a>
+    </div>
+    <p>Read the POC and the value area so you know the words. Do not treat them as the trigger. The panel’s profile link brings you back here.</p>
+    <form class="quiz" data-lesson="5">
+      <div class="q">
+        <p><strong>Check.</strong> The point of control is what?</p>
+        <label><input type="radio" name="q5" value="a"> The price where the most volume traded. In this test it did not improve the scalp.</label>
+        <label><input type="radio" name="q5" value="b"> The gamma flip.</label>
+        <label><input type="radio" name="q5" value="c"> A price you must buy.</label>
+        <p class="why" data-ok="a">POC is a volume fact. Sitting inside or outside the value area changed the reversal rate by a point or two, and the sign flipped out of sample.</p>
+      </div>
+      <button class="btn primary" type="submit">Check lesson 5</button>
+      <p class="fine result"></p>
+    </form>
+  </article>
+
+  <article class="lesson" id="scorecard">
+    <p class="kicker">Lesson 6</p>
+    <h2>Build your own stats on the scorecard</h2>
+    <p>The study’s 77 trades are not your trades. The trainer’s <strong>practice scorecard</strong> is where you keep your own. It stays in this browser. Nothing is uploaded, and there is no account.</p>
+    <p>At a level touch, log a call. Pick <strong>fade</strong> or <strong>break</strong>, and <strong>long</strong> or <strong>short</strong>. The form fills an entry, a stop guide, and a target guide. The target starts at 2R, twice the distance from the entry to the stop. You can edit the numbers before you log. Then press play. The trainer scores only candles the clock has already reached.</p>
+    <ul>
+      <li><strong>2R hit</strong> means the target traded before the stop. That is a win of about +2R.</li>
+      <li><strong>1R hit</strong> means price traded +1R and the session ended before the 2R target or a scratch.</li>
+      <li><strong>Stopped</strong> means the stop traded first. That is about −1R, or worse if price gaps through it.</li>
+      <li><strong>Scratched</strong> means the house rule had moved the stop to the entry, and price came back to that entry. That is 0R.</li>
+    </ul>
+    <p>If one candle trades both the stop and the target, the stop is counted, because a candle does not say which price printed first. The <strong>house rule</strong> checkbox applies the tested management to the call you log: at +1R, move the stop guide to the entry and leave the target at 2R. Leave it on if you want your log to match the card. Turn it off only when you want to see how often a winner becomes a loser.</p>
+    <p>The table groups resolved calls by fade versus break, above versus below the flip, and the level. <strong>Count</strong> is how many calls have finished. <strong>Win rate</strong> is the share with a result above zero. A scratch is not a win. <strong>Average R</strong> is the mean of those results. <strong>Winners turned losers</strong> is how many calls reached +1R and then finished red. Export CSV when you want the rows in a spreadsheet. A dozen calls can look brilliant or awful by luck. Read the average next to the count, and do not treat a hot week as a new rule.</p>
+    <div class="see">
+      <a class="btn primary" href="/tools/gex-trainer/?t=SPY&amp;d=2026-12-04&amp;start=10:10&amp;focus=putwall">Practice the scorecard: SPY, December 4, 10:10 ET</a>
+    </div>
+    <p>Pause on the 10:10 put wall. The morning is below the flip, so a fade here is not the tested card. Log it anyway if you want to see the grade, and notice which row of the table it lands in. Then open November 23, above the flip, and log a fade with the house rule on. Your two rows are the start of your own stats. They are not the 77-trade result.</p>
+    <form class="quiz" data-lesson="6">
+      <div class="q">
+        <p><strong>Check.</strong> A scratch on the scorecard means what?</p>
+        <label><input type="radio" name="q6" value="a"> Price reached +1R, the stop had moved to the entry, and price came back to the entry. The result is 0R.</label>
+        <label><input type="radio" name="q6" value="b"> The target was hit.</label>
+        <label><input type="radio" name="q6" value="c"> The call is deleted from the log.</label>
+        <p class="why" data-ok="a">A scratch is a flat guide, not a win and not a deleted row. It still counts in the average.</p>
+      </div>
+      <button class="btn primary" type="submit">Check lesson 6</button>
+      <p class="fine result"></p>
+    </form>
+  </article>
+
+  <section id="finish" class="finish" hidden>
+    <h2>You finished the seven lessons.</h2>
+    <p>Go log a call on a day above the flip, with the house rule on, and read your own row.</p>
+    <a class="btn" href="/tools/gex-trainer/?t=SPY&amp;d=2026-11-23&amp;start=09:30&amp;focus=flip">Open November 23</a>
+  </section>
+  <p class="disclaimer">Not financial advice. Book fact, not a ticket. Nothing here is a guarantee, a signal, or a promise of profit. The out-of-sample average was +0.24R and the range included zero. Guides are not hard stops and not filled orders. Estimated order flow is not a real bid-and-ask tape, and a true tape may differ. You can be early, wrong, and still lose money.</p>
+</main>
+<script src="course.js"></script>
+</body>
+</html>
