@@ -1,8 +1,8 @@
 {
   "sample": false,
-  "notice": "Session files run from July 6. A missing date has not been captured. The public-chain cross-check is included only on days we calculated one.",
+  "notice": "Levels are calculated from the public option chain. A missing date has not been captured. Invented sample tapes are not published.",
   "historyStart": "2026-07-06",
-  "through": "2026-12-06",
+  "through": "2026-12-08",
   "tradingDays": [
     "2026-07-06",
     "2026-07-07",
@@ -111,7 +111,9 @@
     "2026-12-01",
     "2026-12-02",
     "2026-12-03",
-    "2026-12-04"
+    "2026-12-04",
+    "2026-12-07",
+    "2026-12-08"
   ],
   "symbols": {
     "SPY": {
@@ -223,7 +225,8 @@
         "2026-12-01",
         "2026-12-02",
         "2026-12-03",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-07"
       ],
       "sampleDates": [],
       "sample": false,
@@ -338,7 +341,8 @@
         "2026-12-01",
         "2026-12-02",
         "2026-12-03",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-07"
       ],
       "sampleDates": [],
       "sample": false,
@@ -453,7 +457,8 @@
         "2026-12-01",
         "2026-12-02",
         "2026-12-03",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-07"
       ],
       "sampleDates": [],
       "sample": false,
@@ -568,7 +573,8 @@
         "2026-12-01",
         "2026-12-02",
         "2026-12-03",
-        "2026-12-04"
+        "2026-12-04",
+        "2026-12-07"
       ],
       "sampleDates": [],
       "sample": false,
@@ -576,5 +582,5 @@
     }
   },
   "candleNote": "1-minute bars for about the last 30 days, 5-minute bars for about 60 days, hourly bars before that.",
-  "generatedOn": "2026-12-06"
+  "generatedOn": "2026-12-08"
 }
