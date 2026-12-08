@@ -15,7 +15,7 @@ const article: Article = {
   "asOf": "Polymarket odds pulled 6:31 AM PT Nov 25; developing story",
   "displayTime": "Oct 29, 2026 · 1:30 PM PT",
   "publishedAt": "2026-10-29T13:30:00-07:00",
-  "updatedAt": "2026-12-04T06:26:00-08:00",
+  "updatedAt": "2026-12-08T14:21:00-08:00",
   "ogImage": "/og/will-the-fed-raise-rates-in-december-2026-hike-odds-pce-live-updates-og.png",
   "ogAlt": "CosAnalyst card: December hike odds slip to 76% after PCE. Live updates, Thu Oct 29, 2026. BOOK FACT · NOT A TICKET",
   "body": [
@@ -24,6 +24,10 @@ const article: Article = {
       "src": "/og/will-the-fed-raise-rates-in-december-2026-hike-odds-pce-live-updates.png",
       "alt": "CosAnalyst card: December Fed hike odds slip to 76% after PCE. Live updates, Thu Oct 29, 2026",
       "caption": "BOOK FACT · NOT A TICKET"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 8, 2026, 5:21 PM ET:** One day before the Fed's 2:00 PM ET decision on Wednesday, Dec. 9, Polymarket priced a 25 bp December hike at about 97.8% as of 5:08 PM ET, no change at about 1.4%, and a hike of 50 bp or more at about 0.8%. For the late-January meeting, a 25 bp hike was about 52% and no change about 43.5%. Our write-up of what to expect from Warsh and the dot plot: [Fed Meeting Tomorrow: Will the Fed Raise Rates? What to Expect From Warsh and the Dot Plot](/articles/fed-meeting-tomorrow-will-the-fed-raise-rates-warsh-dot-plot-2026-12-08/)."
     },
     {
       "type": "p",
