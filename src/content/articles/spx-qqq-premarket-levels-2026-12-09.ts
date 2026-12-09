@@ -12,6 +12,8 @@ const article: Article = {
   ],
   "kicker": "premarket prep",
   "asOf": "Wed Dec 9, 2026, 6:05 AM PT (before the cash open)",
+  "ogImage": "/og/spx-qqq-premarket-levels-2026-12-09.png",
+  "ogAlt": "SPX 5-minute chart, Tue Dec 8 regular session and overnight into Wed Dec 9, with prior-day high, low and close, overnight high and low, the gamma flip, call wall and put wall. RESEARCH · NOT A TICKET",
   "body": [
     {
       "type": "callout",
@@ -70,6 +72,12 @@ const article: Article = {
         ]
       ],
       "caption": "Overnight session = 3:00 PM Tuesday to 6:00 AM Wednesday PT. ES traded about 6.6 points above SPX at the 6:00 AM read (ES 7249.00 vs. 7242.38), so the overnight levels are shifted down by that gap. Treat them as approximate."
+    },
+    {
+      "type": "figure",
+      "src": "/og/spx-qqq-premarket-levels-2026-12-09.png",
+      "alt": "SPX 5-minute candles for Tuesday Dec 8 regular session and the overnight session into Wednesday Dec 9, with prior-day high 7270.10, prior-day low 7204.89, prior-day close 7257.08, overnight high about 7249, overnight low about 7205, gamma flip 7245, call wall 7320 and put wall 7150 marked.",
+      "caption": "SPX 5-minute, Tuesday regular session and overnight into Wednesday, Pacific time. Overnight candles are E-mini S&P futures shifted to SPX by the 6:00 AM gap (6.62 pts). Levels from the Cos gamma map, 6:00 AM PT read. Research, not advice."
     },
     {
       "type": "p",
