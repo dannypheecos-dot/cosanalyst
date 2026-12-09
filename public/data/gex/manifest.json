@@ -2,7 +2,7 @@
   "sample": false,
   "notice": "Levels are calculated from the public option chain. A missing date has not been captured. Invented sample tapes are not published.",
   "historyStart": "2026-07-06",
-  "through": "2026-12-08",
+  "through": "2026-12-09",
   "tradingDays": [
     "2026-07-06",
     "2026-07-07",
@@ -113,7 +113,8 @@
     "2026-12-03",
     "2026-12-04",
     "2026-12-07",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-09"
   ],
   "symbols": {
     "SPY": {
@@ -586,5 +587,5 @@
     }
   },
   "candleNote": "1-minute bars for about the last 30 days, 5-minute bars for about 60 days, hourly bars before that.",
-  "generatedOn": "2026-12-08"
+  "generatedOn": "2026-12-09"
 }
