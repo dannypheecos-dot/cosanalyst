@@ -15,7 +15,7 @@ const article: Article = {
   "asOf": "Polymarket odds pulled 6:31 AM PT Nov 25; developing story",
   "displayTime": "Oct 29, 2026 · 1:30 PM PT",
   "publishedAt": "2026-10-29T13:30:00-07:00",
-  "updatedAt": "2026-12-08T14:21:00-08:00",
+  "updatedAt": "2026-12-09T14:19:00-08:00",
   "ogImage": "/og/will-the-fed-raise-rates-in-december-2026-hike-odds-pce-live-updates-og.png",
   "ogAlt": "CosAnalyst card: December hike odds slip to 76% after PCE. Live updates, Thu Oct 29, 2026. BOOK FACT · NOT A TICKET",
   "body": [
@@ -24,6 +24,10 @@ const article: Article = {
       "src": "/og/will-the-fed-raise-rates-in-december-2026-hike-odds-pce-live-updates.png",
       "alt": "CosAnalyst card: December Fed hike odds slip to 76% after PCE. Live updates, Thu Oct 29, 2026",
       "caption": "BOOK FACT · NOT A TICKET"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 9, 2026, 5:19 PM ET:** The Fed raised rates 25 bp to 4.00% to 4.25% on a 12 to 0 vote at 2:00 PM ET on Wednesday, Dec. 9, and the median 2027 dot rose to 4.6% from 4.1%, which implies two more hikes. Polymarket's December market settled on a 25 bp increase. For the late-January meeting, a 25 bp hike was about 66.5% as of 5:09 PM ET, up from about 52% a day earlier, with no change at about 30.5%. Our write-up: [Did the Fed Raise Rates Today? Fed Hikes to 4.00% to 4.25% and Signals Two More in 2027](/articles/did-the-fed-raise-rates-today-december-2026-hike-warsh-dot-plot-2026-12-09/)."
     },
     {
       "type": "p",
