@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import spxQqqMarketRecap1209 from "./spx-qqq-market-recap-2026-12-09";
 import spxQqqPremarket1209 from "./spx-qqq-premarket-levels-2026-12-09";
 import spxQqqRecap1208 from "./spx-qqq-recap-pin-7255-positive-gamma-2026-12-08";
 import fedMeetingTomorrow1208 from "./fed-meeting-tomorrow-will-the-fed-raise-rates-warsh-dot-plot-2026-12-08";
@@ -118,6 +119,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  spxQqqMarketRecap1209,
   spxQqqPremarket1209,
   spxQqqRecap1208,
   fedMeetingTomorrow1208,
