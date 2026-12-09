@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import spxQqqRecap1208 from "./spx-qqq-recap-pin-7255-positive-gamma-2026-12-08";
 import fedMeetingTomorrow1208 from "./fed-meeting-tomorrow-will-the-fed-raise-rates-warsh-dot-plot-2026-12-08";
 import novJobsReport1204 from "./why-did-the-us-lose-jobs-in-november-jobs-report-fed-and-stocks-2026-12-04";
 import teslaSpacexMerger1203 from "./is-tesla-merging-with-spacex-2026-12-03";
@@ -116,6 +117,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  spxQqqRecap1208,
   fedMeetingTomorrow1208,
   hedgeOptions,
   novJobsReport1204,
