@@ -26,3 +26,4 @@
 .cta-row{display:flex;flex-wrap:wrap;gap:.7rem;margin:1.2rem 0 0}
 .article-body h2{margin-top:2rem}
 .article-body .box{margin-top:1.2rem}
+.signal.lean{border-left-color:var(--amber)}

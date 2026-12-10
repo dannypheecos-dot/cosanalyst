@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticleBlocks } from "@/components/ArticleBlocks";
@@ -20,8 +22,14 @@ import { absUrl, site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
+function publishedStaticArticle(slug: string) {
+  return join(process.cwd(), "public", "articles", slug, "index.html");
+}
+
 export function generateStaticParams() {
-  return articles.map((article) => ({ slug: article.slug }));
+  return articles
+    .filter((article) => !existsSync(publishedStaticArticle(article.slug)))
+    .map((article) => ({ slug: article.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
