@@ -16,6 +16,7 @@ const article: Article = {
   "asOf": "Yahoo Finance quotes as of about 11:14 AM ET Dec. 10, 2026, checked against CNBC and Yahoo Finance live coverage. Polymarket Fed odds as of about 11:14 AM ET. Data study uses daily closes through Dec. 9",
   "displayTime": "Dec 10, 2026 · 11:19 AM ET",
   "publishedAt": "2026-12-10T08:19:00-08:00",
+  "updatedAt": "2026-12-10T13:45:00-08:00",
   "ogImage": "/og/why-is-the-stock-market-down-today-dow-drops-1000-points-ai-debt-fed-hike-2026-12-10-og.png",
   "ogAlt": "CosAnalyst card: The Fed hiked. Then AI debt fears hit. The Dow slid. A cream editorial card with five paper-cut bars stepping down left to right, the last one red, and chips reading DAY AFTER A FED HIKE and HIKE HISTORY SINCE 1994.",
   "body": [
@@ -24,6 +25,18 @@ const article: Article = {
       "src": "/og/why-is-the-stock-market-down-today-dow-drops-1000-points-ai-debt-fed-hike-2026-12-10.png",
       "alt": "CosAnalyst card: The Fed hiked. Then AI debt fears hit. The Dow slid. A cream editorial card with five paper-cut bars stepping down left to right, the last one red, and chips reading DAY AFTER A FED HIKE and HIKE HISTORY SINCE 1994.",
       "caption": "Stocks fell on Thursday, Dec. 10, 2026, the day after the Fed's Dec. 9 rate hike. Bars are illustrative, not data. BOOK FACT · NOT A TICKET"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 10, 2026, 4:45 PM ET:** The selloff deepened into the close. The Dow Jones Industrial Average finished down 1,586.58 points, or 3.1%, at 49,148.59. That makes it the second 1,000-point Dow drop the day after a Fed hike since 1994, and a bigger one than the 1,063-point drop on May 5, 2022. It is also the fifth time in that span the Dow fell 2% or more the day after a hike. The S&P 500 closed down 2.9% at 7,046.57, the Nasdaq Composite fell 3.0% to 23,334.34, and the VIX jumped about 26.5% to 26.23."
+    },
+    {
+      "type": "p",
+      "text": "Bonds did not back the \"Fed keeps hiking\" read. The 2-year Treasury yield fell about 4 basis points to 4.76%, and the 10-year fell about 5 basis points to 4.92%. When stocks drop and yields fall together, investors are buying Treasurys for safety rather than bracing for more hikes. Polymarket's odds of a quarter-point January hike slipped to about 66.5% at the close, from about 70.5% at 11:14 AM ET."
+    },
+    {
+      "type": "p",
+      "text": "So here is what the day showed. An in-line November CPI, one day after a hawkish hike, gave stocks no relief, and rates gave the AI-debt scare no cushion. But by the close, falling yields and slipping hike odds said the damage was coming from fear about AI debt and growth, not from a market pricing in a more aggressive Fed."
     },
     {
       "type": "stats",
@@ -120,7 +133,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "The Dow fell 2% or more the day after a hike only four times, and all four came in the 2018 and 2022 hiking cycles. Only once did it lose 1,000 points: May 5, 2022, the day after a half-point hike, when the Dow fell 1,063 points, or 3.1%. Today, at 1,086 points down at about 11:14 AM ET, is on track to be the second."
+      "text": "The Dow fell 2% or more the day after a hike only four times, and all four came in the 2018 and 2022 hiking cycles. Only once did it lose 1,000 points: May 5, 2022, the day after a half-point hike, when the Dow fell 1,063 points, or 3.1%. Thursday, Dec. 10, 2026, became the second: the Dow closed down 1,586.58 points, or 3.1%."
     },
     {
       "type": "table",
@@ -168,13 +181,13 @@ const article: Article = {
           "-1.50%"
         ],
         [
-          "Dec. 10, 2026 (intraday, 11:14 AM ET)",
-          "-2.14%",
-          "-1,086",
-          "-1.70%"
+          "Dec. 10, 2026 (close)",
+          "-3.13%",
+          "-1,587",
+          "-2.91%"
         ]
       ],
-      "caption": "Worst S&P 500 days after a Fed rate hike since 1994, close to close. Source: Yahoo Finance daily closes; hike dates from FRED DFEDTAR and DFEDTARU. Today's row is intraday, not a close."
+      "caption": "Worst S&P 500 days after a Fed rate hike since 1994, close to close. Source: Yahoo Finance daily closes; hike dates from FRED DFEDTAR and DFEDTARU. The Dec. 10, 2026 row is the final close (TradingView, checked against Yahoo Finance)."
     },
     {
       "type": "h2",
@@ -270,7 +283,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "Caterpillar, a heavily weighted Dow stock that was set to power the paused Nscale campus, led losses, and the broader AI and rate selloff did the rest. At about 11:14 AM ET, the Dow was down 1,086 points, or 2.1%."
+      "text": "Caterpillar, a heavily weighted Dow stock that was set to power the paused Nscale campus, led losses, and the broader AI and rate selloff did the rest. At about 11:14 AM ET, the Dow was down 1,086 points, or 2.1%. It closed down 1,586.58 points, or 3.1%, at 49,148.59."
     },
     {
       "type": "h3",
@@ -314,7 +327,7 @@ const article: Article = {
     },
     {
       "type": "callout",
-      "text": "Not financial advice. Index levels and stock moves are Yahoo Finance quotes as of about 11:14 AM ET Dec. 10, 2026, checked against CNBC and Yahoo Finance live coverage. CPI data is from the Bureau of Labor Statistics, with consensus from Reuters. The Nscale pause is from Nscale's statement as reported by Reuters, Bloomberg and TechCrunch. Musk's post and the Goldman Sachs quote are as reported by CNBC. Nvidia's filing details are from Yahoo Finance, CNBC and TechCrunch. The Fed decision is from the Federal Reserve statement of Dec. 9. Fed odds are Polymarket prices only, January market as of about 11:14 AM ET Dec. 10 and 5:09 PM ET Dec. 9, and are market prices, not forecasts. The data study is our own calculation: Fed hike announcement dates from FRED series DFEDTAR (1994 to 2008) and DFEDTARU (2008 onward), and daily closes for the Dow (since 1992) and S&P 500 from Yahoo Finance through Dec. 9, 2026. Today's figures are intraday and will change by the close. Past patterns do not guarantee future results."
+      "text": "Not financial advice. Index levels and stock moves are Yahoo Finance quotes as of about 11:14 AM ET Dec. 10, 2026, checked against CNBC and Yahoo Finance live coverage. CPI data is from the Bureau of Labor Statistics, with consensus from Reuters. The Nscale pause is from Nscale's statement as reported by Reuters, Bloomberg and TechCrunch. Musk's post and the Goldman Sachs quote are as reported by CNBC. Nvidia's filing details are from Yahoo Finance, CNBC and TechCrunch. The Fed decision is from the Federal Reserve statement of Dec. 9. Fed odds are Polymarket prices only, January market as of about 11:14 AM ET Dec. 10 and 5:09 PM ET Dec. 9, and are market prices, not forecasts. The data study is our own calculation: Fed hike announcement dates from FRED series DFEDTAR (1994 to 2008) and DFEDTARU (2008 onward), and daily closes for the Dow (since 1992) and S&P 500 from Yahoo Finance through Dec. 9, 2026. Today's figures in the body are intraday as of about 11:14 AM ET. The 4:45 PM ET update uses closing values from TradingView (Dow Jones Industrial Average, S&P 500, Nasdaq Composite, Cboe VIX, and 2-year and 10-year Treasury yields, with changes from Wednesday's close), with the Dow close checked against Yahoo Finance, and Polymarket's January Fed market as of about 4:32 PM ET. Past patterns do not guarantee future results."
     },
     {
       "type": "p",
