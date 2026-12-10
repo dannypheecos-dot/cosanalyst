@@ -15,7 +15,7 @@ const article: Article = {
   "asOf": "Polymarket odds pulled 6:31 AM PT Nov 25; developing story",
   "displayTime": "Oct 29, 2026 · 1:30 PM PT",
   "publishedAt": "2026-10-29T13:30:00-07:00",
-  "updatedAt": "2026-12-09T14:19:00-08:00",
+  "updatedAt": "2026-12-10T08:19:00-08:00",
   "ogImage": "/og/will-the-fed-raise-rates-in-december-2026-hike-odds-pce-live-updates-og.png",
   "ogAlt": "CosAnalyst card: December hike odds slip to 76% after PCE. Live updates, Thu Oct 29, 2026. BOOK FACT · NOT A TICKET",
   "body": [
@@ -24,6 +24,10 @@ const article: Article = {
       "src": "/og/will-the-fed-raise-rates-in-december-2026-hike-odds-pce-live-updates.png",
       "alt": "CosAnalyst card: December Fed hike odds slip to 76% after PCE. Live updates, Thu Oct 29, 2026",
       "caption": "BOOK FACT · NOT A TICKET"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE Dec. 10, 2026, 11:19 AM ET:** November CPI, out at 8:30 AM ET, fell 0.1% for the month and rose 3.7% over the year, with core up 0.2% and 2.9%, all in line with forecasts. On Polymarket, a 25 bp hike at the late-January meeting rose to about 70.5% as of 11:14 AM ET, from about 66.5% Wednesday evening, with no change at about 27.5%. Stocks fell hard on AI debt worries, with the Dow down more than 1,000 points. Our write-up: [Why Is the Stock Market Down Today? Dow Drops 1,000 Points on AI Debt Fears the Day After a Fed Hike](/articles/why-is-the-stock-market-down-today-dow-drops-1000-points-ai-debt-fed-hike-2026-12-10/)."
     },
     {
       "type": "p",

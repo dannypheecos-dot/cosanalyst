@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import marketDown1210 from "./why-is-the-stock-market-down-today-dow-drops-1000-points-ai-debt-fed-hike-2026-12-10";
 import fedHikeDollarBreakout from "./2026-12-10-fed-hike-dollar-breakout";
 import spxQqqPremarket1210 from "./spx-qqq-premarket-levels-2026-12-10";
 import didFedRaiseRatesToday1209 from "./did-the-fed-raise-rates-today-december-2026-hike-warsh-dot-plot-2026-12-09";
@@ -122,6 +123,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  marketDown1210,
   fedHikeDollarBreakout,
   spxQqqPremarket1210,
   didFedRaiseRatesToday1209,
