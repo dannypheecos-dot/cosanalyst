@@ -18,7 +18,7 @@
       "spot": 7258.0698,
       "books": {
         "all": {
-          "netGex": -72012586965.19643,
+          "netGex": -68788170134.6547,
           "netGexPrev": null,
           "state": null,
           "polarity": "negative",
@@ -26,24 +26,24 @@
           "levels": {
             "P1": {
               "strike": 7000,
-              "weight": -51513
+              "weight": -51375
             },
             "P2": {
-              "strike": 7300,
-              "weight": -10697
+              "strike": 7250,
+              "weight": -10928
             },
             "C1": {
               "strike": 7000,
-              "weight": 46164
+              "weight": 46149
             },
             "C2": {
               "strike": 8000,
-              "weight": 11382
+              "weight": 11385
             }
           }
         },
         "dte0": {
-          "netGex": -4821229639.369703,
+          "netGex": -3710201551.8914695,
           "netGexPrev": null,
           "state": null,
           "polarity": "negative",
@@ -55,15 +55,15 @@
             },
             "P2": {
               "strike": 7140,
-              "weight": -851
+              "weight": -778
             },
             "C1": {
               "strike": 7300,
-              "weight": 411
+              "weight": 465
             },
             "C2": {
               "strike": 7250,
-              "weight": 401
+              "weight": 433
             }
           }
         }
