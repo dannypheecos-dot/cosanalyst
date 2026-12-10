@@ -541,15 +541,20 @@
 
   // ---------- UI ----------
   function show(id) { ["pIdle", "pDecide", "pStop", "pResult", "pDone"].forEach(function (p) { $(p).hidden = p !== id; }); }
+  // Continue replay lives just under the chart controls (above the result card), so the chart stays in view on phones.
+  function syncContinue() { $("contRow").hidden = state !== "result"; } // under the chart controls on phones/tablets; desktop keeps it in the side result panel (.cont-side)
   function focusPanel() {
     var p = $("panel"), t = $("trainer"), r = p.getBoundingClientRect();
     if (r.top >= 0 && r.bottom <= window.innerHeight) return;
     var tr = t.getBoundingClientRect();
     // keep the chart in view: align the trainer top first, then fall back to showing the panel
     if (r.bottom - tr.top <= window.innerHeight) window.scrollBy({ top: tr.top - 4, behavior: "smooth" });
+    // Result: Continue replay now sits just under the chart controls, so never scroll past the chart to the result card.
+    else if (state === "result") window.scrollBy({ top: tr.top - 4, behavior: "smooth" });
     else p.scrollIntoView({ behavior: "smooth", block: "end" });
   }
   function setPlayLabel() {
+    syncContinue();
     var b = $("btnPlay"), busy = state === "decide" || state === "stop" || state === "result" || state === "done";
     b.textContent = state === "playing" || state === "forward" ? "❚❚ Pause" : "▶ Play";
     b.disabled = busy; $("btnStep").disabled = busy || state === "forward" || state === "playing";
@@ -614,7 +619,7 @@
   document.querySelectorAll("[data-side]").forEach(function (b) { b.addEventListener("click", function () { if (state === "decide") chooseSide(b.getAttribute("data-side")); }); });
   $("btnBack").addEventListener("click", function () { if (state !== "stop") return; dropLine("stop"); dropLine("target"); chartEl.classList.remove("drag"); trade = null; state = "decide"; show("pDecide"); });
   $("btnConfirm").addEventListener("click", function () { if (state === "stop") runForward(); });
-  $("btnContinue").addEventListener("click", function () { if (state === "result") cont(); });
+  document.querySelectorAll(".btnContinue").forEach(function (b) { b.addEventListener("click", function () { if (state === "result") cont(); }); });
   $("stopDefault").addEventListener("click", function () { if (trade) updateStop(trade.defStop); });
   $("stopIn").addEventListener("change", function () { if (trade) updateStop(parseFloat($("stopIn").value)); });
   document.querySelectorAll("[data-nudge]").forEach(function (b) { b.addEventListener("click", function () { if (!trade) return; var st = D.sym === "SPY" ? 0.05 : 0.25; updateStop(trade.stop + st * +b.getAttribute("data-nudge")); }); });
