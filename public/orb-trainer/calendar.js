@@ -2,6 +2,13 @@
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
+  // Same ?v= as this script tag in index.html, so calendar.json busts with the page assets.
+  var ASSET_V = (function () {
+    var src = (document.currentScript && document.currentScript.src) || "";
+    var m = /[?&]v=([^&#]+)/.exec(src);
+    return m ? decodeURIComponent(m[1]) : "20261210a";
+  })();
+  function withV(u) { return u + (u.indexOf("?") >= 0 ? "&" : "?") + "v=" + encodeURIComponent(ASSET_V); }
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var cal = null, full = null, pool = "deep", ym = null, onPick = null, dlg = null, footDefault = null;
   var POOLS = { deep: "SPY", spx: "SPX" };
@@ -88,7 +95,7 @@
     };
     if (source) return go(source);
     if (full) return go(full);
-    fetch("data/calendar.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { full = j; go(full); })
+    fetch(withV("data/calendar.json"), { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { full = j; go(full); })
       .catch(function (e) { alert("Couldn't load the calendar (" + e.message + ")."); });
   }
   window.ORB_CAL = { open: open };

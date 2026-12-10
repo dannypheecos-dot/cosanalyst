@@ -22,13 +22,14 @@
 <meta name="twitter:description" content="Real SPY and SPX opening ranges, replayed bar by bar. Make the call, get graded in R.">
 <meta name="twitter:image" content="https://cosanalyst.com/orb-trainer/og-image.png">
 <meta name="theme-color" content="#F5EFE3">
-<link rel="icon" href="assets/fox-mark.png" type="image/png">
-<link rel="stylesheet" href="styles.css">
+<!-- Bump ?v= on every local asset together when trainer CSS, JS, or data changes. app.js and calendar.js copy that value onto JSON fetches. -->
+<link rel="icon" href="assets/fox-mark.png?v=20261210a" type="image/png">
+<link rel="stylesheet" href="styles.css?v=20261210a">
 </head>
 <body>
 <a class="skip" href="#trainer">Skip to the trainer</a>
 <header class="top">
-  <a class="brand" href="https://cosanalyst.com/"><img src="assets/fox-mark.png" alt="" width="28" height="28"> CosAnalyst</a>
+  <a class="brand" href="https://cosanalyst.com/"><img src="assets/fox-mark.png?v=20261210a" alt="" width="28" height="28"> CosAnalyst</a>
   <span class="top-links"><a class="guides-back" href="/guides/">Strategy guides</a><span class="tag">Practice mode · no money at risk</span></span>
 </header>
 
@@ -191,7 +192,7 @@
   </section>
 </main>
 <footer class="foot">© CosAnalyst · Practice tool.</footer>
-<script src="vendor/lightweight-charts.standalone.production.js"></script>
+<script src="vendor/lightweight-charts.standalone.production.js?v=20261210a"></script>
 <dialog id="rulesDlg" class="rules-dlg" aria-labelledby="rulesTitle">
   <div class="rd-head"><div><p class="kicker" id="rulesKicker">ORB playbook</p><h2 id="rulesTitle">Rules</h2></div><button id="rulesClose" class="btn ghost" type="button" aria-label="Close rules">Close ✕</button></div>
   <p class="small rd-intro" id="rulesIntro">Two rules to take, then the setups to sit out, with the backtest numbers behind each. Educational only: no setup wins every time.</p>
@@ -215,9 +216,9 @@
     <p class="small" id="calFoot">Gray dates have no replay: market holidays, half days, days outside the pool, or mornings with fewer than 3 setups. The SPY pool is a sample of about 100 real SPY days a year.</p>
   </div>
 </dialog>
-<script src="calendar.js"></script>
-<script src="rules.js"></script>
-<script src="strategies.js"></script>
-<script src="app.js"></script>
+<script src="calendar.js?v=20261210a"></script>
+<script src="rules.js?v=20261210a"></script>
+<script src="strategies.js?v=20261210a"></script>
+<script src="app.js?v=20261210a"></script>
 </body>
 </html>
