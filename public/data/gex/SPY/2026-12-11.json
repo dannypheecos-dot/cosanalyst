@@ -1,0 +1,73 @@
+{
+  "sample": false,
+  "notice": "One public option-chain print for this session, quoted at the close. The gamma flip, call wall, and put wall are calculated here from gamma and open interest. Candles are the public chart. This is not an intraday series, and it is not financial advice.",
+  "symbol": "SPY",
+  "date": "2026-12-11",
+  "timezone": "America/New_York",
+  "barMinutes": null,
+  "candleSource": "",
+  "bars": [],
+  "boxes": [],
+  "snapshots": [
+    {
+      "at": "2026-12-11T15:59:00-05:00",
+      "m": 959,
+      "sessions": [
+        "close"
+      ],
+      "spot": 700.95,
+      "books": {
+        "all": {
+          "netGex": -14764912971.050276,
+          "netGexPrev": null,
+          "state": null,
+          "polarity": "negative",
+          "isBroken": null,
+          "levels": {
+            "P1": {
+              "strike": 700,
+              "weight": -2309
+            },
+            "P2": {
+              "strike": 705,
+              "weight": -2013
+            },
+            "C1": {
+              "strike": 720,
+              "weight": 524
+            },
+            "C2": {
+              "strike": 710,
+              "weight": 506
+            }
+          }
+        },
+        "dte0": {
+          "netGex": -1104239622.366924,
+          "netGexPrev": null,
+          "state": null,
+          "polarity": "negative",
+          "isBroken": null,
+          "levels": {
+            "P1": {
+              "strike": 700,
+              "weight": -323
+            },
+            "P2": {
+              "strike": 705,
+              "weight": -310
+            },
+            "C1": {
+              "strike": 710,
+              "weight": 227
+            },
+            "C2": {
+              "strike": 720,
+              "weight": 155
+            }
+          }
+        }
+      }
+    }
+  ]
+}
