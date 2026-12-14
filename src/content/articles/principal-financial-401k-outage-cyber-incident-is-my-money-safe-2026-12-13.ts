@@ -17,6 +17,7 @@ const article: Article = {
   "asOf": "TradingView quotes through the Friday, Dec. 11, 2026 close (after-hours as of about 8 PM ET). Principal service page last updated Dec. 12. Reporting reviewed as of about 4 AM ET Sunday, Dec. 13, 2026",
   "displayTime": "Dec 13, 2026 · 3:35 AM ET",
   "publishedAt": "2026-12-13T00:35:00-08:00",
+  "updatedAt": "2026-12-14T10:30:00-05:00",
   "ogImage": "/og/principal-financial-401k-outage-cyber-incident-is-my-money-safe-2026-12-13-og.png",
   "ogAlt": "CosAnalyst card: Principal runs 42,000 plans. Its front door is locked. A cream editorial card with a black padlock, and chips reading $625.3B, 11.3M ELIGIBLE PARTICIPANTS and OFFLINE SINCE DEC 3.",
   "body": [
@@ -25,6 +26,10 @@ const article: Article = {
       "src": "/og/principal-financial-401k-outage-cyber-incident-is-my-money-safe-2026-12-13.png",
       "alt": "CosAnalyst card: Principal runs 42,000 plans. Its front door is locked. A cream editorial card with a black padlock, and chips reading $625.3B, 11.3M ELIGIBLE PARTICIPANTS and OFFLINE SINCE DEC 3.",
       "caption": "Principal Financial says it identified suspicious activity on Dec. 2, 2026 and took its customer-facing systems offline on Dec. 3. Illustration, not data. BOOK FACT · NOT A TICKET"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE, Dec 14, 2026, 10:30 AM ET:** Stanley Black & Decker became the latest major employer to disclose a retirement-plan blackout tied to the Principal outage ([Reuters via Investing.com](https://www.investing.com/news/stock-market-news/stanley-black--decker-flags-employees-retirement-plan-blackout-tied-to-principal-outage-5085146)). In an [8-K filed with the SEC](https://www.sec.gov/Archives/edgar/data/93556/000119312526494877/d160047d8k.htm) (Item 5.04), the company said people in its Retirement Account Plan have been unable to direct or diversify investments, take plan loans, or receive distributions since Dec. 3. The blackout runs until Principal restores its systems, and no end date was given. That brings to 11 the number of public companies that have filed blackout notices tied to the outage. Principal shares rose about 4% Monday morning, to roughly $93.60, after the company's Friday filing said it does not expect a material financial impact ([Yahoo Finance](https://finance.yahoo.com/quote/PFG/), [Investing.com](https://www.investing.com/equities/principal-fin)). As of this update, [Principal's service page](https://www.principal.com/service-update) still shows no restoration timeline for 401(k) customer access and no confirmation of whether personal data was affected."
     },
     {
       "type": "stats",
