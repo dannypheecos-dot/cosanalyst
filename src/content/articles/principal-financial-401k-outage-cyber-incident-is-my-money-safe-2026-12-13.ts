@@ -17,7 +17,7 @@ const article: Article = {
   "asOf": "TradingView quotes through the Friday, Dec. 11, 2026 close (after-hours as of about 8 PM ET). Principal service page last updated Dec. 12. Reporting reviewed as of about 4 AM ET Sunday, Dec. 13, 2026",
   "displayTime": "Dec 13, 2026 · 3:35 AM ET",
   "publishedAt": "2026-12-13T00:35:00-08:00",
-  "updatedAt": "2026-12-14T10:30:00-05:00",
+  "updatedAt": "2026-12-14T14:20:00-05:00",
   "ogImage": "/og/principal-financial-401k-outage-cyber-incident-is-my-money-safe-2026-12-13-og.png",
   "ogAlt": "CosAnalyst card: Principal runs 42,000 plans. Its front door is locked. A cream editorial card with a black padlock, and chips reading $625.3B, 11.3M ELIGIBLE PARTICIPANTS and OFFLINE SINCE DEC 3.",
   "body": [
@@ -26,6 +26,10 @@ const article: Article = {
       "src": "/og/principal-financial-401k-outage-cyber-incident-is-my-money-safe-2026-12-13.png",
       "alt": "CosAnalyst card: Principal runs 42,000 plans. Its front door is locked. A cream editorial card with a black padlock, and chips reading $625.3B, 11.3M ELIGIBLE PARTICIPANTS and OFFLINE SINCE DEC 3.",
       "caption": "Principal Financial says it identified suspicious activity on Dec. 2, 2026 and took its customer-facing systems offline on Dec. 3. Illustration, not data. BOOK FACT · NOT A TICKET"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE, Dec 14, 2026, 2:20 PM ET:** [Darden Restaurants](https://www.sec.gov/Archives/edgar/data/940944/000094094426000066/dri-20261211.htm), [Regency Centers](https://www.sec.gov/Archives/edgar/data/910606/000119312526494876/reg-20261211.htm) and [Ovintiv](https://www.sec.gov/Archives/edgar/data/1792580/000119312526495214/d183144d8k.htm) filed SEC blackout notices Monday tied to the Principal outage, joining Stanley Black & Decker, American Express, Casey's, McCormick and others ([CNBC](https://www.cnbc.com/2026/12/14/principal-outage-401k.html)). Darden said its plan blackout began Dec. 3 and will continue until Principal restores its systems, with no specific end date available. Principal updated its [service page](https://www.principal.com/service-update) Monday to say its core trading and asset management functions are operating, but it still gave no restoration timeline and said bringing systems back requires rigorous security checks and testing. Principal shares rose about 5% intraday to roughly $94."
     },
     {
       "type": "p",
