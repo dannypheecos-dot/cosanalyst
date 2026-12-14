@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import spxQqqPremarket1214 from "./spx-qqq-premarket-levels-2026-12-14";
 import secFormSho1213 from "./sec-form-sho-short-selling-disclosure-rollback-gamestop-2026-12-13";
 import principal1213 from "./principal-financial-401k-outage-cyber-incident-is-my-money-safe-2026-12-13";
 import spxQqqMarketRecap1211 from "./spx-qqq-market-recap-2026-12-11";
@@ -130,6 +131,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  spxQqqPremarket1214,
   secFormSho1213,
   principal1213,
   spxQqqMarketRecap1211,
