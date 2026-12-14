@@ -29,6 +29,10 @@ const article: Article = {
     },
     {
       "type": "p",
+      "text": "**UPDATE, Dec 14, 2026, 6:20 PM ET:** After about 12 days offline, [Principal says](https://www.principal.com/service-update) customers can now log in and view their accounts, and call centers can verify balances ([CBS News](https://www.cbsnews.com/news/principal-financial-group-account-access-restored-ceo/)). CEO Deanna Strable said the company is \"working to restore full functionality as soon as possible\" and that retirement savings \"remain secure and invested.\" Principal has not given a date for full restoration. Employer blackout notices tie trades, loans and withdrawals to full restoration, so being able to view your account doesn't mean you can move money yet. Automated ACH has been restored for annuity, defined benefit and pension risk transfer businesses, and core trading and asset management are operating. The investigation into what information was involved is still ongoing. PFG closed up 5.0% at $94.12 on Monday."
+    },
+    {
+      "type": "p",
       "text": "**UPDATE, Dec 14, 2026, 2:20 PM ET:** [Darden Restaurants](https://www.sec.gov/Archives/edgar/data/940944/000094094426000066/dri-20261211.htm), [Regency Centers](https://www.sec.gov/Archives/edgar/data/910606/000119312526494876/reg-20261211.htm) and [Ovintiv](https://www.sec.gov/Archives/edgar/data/1792580/000119312526495214/d183144d8k.htm) filed SEC blackout notices Monday tied to the Principal outage, joining Stanley Black & Decker, American Express, Casey's, McCormick and others ([CNBC](https://www.cnbc.com/2026/12/14/principal-outage-401k.html)). Darden said its plan blackout began Dec. 3 and will continue until Principal restores its systems, with no specific end date available. Principal updated its [service page](https://www.principal.com/service-update) Monday to say its core trading and asset management functions are operating, but it still gave no restoration timeline and said bringing systems back requires rigorous security checks and testing. Principal shares rose about 5% intraday to roughly $94."
     },
     {
