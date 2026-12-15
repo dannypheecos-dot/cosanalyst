@@ -8,7 +8,7 @@ import { ShareRow } from "@/components/ShareRow";
 import { BreadcrumbJsonLd, FaqPageJsonLd, ImageObjectsJsonLd, NewsArticleJsonLd } from "@/components/JsonLd";
 import { JoinTelegram } from "@/components/SiteChrome";
 import { LearnTheSetups } from "@/components/LearnTheSetups";
-import { TelegramPromo } from "@/components/TelegramPromo";
+import { ResearchAds } from "@/components/ResearchAds";
 import { articles, getArticle, isSectorRelevant } from "@/content/articles";
 import type { Block } from "@/content/types";
 import { asset } from "@/lib/asset";
@@ -156,7 +156,7 @@ export default async function ArticlePage({ params }: Props) {
           <Byline />
         </header>
         <aside className="article-promo">
-          <TelegramPromo titleId="article-telegram-promo-title" />
+          <ResearchAds titleId="article-research-ads-title" />
         </aside>
         <div className="article-body">
           <ArticleBlocks article={article} skipFirstFigure={Boolean(figure)} />
