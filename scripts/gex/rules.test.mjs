@@ -106,6 +106,33 @@ test("sample chop holds the call wall and the trend breaks the put wall", () => 
   assert.equal(trainingCall(result), "continuation");
 });
 
+test("a one-second duplicate does not replace the real same-day book", () => {
+  function strikes(day, at, book) {
+    const snap = day.snapshots.find((row) => row.at === at);
+    const levels = snap.books[book].levels;
+    return [levels.P1.strike, levels.HVL.strike, levels.C1.strike];
+  }
+  const spy10 = load("SPY", "2026-12-10");
+  assert.deepEqual(strikes(spy10, "2026-12-10T09:35:05.000-05:00", "dte0"), [715, 725, 731]);
+  const spy8 = load("SPY", "2026-12-08");
+  assert.deepEqual(strikes(spy8, "2026-12-08T14:39:05.000-05:00", "dte0"), [720, 720, 725]);
+  const qqq = load("QQQ", "2026-12-08");
+  assert.deepEqual(strikes(qqq, "2026-12-08T06:39:05.000-05:00", "dte0"), [641, 647, 651]);
+  const ndx = load("NDX", "2026-12-11");
+  assert.deepEqual(strikes(ndx, "2026-12-11T09:40:08.000-05:00", "dte0"), [26270, 26300, 26330]);
+});
+
+test("the opening candle can already be a level touch", () => {
+  const day = load("SPY", "2026-12-09");
+  assert.equal(day.bars[0].m, 570);
+  assert.equal(day.bars[0].l, 721.95);
+  assert.equal(day.bars[0].h, 723.28);
+  const hits = touchesAt(day.bars, day.snapshots, 0, opts());
+  assert.equal(hits[0].id, "HVL");
+  assert.equal(hits[0].bookId, "dte0");
+  assert.equal(hits[0].price, 722);
+});
+
 test("trade explanation is plain language and graded in R", () => {
   assert.equal(suggestedSide("above"), "long");
   assert.equal(suggestedSide("below"), "short");

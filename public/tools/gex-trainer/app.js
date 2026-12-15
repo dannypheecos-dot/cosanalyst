@@ -34,9 +34,9 @@ import {
   visibleSnapshots,
   volumeProfile,
   windowEndIndex,
-} from "./rules.mjs?v=20261215d";
+} from "./rules.mjs?v=20261215e";
 
-const ASSET_V = "20261215d";
+const ASSET_V = "20261215e";
 const LC = window.LightweightCharts;
 function withV(url) {
   return `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(ASSET_V)}`;
@@ -251,7 +251,7 @@ function bind() {
   for (const button of document.querySelectorAll("[data-jump]")) {
     button.addEventListener("click", () => requestSeek(Number(button.dataset.jump)));
   }
-  for (const id of ["show0d", "showAll", "showSecondary", "showBox", "showGhost", "showCross", "lock", "autoPause", "training", "quizOn"]) {
+  for (const id of ["show0d", "showAll", "showSecondary", "showBox", "showGhost", "showCross", "lock", "autoPause", "training"]) {
     $(id).addEventListener("change", () => render());
   }
   document.addEventListener("keydown", (event) => {
@@ -1104,10 +1104,11 @@ function paintLog() {
   }
 }
 
-function eventBetween(fromIdx, toIdx) {
+function eventBetween(fromIdx, toIdx, includeStart = false) {
   if (state.openTrade) return null;
   const view = opts();
-  for (let i = fromIdx + 1; i <= toIdx; i++) {
+  const start = includeStart ? fromIdx : fromIdx + 1;
+  for (let i = Math.max(0, start); i <= toIdx; i++) {
     const bar = state.day.bars[i];
     const prevM = state.day.bars[i - 1]?.m ?? -1;
     if (view.lock === "live" && $("autoPause").checked) {
@@ -1173,6 +1174,19 @@ function advance(mode) {
       return false;
     }
     return true;
+  }
+  const here = eventBetween(state.idx, state.idx, true);
+  if (here) {
+    stop();
+    state.fromPlay = mode === "play";
+    if (here.card) {
+      const touch = $("training").checked ? touchesAt(state.day.bars, state.day.snapshots, state.idx, opts())[0] : null;
+      state.queuedTouch = touch && !state.touchDismissed.has(`${touch.key}@${touch.minute}`) ? touch : null;
+      showCoach(here.card, { blocking: true });
+    } else {
+      showTouch(here.touch);
+    }
+    return false;
   }
   const event = eventBetween(state.idx, dest);
   state.idx = event ? event.idx : dest;
@@ -1281,7 +1295,8 @@ function showCoach(card, { blocking = false, review = false } = {}) {
   root.dataset.blocking = blocking ? "1" : "";
   const box = document.createElement("article");
   box.className = "coach";
-  box.append(heading("Coach"));
+  box.append(heading("Level update"));
+  box.append(paragraph("The map changed. This is not the trade. Long, short, or skip shows up when price reaches a put wall, a call wall, or the gamma flip."));
   box.append(kicker("What changed"), paragraph(card.changed));
   box.append(kicker("Why"), paragraph(card.whyText));
   box.append(kicker("What it means now"), paragraph(card.means));
@@ -1294,20 +1309,6 @@ function showCoach(card, { blocking = false, review = false } = {}) {
   fine.className = "fine";
   fine.textContent = "An if/then plan, not a trade call. Not financial advice. No guaranteed result.";
   box.append(fine);
-  if (!review && $("quizOn").checked && blocking) {
-    box.append(kicker("What do you expect next?"));
-    const choices = document.createElement("div");
-    choices.className = "choices";
-    for (const call of ["reversal", "continuation", "chop"]) {
-      const button = document.createElement("button");
-      button.className = "btn";
-      button.type = "button";
-      button.textContent = call[0].toUpperCase() + call.slice(1);
-      button.addEventListener("click", () => answerQuiz(card, call));
-      choices.append(button);
-    }
-    box.append(choices);
-  }
   if (state.flash?.length) {
     for (const text of state.flash) box.append(paragraph(text));
     state.flash = [];
