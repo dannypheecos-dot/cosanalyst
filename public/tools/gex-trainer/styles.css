@@ -177,6 +177,7 @@ select { font: 14px var(--sans); min-height: 44px; padding: 6px 8px; border: 1px
   .chart { height: min(64vh, 560px); }
 }
 @media (max-width: 999px) {
+  .prompt .cont-in-card { display: none; }
   .cont-row {
     position: fixed;
     left: 0;

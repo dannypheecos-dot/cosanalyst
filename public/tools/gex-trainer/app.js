@@ -34,9 +34,9 @@ import {
   visibleSnapshots,
   volumeProfile,
   windowEndIndex,
-} from "./rules.mjs?v=20261215e";
+} from "./rules.mjs?v=20261215f";
 
-const ASSET_V = "20261215e";
+const ASSET_V = "20261215f";
 const LC = window.LightweightCharts;
 function withV(url) {
   return `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(ASSET_V)}`;
@@ -1268,8 +1268,9 @@ function continueReplay() {
     state.guide = null;
     if (state.idx >= state.day.bars.length - 1) {
       $("contRow").hidden = true;
-      const go = $("prompt").querySelector("button");
+      const go = $("prompt").querySelector(".cont-in-card");
       if (go) {
+        go.classList.remove("cont-in-card");
         go.textContent = "Session complete";
         go.disabled = true;
       }
@@ -1583,7 +1584,7 @@ function showExplanation(copy) {
   why.textContent = copy.why;
   box.append(read, why);
   const go = document.createElement("button");
-  go.className = "btn primary";
+  go.className = "btn primary cont-in-card";
   go.type = "button";
   go.textContent = "Continue replay";
   go.addEventListener("click", continueReplay);
