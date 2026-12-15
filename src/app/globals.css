@@ -1367,350 +1367,195 @@ figure.diagram svg {
   }
 }
 
-/* Telegram promo card */
-.tg-promo {
+/* Research ads. Same dark card as the old alert promo. */
+.research-ads {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.research-ad {
   background: #111111;
   color: #f6f1e6;
   border-top: 4px solid #ff2a2a;
+  min-width: 0;
 }
 
-.tg-promo-in {
-  container: tg-promo / inline-size;
-  padding: 1.15rem 1.15rem 1rem;
+.research-ad-in {
+  container-type: inline-size;
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+  min-width: 0;
+  padding: 1.15rem 1.15rem 1.35rem;
 }
 
-.tg-promo p,
-.tg-promo li {
+.research-ad p,
+.research-ad li,
+.research-ad h2,
+.research-ad h3 {
   max-width: none;
-}
-
-.tg-promo p {
+  min-width: 0;
+  overflow-wrap: anywhere;
   margin: 0;
 }
 
-.tg-layout {
-  display: grid;
-  gap: 0.85rem;
-}
-
-.tg-kicker {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.45rem 0.8rem;
-}
-
-.tg-eyebrow {
+.research-ad-eyebrow {
   font-family: var(--sans);
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  line-height: 1.3;
-  color: #f6f1e6;
-}
-
-.tg-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  background: #3ddc84;
-  color: #111111;
-  font-family: var(--sans);
-  font-size: 0.68rem;
-  font-weight: 700;
   letter-spacing: 0.14em;
-  line-height: 1;
-  padding: 0.28rem 0.48rem 0.24rem;
-  border-radius: 999px;
-}
-
-.tg-live-dot {
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: #0b3d22;
-}
-
-.tg-promo h2,
-.article .tg-promo h2 {
-  font-family: var(--font-condensed), "Arial Narrow", "Franklin Gothic Medium", sans-serif;
-  font-weight: 700;
-  font-stretch: condensed;
-  font-size: 1.85rem;
-  font-size: clamp(1.7rem, 4.4cqi, 2.75rem);
-  line-height: 0.96;
-  letter-spacing: -0.015em;
+  line-height: 1.35;
+  text-transform: uppercase;
   color: #f6f1e6;
-  margin: 0;
-  text-wrap: balance;
 }
 
-.tg-accent {
+.research-ad h2,
+.research-ad h3,
+.article .research-ad h2,
+.article .research-ad h3 {
+  font-family: var(--display);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: #f6f1e6;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.research-ad h2,
+.article .research-ad h2 {
+  font-size: clamp(1.55rem, 5cqi, 2.15rem);
+}
+
+.research-ad h3,
+.article .research-ad h3 {
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.research-ad-accent {
   color: #ff2a2a;
 }
 
-.tg-bullets {
+.research-ad-sub,
+.research-ad-text {
+  color: #d9d0c2;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.research-ad-fine {
+  color: #c8c0b2;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.research-ad .btn {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 2.75rem;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.research-ad-actions {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.research-ad-links {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.55rem;
-  max-width: 68ch;
+  gap: 0.5rem;
 }
 
-.article .tg-bullets {
-  padding-left: 0;
-}
-
-.tg-bullets li {
-  position: relative;
-  margin: 0;
-  padding-inline-start: 1.05rem;
+.research-ad-links > li > a,
+.research-ad-link-group {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+  padding: 0.65rem 0.75rem 0.7rem;
+  text-decoration: none;
   color: #f6f1e6;
+  background: #1c1c1c;
+  border-inline-start: 3px solid #ff2a2a;
+}
+
+.research-ad-links > li > a:hover {
+  background: #262626;
+  color: #f6f1e6;
+}
+
+.research-ad-links strong,
+.research-ad-link-group strong {
   font-size: 0.98rem;
-  line-height: 1.45;
-}
-
-.tg-bullets li::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0.48em;
-  width: 0.42rem;
-  height: 0.42rem;
-  background: #ff2a2a;
-}
-
-.tg-visual {
-  display: grid;
-  gap: 0.75rem;
-  align-content: center;
-  min-width: 0;
-}
-
-.tg-devices {
-  display: grid;
-  gap: 0.75rem;
-  justify-items: center;
-}
-
-.tg-phone,
-.tg-qr-link {
-  width: min(100%, 11.5rem);
-}
-
-.tg-phone {
-  display: flex;
-  flex-direction: column;
-  background: #1a1a1a;
-  border: 1px solid #3a3a3a;
-  border-radius: 1rem;
-  padding: 0.4rem 0.4rem 0.5rem;
-  min-height: 0;
-}
-
-.tg-phone-speaker {
-  width: 2rem;
-  height: 0.22rem;
-  margin: 0.2rem auto 0.4rem;
-  border-radius: 999px;
-  background: #3f3f3f;
-}
-
-.tg-phone-screen {
-  flex: 1;
-  background: #fefefc;
-  color: #141210;
-  border-radius: 0.55rem;
-  padding: 0.35rem 0.45rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-evenly;
-  min-height: 0;
-}
-
-.tg-phone-row {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  margin: 0;
-  padding-block: 0.28rem;
-  border-bottom: 1px solid #e6e6e2;
-  font-family: var(--sans);
-  font-size: 0.68rem;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: 0.01em;
-  color: #141210;
-}
-
-.tg-phone-row:last-child {
-  border-bottom: 0;
-}
-
-.tg-phone-mark {
-  flex: none;
-  width: 0.32rem;
-  height: 0.32rem;
-  margin-top: 0.16rem;
-  background: #ff2a2a;
-}
-
-.tg-qr-link {
-  display: block;
-  background: #fefefc;
-  border: 2px solid #fefefc;
-  line-height: 0;
-  min-width: 0;
-}
-
-.tg-qr-link:hover {
-  border-color: #ff2a2a;
-}
-
-.tg-qr svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-}
-
-.tg-promo a.tg-cta {
-  justify-self: start;
-  align-self: flex-start;
-  width: max-content;
-  max-width: 100%;
-}
-
-.tg-cta svg {
-  fill: #fff;
-}
-
-.tg-foot {
-  display: grid;
-  gap: 0.35rem;
-  border-top: 1px solid rgba(246, 241, 230, 0.22);
-  padding-top: 0.75rem;
-}
-
-.tg-soon {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: #f6f1e6;
-  font-size: 0.92rem;
   font-weight: 700;
   line-height: 1.35;
+  color: #f6f1e6;
 }
 
-.tg-soon-mark {
-  flex: none;
-  width: 0.45rem;
-  height: 0.45rem;
-  background: #ff2a2a;
-}
-
-.tg-fine {
-  color: #c8c0b2;
-  font-size: 0.75rem;
+.research-ad-links span,
+.research-ad-link-group > span {
+  color: #d9d0c2;
+  font-size: 0.86rem;
   line-height: 1.4;
 }
 
-.tg-promo a:focus-visible {
+.research-ad-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  padding-top: 0.15rem;
+}
+
+.research-ad-inline a {
+  color: #f6f1e6;
+  font-weight: 700;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  text-underline-offset: 0.18em;
+}
+
+.research-ad-inline a:hover {
+  color: #ff2a2a;
+}
+
+.research-ad a:focus-visible {
   outline: 2px solid #f6f1e6;
   outline-offset: 3px;
 }
 
-@container tg-promo (min-width: 18rem) {
-  .tg-devices {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: stretch;
-  }
-
-  .tg-phone,
-  .tg-qr-link {
-    width: 100%;
-  }
+.research-ad-compact .research-ad-in {
+  gap: 0.5rem;
+  padding: 0.95rem 0.95rem 1.1rem;
 }
 
-@container tg-promo (min-width: 42rem) {
-  .tg-layout {
-    grid-template-columns: minmax(0, 1fr) 20.5rem;
-    grid-template-areas:
-      "kicker visual"
-      "headline visual"
-      "bullets visual"
-      "foot foot";
-    column-gap: 1.75rem;
-    row-gap: 0.8rem;
-    align-items: center;
-  }
-
-  .tg-kicker {
-    grid-area: kicker;
-  }
-
-  .tg-headline {
-    grid-area: headline;
-  }
-
-  .tg-bullets {
-    grid-area: bullets;
-  }
-
-  .tg-visual {
-    grid-area: visual;
-  }
-
-  .tg-foot {
-    grid-area: foot;
-  }
+.research-ad-compact .research-ad-eyebrow {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
 }
 
-/* Homepage stack: one note tall, no phone and no QR. */
-.tg-compact .tg-promo-in {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  padding: 0.8rem 0.95rem 0.85rem;
+.research-ad-compact h2,
+.article .research-ad-compact h2 {
+  font-size: 1.35rem;
+  line-height: 1.2;
 }
 
-.tg-compact .tg-eyebrow {
-  font-size: 0.64rem;
-  letter-spacing: 0.14em;
+.research-ad-compact .research-ad-sub {
+  font-size: 0.9rem;
+  line-height: 1.45;
 }
 
-.tg-compact h2,
-.article .tg-compact h2 {
-  font-size: 1.22rem;
-  line-height: 0.98;
-}
-
-.tg-sub {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.4;
-  color: #d9d0c2;
-}
-
-.tg-compact .tg-sub {
-  font-size: 0.82rem;
-  line-height: 1.35;
-}
-
-.tg-compact .tg-bullets {
-  gap: 0.22rem;
-}
-
-.tg-compact .tg-bullets li {
-  font-size: 0.82rem;
-  line-height: 1.28;
-  padding-inline-start: 0.85rem;
-}
-
-.tg-compact a.tg-cta {
-  margin-top: 0.15rem;
+.research-ad-compact .research-ad-fine {
+  font-size: 0.78rem;
 }
 
 .project-card {
@@ -1782,5 +1627,11 @@ figure.diagram svg {
     top: 4.75rem;
     align-self: start;
     z-index: 1;
+  }
+
+  /* The research ads are taller than a laptop screen. Sticky would pin the
+     top card and hide the trainers under the fold for the whole article. */
+  .article-layout .article-promo:has(.research-ads) {
+    position: static;
   }
 }

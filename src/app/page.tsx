@@ -2,7 +2,7 @@ import Link from "next/link";
 import { LearnTheSetups } from "@/components/LearnTheSetups";
 import { NoteCard } from "@/components/NoteCard";
 import { TelegramMark } from "@/components/TelegramMark";
-import { TelegramPromo } from "@/components/TelegramPromo";
+import { ResearchAds } from "@/components/ResearchAds";
 import { publishedBookViews } from "@/content/book";
 import { listedArticles, toTeaser } from "@/content/articles";
 import { formatDate } from "@/lib/format";
@@ -77,7 +77,7 @@ export default function HomePage() {
                 <LearnTheSetups />
               </div>
               <div className="stack-cards">
-                <TelegramPromo titleId="home-telegram-promo-title" compact />
+                <ResearchAds titleId="home-research-ads-title" compact />
                 {secondary.map((article) => (
                   <NoteCard key={article.slug} article={toTeaser(article)} />
                 ))}
