@@ -29,6 +29,10 @@ const article: Article = {
     },
     {
       "type": "p",
+      "text": "**UPDATE, Dec 15, 2026, 10:18 AM ET:** [Principal says](https://www.principal.com/service-update) full 401(k) functionality was restored at 7:55 AM ET Tuesday, ending a roughly 12-day lockout ([CNBC](https://www.cnbc.com/2026/12/15/principal-says-core-systems-restored-after-outage.html)). Customers can log in, view balances and transact online and in the app, and payroll contributions are being invested. CEO Deanna Strable warned of service delays as the backlog clears. Principal's investigation into whether personal information was involved is ongoing, three proposed ERISA class actions are pending in federal court in Iowa, and the Labor Department investigation remains open. Savers should log in and confirm balances, recent transactions and contact details."
+    },
+    {
+      "type": "p",
       "text": "**UPDATE, Dec 14, 10:14 PM ET:** Even with logins back, the list of employers flagging blackouts keeps growing. [Papa John's](https://www.sec.gov/Archives/edgar/data/901491/000162828026078924/pzza-20261210.htm), [HF Sinclair](https://www.sec.gov/Archives/edgar/data/1915657/000162828026078940/dino-20261214.htm), [MDU Resources](https://www.sec.gov/Archives/edgar/data/67716/000006771626000095/mdu-20261210.htm), [Knife River](https://www.sec.gov/Archives/edgar/data/1955520/000162828026078961/knf-20261210.htm), [Daktronics](https://www.sec.gov/Archives/edgar/data/915779/000162828026078939/dakt-20261213.htm) and [Orange County Bancorp](https://www.sec.gov/Archives/edgar/data/1754226/000094337426000509/obt-20261214.htm) each filed SEC notices Monday saying their retirement plans are in a blackout tied to Principal's systems shutdown. Participants can't make plan transactions until Principal restores its systems. [Principal says](https://www.principal.com/service-update) customers can now log in and view their accounts, but full functionality isn't restored, no date has been given, and its investigation into what information was involved is still going."
     },
     {
