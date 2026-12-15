@@ -10,7 +10,10 @@ import {
   gammaSign,
   gradePath,
   regimeLine,
+  explainSkip,
+  explainTrade,
   resolveTouch,
+  suggestedSide,
   touchesAt,
   trainingCall,
   visibleSnapshots,
@@ -101,6 +104,61 @@ test("sample chop holds the call wall and the trend breaks the put wall", () => 
   const result = resolveTouch(brk.hit.approach, 495, after, trend.bars[brk.i]);
   assert.equal(result, "broke");
   assert.equal(trainingCall(result), "continuation");
+});
+
+test("trade explanation is plain language and graded in R", () => {
+  assert.equal(suggestedSide("above"), "long");
+  assert.equal(suggestedSide("below"), "short");
+  const win = explainTrade({
+    side: "long",
+    approach: "above",
+    levelName: "put wall",
+    bookName: "all-expiry",
+    entry: 100,
+    stop: 99,
+    target: 102,
+    outcome: "2R hit",
+    r: 2,
+    saw1r: true,
+    houseRule: true,
+    touchResult: "held",
+  });
+  assert.match(win.title, /Target hit/);
+  assert.equal(win.badge, "+2.00R");
+  assert.match(win.read, /faded/);
+  assert.match(win.why, /held/);
+  assert.match(win.why, /house rule/i);
+  const loss = explainTrade({
+    side: "short",
+    approach: "above",
+    levelName: "call wall",
+    bookName: "same-day",
+    entry: 100,
+    stop: 101,
+    target: 98,
+    outcome: "stopped",
+    r: -1,
+    saw1r: false,
+    houseRule: true,
+    touchResult: "broke",
+  });
+  assert.equal(loss.badge, "-1.00R");
+  assert.match(loss.read, /break/);
+  assert.match(loss.why, /broke/);
+  const scratch = explainTrade({
+    side: "long", approach: "above", levelName: "gamma flip", entry: 10, stop: 9, target: 12,
+    outcome: "scratched", r: 0, saw1r: true, houseRule: true, touchResult: "overshot",
+  });
+  assert.equal(scratch.tone, "flat");
+  assert.match(scratch.read, /flat/);
+  const skip = explainSkip({
+    approach: "below", levelName: "call wall", levelPrice: 50, bookName: "all-expiry",
+    entry: 50.2, stop: 50.8, target: 49,
+  });
+  assert.equal(skip.badge, "Skip");
+  assert.match(skip.read, /passed/);
+  assert.match(skip.why, /short/);
+  assert.equal(/tanuki/i.test(JSON.stringify(win) + JSON.stringify(skip)), false);
 });
 
 test("path grade and near-zero sign", () => {
