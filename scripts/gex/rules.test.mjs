@@ -10,7 +10,10 @@ import {
   gammaSign,
   gradePath,
   regimeLine,
+  explainSkip,
+  explainTrade,
   resolveTouch,
+  suggestedSide,
   touchesAt,
   trainingCall,
   visibleSnapshots,
@@ -101,6 +104,88 @@ test("sample chop holds the call wall and the trend breaks the put wall", () => 
   const result = resolveTouch(brk.hit.approach, 495, after, trend.bars[brk.i]);
   assert.equal(result, "broke");
   assert.equal(trainingCall(result), "continuation");
+});
+
+test("a one-second duplicate does not replace the real same-day book", () => {
+  function strikes(day, at, book) {
+    const snap = day.snapshots.find((row) => row.at === at);
+    const levels = snap.books[book].levels;
+    return [levels.P1.strike, levels.HVL.strike, levels.C1.strike];
+  }
+  const spy10 = load("SPY", "2026-12-10");
+  assert.deepEqual(strikes(spy10, "2026-12-10T09:35:05.000-05:00", "dte0"), [715, 725, 731]);
+  const spy8 = load("SPY", "2026-12-08");
+  assert.deepEqual(strikes(spy8, "2026-12-08T14:39:05.000-05:00", "dte0"), [720, 720, 725]);
+  const qqq = load("QQQ", "2026-12-08");
+  assert.deepEqual(strikes(qqq, "2026-12-08T06:39:05.000-05:00", "dte0"), [641, 647, 651]);
+  const ndx = load("NDX", "2026-12-11");
+  assert.deepEqual(strikes(ndx, "2026-12-11T09:40:08.000-05:00", "dte0"), [26270, 26300, 26330]);
+});
+
+test("the opening candle can already be a level touch", () => {
+  const day = load("SPY", "2026-12-09");
+  assert.equal(day.bars[0].m, 570);
+  assert.equal(day.bars[0].l, 721.95);
+  assert.equal(day.bars[0].h, 723.28);
+  const hits = touchesAt(day.bars, day.snapshots, 0, opts());
+  assert.equal(hits[0].id, "HVL");
+  assert.equal(hits[0].bookId, "dte0");
+  assert.equal(hits[0].price, 722);
+});
+
+test("trade explanation is plain language and graded in R", () => {
+  assert.equal(suggestedSide("above"), "long");
+  assert.equal(suggestedSide("below"), "short");
+  const win = explainTrade({
+    side: "long",
+    approach: "above",
+    levelName: "put wall",
+    bookName: "all-expiry",
+    entry: 100,
+    stop: 99,
+    target: 102,
+    outcome: "2R hit",
+    r: 2,
+    saw1r: true,
+    houseRule: true,
+    touchResult: "held",
+  });
+  assert.match(win.title, /Target hit/);
+  assert.equal(win.badge, "+2.00R");
+  assert.match(win.read, /faded/);
+  assert.match(win.why, /held/);
+  assert.match(win.why, /house rule/i);
+  const loss = explainTrade({
+    side: "short",
+    approach: "above",
+    levelName: "call wall",
+    bookName: "same-day",
+    entry: 100,
+    stop: 101,
+    target: 98,
+    outcome: "stopped",
+    r: -1,
+    saw1r: false,
+    houseRule: true,
+    touchResult: "broke",
+  });
+  assert.equal(loss.badge, "-1.00R");
+  assert.match(loss.read, /break/);
+  assert.match(loss.why, /broke/);
+  const scratch = explainTrade({
+    side: "long", approach: "above", levelName: "gamma flip", entry: 10, stop: 9, target: 12,
+    outcome: "scratched", r: 0, saw1r: true, houseRule: true, touchResult: "overshot",
+  });
+  assert.equal(scratch.tone, "flat");
+  assert.match(scratch.read, /flat/);
+  const skip = explainSkip({
+    approach: "below", levelName: "call wall", levelPrice: 50, bookName: "all-expiry",
+    entry: 50.2, stop: 50.8, target: 49,
+  });
+  assert.equal(skip.badge, "Skip");
+  assert.match(skip.read, /passed/);
+  assert.match(skip.why, /short/);
+  assert.equal(/tanuki/i.test(JSON.stringify(win) + JSON.stringify(skip)), false);
 });
 
 test("path grade and near-zero sign", () => {

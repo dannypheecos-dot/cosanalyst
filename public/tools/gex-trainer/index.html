@@ -17,8 +17,9 @@
 <meta name="twitter:title" content="GEX Replay Trainer | CosAnalyst by Danny Phee">
 <meta name="twitter:description" content="Replay a real session with gamma flip, call wall, and put wall calculated from the public option chain. Not financial advice.">
 <meta name="theme-color" content="#F5EFE3">
+<!-- Bump ?v= on the stylesheet, app.js, and the rules.mjs import together. app.js copies that value onto JSON fetches so a fresh page is not stuck on a cached script. -->
 <link rel="icon" href="/orb-trainer/assets/fox-mark.png" type="image/png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261215f">
 </head>
 <body>
 <a class="skip" href="#trainer">Skip to the trainer</a>
@@ -35,7 +36,7 @@
   <section class="hero">
     <p class="kicker">GEX Replay Trainer</p>
     <h1>Read the map before you read the move.</h1>
-    <p class="lede">Replay a real session. Levels update only when the clock reaches that print. Where we have calculated a public-chain cross-check, you can draw it on top. Candles are the real session.</p>
+    <p class="lede">Replay a real session. The tape pauses the first time price reaches the put wall, the call wall, or the gamma flip. Choose <b>long</b>, <b>short</b>, or <b>skip</b>, set the entry, stop, and 2R target, then read what happened. Continue through the rest of the day. Levels update only when the clock reaches that print.</p>
     <p class="byline-name">By Danny Phee &amp; Cos Analyst (AI research desk)</p>
     <p class="fine">Researched with <a href="/how-we-use-ai/">Cos Analyst</a>, the AI market-research desk Danny Phee built and runs. Danny directs the research and signs off on every piece.</p>
   </section>
@@ -58,7 +59,8 @@
         <span id="clock" class="clock">--:-- ET</span>
         <span id="regimePill" class="pill quiet">No file</span>
       </div>
-      <span id="scorePill" class="pill quiet">Score 0/0</span>
+        <span id="scorePill" class="pill quiet">Score 0/0</span>
+        <span id="replayPill" class="pill quiet">Replay 0 trades</span>
     </div>
     <div id="empty" class="empty" hidden></div>
     <div id="workspace" hidden>
@@ -82,6 +84,10 @@
               <button type="button" data-speed="8">8×</button>
             </div>
           </div>
+          <div id="contRow" class="cont-row" hidden>
+            <button id="btnContinue" class="btn primary" type="button">Continue replay</button>
+          </div>
+          <div id="prompt" class="prompt" hidden></div>
           <div class="jumps" role="group" aria-label="Jump">
             <button class="btn ghost" type="button" data-jump="570">Open</button>
             <button class="btn ghost" type="button" data-jump="600">10:00 ET</button>
@@ -103,8 +109,7 @@
               </select>
             </label>
             <label><input id="autoPause" type="checkbox" checked> Auto-pause on a level change</label>
-            <label><input id="training" type="checkbox"> Training: call the level</label>
-            <label><input id="quizOn" type="checkbox" checked> Quiz the update</label>
+            <label><input id="training" type="checkbox" checked> Pause when price hits a level</label>
           </div>
         </div>
         <aside class="panel" aria-live="polite">
@@ -143,6 +148,7 @@
     <p>The <b>expected-move box</b> is a band the same-day options market is pricing as a normal range. It is a range target, not a promise.</p>
     <p><b>Order flow</b> is the buying and selling that actually prints. <b>Bid volume</b> is selling that hits the bid. <b>Ask volume</b> is buying that lifts the ask. This file does not have that split. The panel estimates it: a candle that closes up counts as buy volume, and a candle that closes down counts as sell volume. <b>Delta</b> is buy volume minus sell volume. <b>Cumulative delta</b> adds those deltas from the open. The bars on the left are a <b>volume profile</b>: how much volume traded at each price. <b>POC</b> is the price with the most volume. The <b>value area</b> is the band around the POC that holds about 70% of the volume. A level by itself is not a trade. In testing, this estimate is context, not a standalone trigger, and it did not improve the scalp results. The 2:1 line is a guide, not a hard stop and not a filled order. The practice scorecard grades the call you log. The house rule moves the stop guide to the entry after price trades +1R.</p>
     <p>Prints update through the day. In <b>Live updates</b> a line moves only when the replay clock passes that print. <b>Lock to pre-market</b> keeps the morning map. <b>Lock to opening levels</b> freezes the first print after the open and ignores later ones. A faint line is the prior price of a level that just moved.</p>
+    <p>With <b>Pause when price hits a level</b> on, play stops the first time a candle reaches the put wall, the call wall, or the gamma flip. You choose long, short, or skip. The stop starts just past the test wick and the target is twice that risk. After the trade resolves, the card explains what happened and the result in R. <b>Continue replay</b> runs on to the next decision. A separate pause still fires when the levels themselves change.</p>
     <p>"Near flat" on this page means net gamma is under 8% of the prior close's size. That cutoff is a reading aid, not a market rule.</p>
   </details>
   <p class="disclaimer">Not financial advice. Book fact, not a ticket. Nothing here is a guarantee, a signal, or a promise of profit. Levels are a map. You can be early, wrong, and still lose money.</p>
@@ -162,7 +168,7 @@
     <p class="fine">Green days have a session file back to July 6. A gray day has no file yet.</p>
   </div>
 </dialog>
-<script src="/orb-trainer/vendor/lightweight-charts.standalone.production.js"></script>
-<script type="module" src="app.js"></script>
+<script src="/orb-trainer/vendor/lightweight-charts.standalone.production.js?v=20261215f"></script>
+<script type="module" src="app.js?v=20261215f"></script>
 </body>
 </html>

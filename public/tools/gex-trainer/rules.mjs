@@ -849,6 +849,98 @@ export function defaultGuides(bar, level, side) {
   return { entry, stop, target: entry + sign * 2 * risk, risk };
 }
 
+/** A fade bets the level holds. Price from above suggests long. Price from below suggests short. */
+export function suggestedSide(approach) {
+  return approach === "below" ? "short" : "long";
+}
+
+export function isFade(approach, side) {
+  return (approach !== "below" && side === "long") || (approach === "below" && side === "short");
+}
+
+function rText(r) {
+  if (!Number.isFinite(Number(r))) return "0.00R";
+  const n = Number(r);
+  return `${n > 0 ? "+" : ""}${n.toFixed(2)}R`;
+}
+
+function toneFor(r) {
+  if (!Number.isFinite(Number(r))) return "flat";
+  if (Number(r) > 0.05) return "win";
+  if (Number(r) < -0.05) return "loss";
+  return "flat";
+}
+
+/**
+ * Plain-English grade for a skip. No R is added.
+ * bookName is "same-day" or "all-expiry".
+ */
+export function explainSkip(spec) {
+  const side = suggestedSide(spec.approach);
+  const book = spec.bookName ? `${spec.bookName} ` : "";
+  return {
+    title: "You skipped this touch.",
+    badge: "Skip",
+    tone: "flat",
+    read: `You passed on the ${book}${spec.levelName} at ${fmtPx(spec.levelPrice)}. Nothing is added in R. A touch is a decision, not an order.`,
+    why: `Price came in from ${spec.approach === "below" ? "below" : "above"}. A fade from this close would be ${side} at ${fmtPx(spec.entry)}, stop ${fmtPx(spec.stop)}, target ${fmtPx(spec.target)} (twice the risk). Continue, and the replay goes on to the next decision.`,
+  };
+}
+
+/**
+ * Plain-English grade after a long or short resolves.
+ * outcome is the scoreManagedCall label. touchResult is held, broke, or overshot.
+ */
+export function explainTrade(spec) {
+  const side = spec.side === "short" ? "short" : "long";
+  const fade = isFade(spec.approach, side);
+  const book = spec.bookName ? `the ${spec.bookName} ` : "";
+  const grade = rText(spec.r);
+  const intent = fade
+    ? `You faded ${book}${spec.levelName}, looking for price to turn back the way it came.`
+    : `You took the break through ${book}${spec.levelName}, looking for price to accept the other side.`;
+  const plan = `Entry ${fmtPx(spec.entry)}, stop ${fmtPx(spec.stop)}, target ${fmtPx(spec.target)}.`;
+  let title = `Marked at the close. ${grade}.`;
+  let what = "The session ended before the stop or the 2R target. The trade is marked at the last close.";
+  if (spec.outcome === "2R hit") {
+    title = `Target hit. ${grade}.`;
+    what = `Price reached the 2R target at ${fmtPx(spec.target)} before the stop.`;
+  } else if (spec.outcome === "stopped" && spec.houseRule && spec.saw1r) {
+    title = `Stopped. ${grade}.`;
+    what = `Price reached +1R, so the house rule moved the stop to the entry at ${fmtPx(spec.entry)}. The next bar opened through that stop, so the exit is worse than a scratch.`;
+  } else if (spec.outcome === "stopped" && spec.saw1r) {
+    title = `Stopped. ${grade}.`;
+    what = `Price reached +1R, then came back through the original stop at ${fmtPx(spec.stop)}. The house rule was off, so the stop stayed there.`;
+  } else if (spec.outcome === "stopped") {
+    title = `Stopped. ${grade}.`;
+    what = `Price traded through the stop at ${fmtPx(spec.stop)} before the target.`;
+  } else if (spec.outcome === "scratched") {
+    title = `Scratched. ${grade}.`;
+    what = "Price reached +1R, so the house rule moved the stop to the entry. Price then came back and the trade got out flat.";
+  } else if (spec.outcome === "1R hit") {
+    title = `Open into the close. ${grade}.`;
+    what = "Price traded +1R and the session ended before the 2R target. Marked at the last close.";
+  }
+  const behavior = {
+    held: "By the time the trade was done, price had closed back on the side it came from. The level held.",
+    broke: "Price closed beyond the level and was still beyond when the trade ended. The level broke.",
+    overshot: "Price wicked well through the level, then closed back. That is an overshoot, not a clean break.",
+  }[spec.touchResult] || "";
+  let house = "";
+  if (spec.houseRule && spec.outcome !== "scratched" && !(spec.outcome === "stopped" && spec.saw1r)) {
+    house = spec.saw1r
+      ? " The house rule had moved the stop to the entry once price traded +1R, and the target stayed at 2R."
+      : " Price never traded +1R, so the house rule did not move the stop.";
+  }
+  return {
+    title,
+    badge: grade,
+    tone: spec.outcome === "scratched" ? "flat" : toneFor(spec.r),
+    read: `${intent} ${plan} ${what}`,
+    why: `${behavior}${house} Graded ${grade}. This is a guide on past prices, not a filled order and not financial advice.`.trim(),
+  };
+}
+
 /**
  * Score one logged call on the bars the replay has revealed.
  * With the house rule, the stop moves to the entry once price trades +1R,

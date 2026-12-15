@@ -7,6 +7,8 @@ import {
   buildCoach,
   dayRegime,
   defaultGuides,
+  explainSkip,
+  explainTrade,
   fmtGex,
   fmtMin,
   fmtPx,
@@ -28,12 +30,17 @@ import {
   tradingDays,
   trainingCall,
   estimatedFlow,
+  isFade,
   visibleSnapshots,
   volumeProfile,
   windowEndIndex,
-} from "./rules.mjs";
+} from "./rules.mjs?v=20261215f";
 
+const ASSET_V = "20261215f";
 const LC = window.LightweightCharts;
+function withV(url) {
+  return `${url}${url.includes("?") ? "&" : "?"}v=${encodeURIComponent(ASSET_V)}`;
+}
 const $ = (id) => document.getElementById(id);
 const SCORE_KEY = "cos.gexTrainer.score.v1";
 const CARD_KEY = "cos.gexTrainer.scorecard.v1";
@@ -66,6 +73,10 @@ const state = {
   session: [],
   seekHold: null,
   fromPlay: false,
+  openTrade: null,
+  needsChoice: false,
+  resultHold: false,
+  guide: null,
 };
 
 const chartState = { chart: null, series: null, lines: [] };
@@ -135,9 +146,10 @@ async function boot() {
   state.start = parseStart(params.get("start"));
   if (params.get("i") === "5") state.interval = 5;
   if (localStorage.getItem(BANNER_KEY) === "1") $("courseBanner").hidden = true;
+  if ($("training")) $("training").checked = true;
   paintScore();
   try {
-    const response = await fetch("/data/gex/manifest.json");
+    const response = await fetch(withV("/data/gex/manifest.json"), { cache: "no-cache" });
     state.manifest = await response.json();
   } catch {
     state.manifest = { symbols: {}, tradingDays: tradingDays(HISTORY_START, todayET()) };
@@ -207,16 +219,23 @@ function bind() {
     });
   }
   $("play").addEventListener("click", () => {
+    if (state.needsChoice) return;
+    if (state.resultHold) {
+      continueReplay();
+      return;
+    }
     if (state.playing) stop();
-    else if ($("card").dataset.blocking === "1") resume();
+    else if (isBlocking()) resume();
     else play();
   });
+  $("btnContinue").addEventListener("click", continueReplay);
   $("step").addEventListener("click", () => {
-    if ($("card").dataset.blocking === "1") return;
+    if (state.needsChoice || state.resultHold || isBlocking()) return;
     stop();
     advance("step");
   });
   $("back").addEventListener("click", () => {
+    if (state.needsChoice || state.resultHold) return;
     stop();
     state.idx = Math.max(0, state.idx - nativeStep());
     render();
@@ -232,7 +251,7 @@ function bind() {
   for (const button of document.querySelectorAll("[data-jump]")) {
     button.addEventListener("click", () => requestSeek(Number(button.dataset.jump)));
   }
-  for (const id of ["show0d", "showAll", "showSecondary", "showBox", "showGhost", "showCross", "lock", "autoPause", "training", "quizOn"]) {
+  for (const id of ["show0d", "showAll", "showSecondary", "showBox", "showGhost", "showCross", "lock", "autoPause", "training"]) {
     $(id).addEventListener("change", () => render());
   }
   document.addEventListener("keydown", (event) => {
@@ -242,6 +261,11 @@ function bind() {
       $("play").click();
     } else if (event.key === "ArrowRight") advance("step");
     else if (event.key === "ArrowLeft") $("back").click();
+    else if (state.needsChoice && (event.key === "l" || event.key === "s" || event.key === "k")) {
+      const want = { l: "Long", s: "Short", k: "Skip" }[event.key];
+      const button = [...$("prompt").querySelectorAll("button")].find((node) => node.textContent === want);
+      button?.click();
+    }
   });
   window.addEventListener("resize", placeBand);
 }
@@ -254,9 +278,14 @@ async function loadDay() {
   state.pendingTrain = null;
   state.queuedTouch = null;
   state.session = [];
+  state.openTrade = null;
+  state.needsChoice = false;
+  state.resultHold = false;
+  state.guide = null;
   state.idx = 0;
   $("card").replaceChildren();
   $("card").dataset.blocking = "";
+  clearPrompt();
   const known = availableDates();
   $("dateBtn").textContent = state.date;
   if (!known.has(state.date)) {
@@ -293,7 +322,7 @@ async function loadDay() {
     $("regime").textContent = "";
     return;
   }
-  const response = await fetch(`/data/gex/${state.symbol}/${state.date}.json`);
+  const response = await fetch(withV(`/data/gex/${state.symbol}/${state.date}.json`), { cache: "no-cache" });
   state.day = normalize(await response.json());
   $("empty").hidden = true;
   $("workspace").hidden = false;
@@ -484,6 +513,7 @@ function render() {
       }));
     }
   }
+  paintGuideLines();
   const times = new Set(bars.map((b) => barTime(b.m)));
   const markers = coachLog().map((card) => {
     const host = bars.find((b) => b.m <= card.m && card.m < b.m + Math.max(state.day.barMinutes || 1, state.interval));
@@ -508,8 +538,63 @@ function render() {
   paintScorecard();
   paintLog();
   paintSummary();
+  paintReplay();
   const last = state.idx >= state.day.bars.length - 1;
-  $("play").textContent = state.playing ? "Pause" : $("card").dataset.blocking === "1" ? "Resume" : last ? "Replay" : "Play";
+  $("play").textContent = state.playing ? "Pause"
+    : state.needsChoice ? "Paused"
+    : state.resultHold ? "Continue"
+    : isBlocking() ? "Resume"
+    : last ? "Replay" : "Play";
+}
+
+function isBlocking() {
+  return $("card").dataset.blocking === "1" || $("prompt").dataset.blocking === "1";
+}
+
+function clearPrompt() {
+  const node = $("prompt");
+  if (!node) return;
+  node.hidden = true;
+  node.dataset.blocking = "";
+  node.replaceChildren();
+  if ($("contRow")) $("contRow").hidden = true;
+}
+
+function revealPrompt() {
+  const node = $("prompt");
+  node.hidden = false;
+  node.tabIndex = -1;
+  requestAnimationFrame(() => node.scrollIntoView({ block: "nearest" }));
+}
+
+function paintGuideLines() {
+  const guide = state.guide;
+  if (!guide || !chartState.series) return;
+  const rows = [
+    [guide.entry, "entry", "#3B403E"],
+    [guide.stop, "stop", "#C53D32"],
+    [guide.target, "2R", "#1F8A5B"],
+  ];
+  for (const [price, title, color] of rows) {
+    if (!Number.isFinite(Number(price))) continue;
+    chartState.lines.push(chartState.series.createPriceLine({
+      price: Number(price),
+      color,
+      lineWidth: 2,
+      lineStyle: LC.LineStyle.Dashed,
+      axisLabelVisible: true,
+      title: `${title} ${fmtPx(price)}`,
+    }));
+  }
+}
+
+function paintReplay() {
+  const node = $("replayPill");
+  if (!node) return;
+  const trades = state.session.filter((item) => item.kind === "trade" && item.side !== "skip" && Number.isFinite(item.r));
+  const sum = trades.reduce((total, item) => total + item.r, 0);
+  node.textContent = trades.length ? `Replay ${fmtR(sum)} · ${trades.length}` : "Replay 0 trades";
+  node.className = `pill ${!trades.length ? "quiet" : sum > 0.05 ? "pos" : sum < -0.05 ? "neg" : "quiet"}`;
 }
 
 function fmtVol(n) {
@@ -1019,9 +1104,11 @@ function paintLog() {
   }
 }
 
-function eventBetween(fromIdx, toIdx) {
+function eventBetween(fromIdx, toIdx, includeStart = false) {
+  if (state.openTrade) return null;
   const view = opts();
-  for (let i = fromIdx + 1; i <= toIdx; i++) {
+  const start = includeStart ? fromIdx : fromIdx + 1;
+  for (let i = Math.max(0, start); i <= toIdx; i++) {
     const bar = state.day.bars[i];
     const prevM = state.day.bars[i - 1]?.m ?? -1;
     if (view.lock === "live" && $("autoPause").checked) {
@@ -1043,8 +1130,24 @@ function eventBetween(fromIdx, toIdx) {
   return null;
 }
 
+function gradeOpenTrade() {
+  if (!state.openTrade) return null;
+  const seen = state.day.bars.slice(0, state.idx + 1);
+  const sessionDone = state.idx >= state.day.bars.length - 1;
+  const scored = scoreManagedCall(seen, { ...state.openTrade, sessionDone });
+  if (!scored.ok) return null;
+  if (scored.resolved) return scored;
+  if (!sessionDone) return null;
+  const last = seen.at(-1);
+  const sign = state.openTrade.side === "short" ? -1 : 1;
+  const risk = sign * (Number(state.openTrade.entry) - Number(state.openTrade.stop));
+  const r = last && risk > 0 ? sign * (last.c - Number(state.openTrade.entry)) / risk : 0;
+  return { ...scored, outcome: "marked", r, resolved: true };
+}
+
 function advance(mode) {
   if (!state.day) return false;
+  if (state.needsChoice || state.resultHold) return false;
   if (state.idx >= state.day.bars.length - 1) {
     if (mode === "play") stop();
     render();
@@ -1053,6 +1156,36 @@ function advance(mode) {
   const dest = Math.min(state.day.bars.length - 1, state.idx + (mode === "seek" ? 0 : nativeStep()));
   if (mode === "seek") {
     render();
+    return false;
+  }
+  if (state.openTrade) {
+    state.idx = dest;
+    const scored = gradeOpenTrade();
+    render();
+    settleGrades();
+    if (scored) {
+      stop();
+      showTradeResult(scored);
+      return false;
+    }
+    if (state.idx >= state.day.bars.length - 1) {
+      stop();
+      render();
+      return false;
+    }
+    return true;
+  }
+  const here = eventBetween(state.idx, state.idx, true);
+  if (here) {
+    stop();
+    state.fromPlay = mode === "play";
+    if (here.card) {
+      const touch = $("training").checked ? touchesAt(state.day.bars, state.day.snapshots, state.idx, opts())[0] : null;
+      state.queuedTouch = touch && !state.touchDismissed.has(`${touch.key}@${touch.minute}`) ? touch : null;
+      showCoach(here.card, { blocking: true });
+    } else {
+      showTouch(here.touch);
+    }
     return false;
   }
   const event = eventBetween(state.idx, dest);
@@ -1100,13 +1233,17 @@ function stop() {
   state.playing = false;
   if (state.timer) clearTimeout(state.timer);
   state.timer = null;
-  if ($("play") && state.day) $("play").textContent = $("card").dataset.blocking === "1" ? "Resume" : "Play";
+  if ($("play") && state.day) {
+    $("play").textContent = state.needsChoice ? "Paused" : state.resultHold ? "Continue" : isBlocking() ? "Resume" : "Play";
+  }
 }
 function resume() {
+  if (state.needsChoice || state.resultHold) return;
   if (state.blockingAt) state.dismissed.add(state.blockingAt);
   state.blockingAt = null;
   $("card").dataset.blocking = "";
   $("card").replaceChildren();
+  clearPrompt();
   if (state.pendingQuiz) {
     const note = document.createElement("p");
     note.className = "fine";
@@ -1116,20 +1253,51 @@ function resume() {
   if (state.queuedTouch) {
     const touch = state.queuedTouch;
     state.queuedTouch = null;
-    showTouch(touch);
+    showDecision(touch);
     return;
   }
   if (state.fromPlay) play();
   else render();
 }
 
+function continueReplay() {
+  if (state.needsChoice) return;
+  if (state.resultHold) {
+    state.resultHold = false;
+    state.openTrade = null;
+    state.guide = null;
+    if (state.idx >= state.day.bars.length - 1) {
+      $("contRow").hidden = true;
+      const go = $("prompt").querySelector(".cont-in-card");
+      if (go) {
+        go.classList.remove("cont-in-card");
+        go.textContent = "Session complete";
+        go.disabled = true;
+      }
+      render();
+      return;
+    }
+    clearPrompt();
+    play();
+    return;
+  }
+  if (isBlocking()) resume();
+}
+
 function showCoach(card, { blocking = false, review = false } = {}) {
-  const root = $("card");
+  const root = blocking ? $("prompt") : $("card");
+  if (blocking) {
+    $("card").replaceChildren();
+    $("card").dataset.blocking = "";
+    revealPrompt();
+    $("contRow").hidden = false;
+  }
   root.replaceChildren();
   root.dataset.blocking = blocking ? "1" : "";
   const box = document.createElement("article");
   box.className = "coach";
-  box.append(heading("Coach"));
+  box.append(heading("Level update"));
+  box.append(paragraph("The map changed. This is not the trade. Long, short, or skip shows up when price reaches a put wall, a call wall, or the gamma flip."));
   box.append(kicker("What changed"), paragraph(card.changed));
   box.append(kicker("Why"), paragraph(card.whyText));
   box.append(kicker("What it means now"), paragraph(card.means));
@@ -1142,20 +1310,6 @@ function showCoach(card, { blocking = false, review = false } = {}) {
   fine.className = "fine";
   fine.textContent = "An if/then plan, not a trade call. Not financial advice. No guaranteed result.";
   box.append(fine);
-  if (!review && $("quizOn").checked && blocking) {
-    box.append(kicker("What do you expect next?"));
-    const choices = document.createElement("div");
-    choices.className = "choices";
-    for (const call of ["reversal", "continuation", "chop"]) {
-      const button = document.createElement("button");
-      button.className = "btn";
-      button.type = "button";
-      button.textContent = call[0].toUpperCase() + call.slice(1);
-      button.addEventListener("click", () => answerQuiz(card, call));
-      choices.append(button);
-    }
-    box.append(choices);
-  }
   if (state.flash?.length) {
     for (const text of state.flash) box.append(paragraph(text));
     state.flash = [];
@@ -1166,6 +1320,7 @@ function showCoach(card, { blocking = false, review = false } = {}) {
     go.className = "btn primary";
     go.type = "button";
     go.textContent = "Continue";
+    go.className = "btn primary cont-side";
     go.addEventListener("click", () => {
       state.dismissed.add(card.at);
       resume();
@@ -1182,39 +1337,292 @@ function answerQuiz(card, call) {
   const note = document.createElement("p");
   note.className = "fine";
   note.textContent = `You said ${call}. We'll grade it at the next level touch or the next print.`;
-  $("card").querySelector(".coach")?.append(note);
+  ($("prompt").querySelector(".coach") || $("card").querySelector(".coach"))?.append(note);
 }
 
 function showTouch(hit) {
+  showDecision(hit);
+}
+
+function bookNameOf(hit) {
+  return hit.bookId === "dte0" ? "same-day" : "all-expiry";
+}
+
+function fillGuides(hit, side, entryInput, stopInput, targetInput) {
+  const bar = state.day.bars[hit.index ?? state.idx];
+  const next = defaultGuides(bar, hit.price, side);
+  const entryPx = roundPx(next.entry);
+  const stopPx = roundPx(next.stop);
+  const sign = side === "short" ? -1 : 1;
+  const risk = sign * (entryPx - stopPx);
+  entryInput.value = Number.isFinite(entryPx) ? entryPx.toFixed(2) : "";
+  stopInput.value = Number.isFinite(stopPx) ? stopPx.toFixed(2) : "";
+  targetInput.value = risk > 0 ? (entryPx + sign * 2 * risk).toFixed(2) : "";
+  state.guide = {
+    entry: Number(entryInput.value),
+    stop: Number(stopInput.value),
+    target: Number(targetInput.value),
+  };
+}
+
+function roundPx(n) {
+  return Math.round(Number(n) * 100) / 100;
+}
+
+function showDecision(hit) {
   state.touchDismissed.add(`${hit.key}@${hit.minute}`);
-  const root = $("card");
-  root.replaceChildren();
+  state.needsChoice = true;
+  state.resultHold = false;
+  state.openTrade = null;
+  const root = $("prompt");
+  $("card").dataset.blocking = "";
+  $("card").replaceChildren();
   root.dataset.blocking = "1";
+  root.replaceChildren();
+  revealPrompt();
+  $("contRow").hidden = true;
   const box = document.createElement("article");
   box.className = "coach";
   if (state.flash?.length) {
     for (const text of state.flash) box.append(paragraph(text));
     state.flash = [];
   }
-  box.append(heading("Training"));
-  box.append(paragraph(`Price reached the ${hit.name} at ${fmtPx(hit.price)} (${hit.bookId === "dte0" ? "same-day" : "all-expiry"}).`));
-  box.append(paragraph("Reversal means the push fails and price closes back on the side it came from. Continuation means price accepts beyond the level and is still beyond about 30 minutes later, or at the next print. Do not trade the first touch by itself."));
+  const book = bookNameOf(hit);
+  const from = hit.approach === "below" ? "below" : "above";
+  box.append(kicker(`${fmtMin(hit.minute)} · decision`));
+  box.append(heading(`Price reached the ${hit.name}`));
+  box.append(paragraph(`The ${book} ${hit.name} is ${fmtPx(hit.price)}. Price came in from ${from}. Choose long, short, or skip. Entry starts at this candle's close. The stop sits just past the test wick. The target is twice that risk. Change any of them before you place the trade.`));
+  const side = suggestedChoice(hit.approach);
   const choices = document.createElement("div");
   choices.className = "choices";
-  for (const call of ["reversal", "continuation"]) {
+  const buttons = {};
+  for (const value of ["long", "short", "skip"]) {
     const button = document.createElement("button");
-    button.className = "btn";
+    button.className = `btn${value === "long" ? " long" : value === "short" ? " short" : ""}`;
     button.type = "button";
-    button.textContent = call[0].toUpperCase() + call.slice(1);
-    button.addEventListener("click", () => {
-      state.pendingTrain = { call, hit, gradeAt: windowEndIndex(state.day.bars, state.idx, state.day.snapshots, 30), idx: state.idx };
-      resume();
-    });
+    button.textContent = value[0].toUpperCase() + value.slice(1);
+    button.setAttribute("aria-pressed", value === side ? "true" : "false");
+    buttons[value] = button;
     choices.append(button);
   }
   box.append(choices);
+  const entry = numberField("tradeEntry", "Entry", null);
+  const stop = numberField("tradeStop", "Stop", null);
+  const target = numberField("tradeTarget", "Target", null);
+  const fields = document.createElement("div");
+  fields.className = "trade-fields";
+  fields.append(labeled("Entry", entry), labeled("Stop", stop), labeled("2R target", target));
+  box.append(fields);
+  const place = document.createElement("button");
+  place.className = "btn primary";
+  place.type = "button";
+  place.textContent = "Place trade";
+  const error = document.createElement("p");
+  error.className = "fine";
+  const picked = { side };
+  const syncTarget = () => {
+    const entryPx = Number(entry.value);
+    const stopPx = Number(stop.value);
+    const sign = picked.side === "short" ? -1 : 1;
+    const risk = sign * (entryPx - stopPx);
+    if (risk > 0) target.value = (entryPx + sign * 2 * risk).toFixed(2);
+    state.guide = { entry: entryPx, stop: stopPx, target: Number(target.value) };
+    render();
+  };
+  const applySide = (value) => {
+    picked.side = value;
+    for (const [key, button] of Object.entries(buttons)) {
+      button.setAttribute("aria-pressed", key === value ? "true" : "false");
+    }
+    fields.hidden = value === "skip";
+    place.hidden = value === "skip";
+    if (value !== "skip") fillGuides(hit, value, entry, stop, target);
+    else state.guide = null;
+    render();
+  };
+  fillGuides(hit, side, entry, stop, target);
+  buttons.long.addEventListener("click", () => applySide("long"));
+  buttons.short.addEventListener("click", () => applySide("short"));
+  buttons.skip.addEventListener("click", () => {
+    applySide("skip");
+    const guides = defaultGuides(state.day.bars[state.idx], hit.price, suggestedChoice(hit.approach));
+    finishSkip(hit, guides);
+  });
+  entry.addEventListener("change", syncTarget);
+  stop.addEventListener("change", syncTarget);
+  target.addEventListener("change", () => {
+    state.guide = { entry: Number(entry.value), stop: Number(stop.value), target: Number(target.value) };
+    render();
+  });
+  place.addEventListener("click", () => {
+    const spec = readTradeSpec(hit, picked.side, entry, stop, target);
+    const check = scoreManagedCall([], spec);
+    if (!check.ok) {
+      error.textContent = "The stop has to sit on the losing side of the entry, and the target on the winning side.";
+      return;
+    }
+    error.textContent = "";
+    startTrade(hit, spec);
+  });
+  box.append(place, error);
   root.append(box);
-  $("play").textContent = "Resume";
+  render();
+}
+
+function suggestedChoice(approach) {
+  return approach === "below" ? "short" : "long";
+}
+
+function readTradeSpec(hit, side, entry, stop, target) {
+  return {
+    side,
+    entry: Number(entry.value),
+    stop: Number(stop.value),
+    target: Number(target.value),
+    fromMinute: nextMinute(hit.minute),
+    houseRule: $("houseRule").checked,
+    hit,
+    idx: state.idx,
+  };
+}
+
+function startTrade(hit, spec) {
+  state.needsChoice = false;
+  state.openTrade = spec;
+  state.guide = { entry: spec.entry, stop: spec.stop, target: spec.target };
+  state.fromPlay = true;
+  const root = $("prompt");
+  root.dataset.blocking = "";
+  root.replaceChildren();
+  const box = document.createElement("article");
+  box.className = "coach";
+  box.append(paragraph(`${spec.side === "long" ? "Long" : "Short"} from ${fmtPx(spec.entry)}. Stop ${fmtPx(spec.stop)}. Target ${fmtPx(spec.target)}. Playing until the stop, the target, or the close.`));
+  root.append(box);
+  revealPrompt();
+  $("contRow").hidden = true;
+  play();
+}
+
+function finishSkip(hit, guides) {
+  state.needsChoice = false;
+  state.resultHold = true;
+  state.guide = null;
+  state.session.push({
+    kind: "trade",
+    side: "skip",
+    r: 0,
+    outcome: "skip",
+    name: hit.name,
+    minute: hit.minute,
+  });
+  const copy = explainSkip({
+    approach: hit.approach,
+    levelName: hit.name,
+    levelPrice: hit.price,
+    bookName: bookNameOf(hit),
+    entry: guides.entry,
+    stop: guides.stop,
+    target: guides.target,
+  });
+  showExplanation(copy);
+}
+
+function showTradeResult(scored) {
+  const trade = state.openTrade;
+  if (!trade) return;
+  state.resultHold = true;
+  state.needsChoice = false;
+  const future = state.day.bars.slice(trade.idx + 1, state.idx + 1);
+  const touchResult = resolveTouch(trade.hit.approach, trade.hit.price, future, state.day.bars[trade.idx]);
+  const copy = explainTrade({
+    side: trade.side,
+    approach: trade.hit.approach,
+    levelName: trade.hit.name,
+    bookName: bookNameOf(trade.hit),
+    entry: trade.entry,
+    stop: trade.stop,
+    target: trade.target,
+    outcome: scored.outcome,
+    r: scored.r,
+    saw1r: scored.saw1r,
+    houseRule: trade.houseRule,
+    touchResult,
+  });
+  state.session.push({
+    kind: "trade",
+    side: trade.side,
+    r: scored.r,
+    outcome: scored.outcome,
+    name: trade.hit.name,
+    minute: trade.hit.minute,
+    right: Number(scored.r) > 0,
+  });
+  logResolvedTrade(trade, scored);
+  showExplanation(copy);
+}
+
+function showExplanation(copy) {
+  const root = $("prompt");
+  root.dataset.blocking = "";
+  root.replaceChildren();
+  revealPrompt();
+  $("contRow").hidden = false;
+  const box = document.createElement("article");
+  box.className = "coach";
+  const head = document.createElement("div");
+  head.className = "result-head";
+  const badge = document.createElement("span");
+  badge.className = `rbadge ${copy.tone || "flat"}`;
+  badge.textContent = copy.badge;
+  const title = document.createElement("h3");
+  title.textContent = copy.title;
+  head.append(badge, title);
+  box.append(head);
+  const read = document.createElement("p");
+  read.textContent = copy.read;
+  const why = document.createElement("p");
+  why.textContent = copy.why;
+  box.append(read, why);
+  const go = document.createElement("button");
+  go.className = "btn primary cont-in-card";
+  go.type = "button";
+  go.textContent = "Continue replay";
+  go.addEventListener("click", continueReplay);
+  box.append(go);
+  root.append(box);
+  $("play").textContent = "Continue";
+  paintReplay();
+}
+
+function logResolvedTrade(trade, scored) {
+  const hit = trade.hit;
+  const id = `replay|${state.day.symbol}|${state.day.date}|${hit.minute}|${hit.id}|${hit.bookId || "all"}`;
+  const row = {
+    id,
+    symbol: state.day.symbol,
+    date: state.day.date,
+    minute: hit.minute,
+    levelId: hit.id,
+    levelName: hit.name,
+    levelPrice: hit.price,
+    setup: isFade(hit.approach, trade.side) ? "fade" : "break",
+    side: trade.side,
+    flipSide: flipSideAt(hit.minute),
+    entry: trade.entry,
+    stop: trade.stop,
+    target: trade.target,
+    fromMinute: trade.fromMinute,
+    houseRule: trade.houseRule,
+    outcome: scored.outcome,
+    r: scored.r,
+    saw1r: scored.saw1r,
+    giveback: scored.giveback,
+    resolved: true,
+  };
+  const rows = loadScorecard().filter((item) => item.id !== id);
+  rows.push(row);
+  saveScorecard(rows);
+  if ($("scoreForm")) $("scoreForm").dataset.key = "";
 }
 
 function settleGrades() {
@@ -1297,10 +1705,27 @@ function paintSummary() {
     behavior.append(li);
   }
   node.append(behavior);
+  const trades = state.session.filter((item) => item.kind === "trade");
+  if (trades.length) {
+    const list = document.createElement("ul");
+    for (const item of trades) {
+      const li = document.createElement("li");
+      li.textContent = item.side === "skip"
+        ? `${fmtMin(item.minute)} ${item.name}: skipped.`
+        : `${fmtMin(item.minute)} ${item.name}: ${item.side} ${item.outcome}, ${fmtR(item.r)}.`;
+      list.append(li);
+    }
+    node.append(list);
+  }
+  const taken = trades.filter((item) => item.side !== "skip" && Number.isFinite(item.r));
+  const sum = taken.reduce((total, item) => total + item.r, 0);
   const right = state.session.filter((item) => item.right).length;
-  node.append(paragraph(state.session.length
-    ? `This replay: ${right}/${state.session.length} calls matched the tape. Lifetime score is on the badge.`
-    : "No quiz or training calls on this replay."));
+  const calls = state.session.filter((item) => item.kind !== "trade");
+  node.append(paragraph(taken.length
+    ? `Trades this replay: ${fmtR(sum)} over ${taken.length}. ${trades.filter((item) => item.side === "skip").length} skips.`
+    : calls.length
+      ? `This replay: ${right}/${calls.length} calls matched the tape.`
+      : "No trades on this replay yet. Press Play and it will stop at the first level touch."));
   const fine = document.createElement("p");
   fine.className = "fine";
   fine.textContent = "Held means price closed back on the side it came from. Broke means a close beyond the level that was still beyond at the end of the window. Overshot means a deep wick through, then a close back. Not a trade record.";
@@ -1308,7 +1733,7 @@ function paintSummary() {
 }
 
 function requestSeek(target) {
-  if (!state.day) return;
+  if (!state.day || state.needsChoice || state.resultHold) return;
   const dest = indexAtMinute(state.day.bars, target);
   if ($("training").checked && dest > state.idx) {
     state.seekHold = dest;
@@ -1316,7 +1741,7 @@ function requestSeek(target) {
     root.replaceChildren();
     const box = document.createElement("article");
     box.className = "coach";
-    box.append(paragraph("That jump reveals later bars. In training mode the rest of the day stays hidden until you choose to show it."));
+    box.append(paragraph("That jump skips later level touches. The rest of the day stays hidden until you choose to show it."));
     const go = document.createElement("button");
     go.className = "btn";
     go.type = "button";
