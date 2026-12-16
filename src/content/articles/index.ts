@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import coinbasePerps1216 from "./coinbase-stock-perps-us-launch-spy-qqq-hyperliquid-2026-12-16";
 import marketDown1216 from "./why-is-the-stock-market-down-so-much-dow-negative-for-2026-retail-sales-fed-hike-2026-12-16";
 import spxQqqPremarket1216 from "./spx-qqq-premarket-levels-2026-12-16";
 import spxQqqMarketRecap1215 from "./spx-qqq-market-recap-2026-12-15";
@@ -138,6 +139,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  coinbasePerps1216,
   marketDown1216,
   spxQqqPremarket1216,
   spxQqqMarketRecap1215,
