@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import spxQqqMarketRecap1217 from "./spx-qqq-market-recap-2026-12-17";
 import micronEarnings1217 from "./micron-earnings-expectations-today-apple-deal-expected-move-2026-12-17";
 import thinkorswimDown1217 from "./is-thinkorswim-down-schwab-desktop-outage-security-review-2026-12-17";
 import nvidiaLutnick1217 from "./why-is-nvidia-stock-up-today-lutnick-senate-megaspeed-china-chips-2026-12-17";
@@ -146,6 +147,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  spxQqqMarketRecap1217,
   micronEarnings1217,
   thinkorswimDown1217,
   nvidiaLutnick1217,
