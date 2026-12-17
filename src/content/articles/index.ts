@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import spxNdxPremarket1217 from "./spx-ndx-premarket-levels-2026-12-17";
 import modernaVaccine1217 from "./why-is-moderna-stock-up-today-cancer-vaccine-bladder-cancer-keytruda-2026-12-17";
 import nyRecapAsiaLondon1216 from "./ny-recap-asia-london-watch-2026-12-16";
 import spxQqqMarketRecap1216 from "./spx-qqq-market-recap-2026-12-16";
@@ -142,6 +143,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  spxNdxPremarket1217,
   modernaVaccine1217,
   nyRecapAsiaLondon1216,
   spxQqqMarketRecap1216,
