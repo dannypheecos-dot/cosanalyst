@@ -17,7 +17,7 @@ const article: Article = {
   "asOf": "TradingView quotes through the Friday, Dec. 11, 2026 close (after-hours as of about 8 PM ET). Principal service page last updated Dec. 12. Reporting reviewed as of about 4 AM ET Sunday, Dec. 13, 2026",
   "displayTime": "Dec 13, 2026 · 3:35 AM ET",
   "publishedAt": "2026-12-13T00:35:00-08:00",
-  "updatedAt": "2026-12-14T14:20:00-05:00",
+  "updatedAt": "2026-12-17T11:17:00-05:00",
   "ogImage": "/og/principal-financial-401k-outage-cyber-incident-is-my-money-safe-2026-12-13-og.png",
   "ogAlt": "CosAnalyst card: Principal runs 42,000 plans. Its front door is locked. A cream editorial card with a black padlock, and chips reading $625.3B, 11.3M ELIGIBLE PARTICIPANTS and OFFLINE SINCE DEC 3.",
   "body": [
@@ -26,6 +26,10 @@ const article: Article = {
       "src": "/og/principal-financial-401k-outage-cyber-incident-is-my-money-safe-2026-12-13.png",
       "alt": "CosAnalyst card: Principal runs 42,000 plans. Its front door is locked. A cream editorial card with a black padlock, and chips reading $625.3B, 11.3M ELIGIBLE PARTICIPANTS and OFFLINE SINCE DEC 3.",
       "caption": "Principal Financial says it identified suspicious activity on Dec. 2, 2026 and took its customer-facing systems offline on Dec. 3. Illustration, not data. BOOK FACT · NOT A TICKET"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE, Dec 17, 2026, 11:17 AM ET:** The outage wave has reached a major brokerage. Charles Schwab took its thinkorswim Desktop trading app offline Wednesday after routine security monitoring \"identified activity that warranted further review,\" and it was still down Thursday morning ([CNBC](https://www.cnbc.com/2026/12/17/schwab-says-thinkorswim-outage-is-due-to-suspicious-activity-found-during-cybersecurity-review.html)). Schwab says client assets are safe, that clients can keep trading through thinkorswim Web, thinkorswim Mobile, Schwab.com and the Schwab mobile app, and that it expects to begin restoring Desktop access as early as Thursday. It has not said whether the cause was software, infrastructure or a cyber incident. Principal's 401(k) systems remain restored. Full story: [Is thinkorswim down?](/articles/is-thinkorswim-down-schwab-desktop-outage-security-review-2026-12-17/)"
     },
     {
       "type": "p",
