@@ -66,6 +66,10 @@ export const primaryNav: readonly NavItem[] = [
         external: true,
       },
       {
+        href: "/articles/intraday-gamma-migration/",
+        label: "Gamma migration lesson",
+      },
+      {
         href: "/tools/gex-trainer/",
         label: "GEX Replay Trainer",
         external: true,
@@ -88,6 +92,7 @@ export const footerNav = [
   { href: "/guides/", label: "Guides", external: true },
   { href: "/spread-trainer/", label: "Vertical Spread Trainer", external: true },
   { href: "/orb-trainer/", label: "ORB Replay Trainer", external: true },
+  { href: "/articles/intraday-gamma-migration/", label: "Gamma migration lesson" },
   { href: "/tools/gex-trainer/", label: "GEX Replay Trainer", external: true },
   { href: "/learn/order-flow/", label: "Order flow lessons", external: true },
   { href: site.telegramUrl, label: site.channelAlertsLabel, external: true },

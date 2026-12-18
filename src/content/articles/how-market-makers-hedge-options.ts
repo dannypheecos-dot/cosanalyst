@@ -169,7 +169,7 @@ const article: Article = {
     { type: "h2", text: "Learn the map in four short lessons" },
     {
       type: "p",
-      text: "If you want the same ideas in smaller steps, I put together a free 4-lesson [GEX 101 course](/learn/gex-101/). It leads into the [GEX replay trainer](/tools/gex-trainer/), where you can watch how a map and a session fit together without putting money on the line.",
+      text: "If you want the same ideas in smaller steps, I put together a free 4-lesson [GEX 101 course](/learn/gex-101/) and an [intraday gamma migration](/articles/intraday-gamma-migration/) lesson. They lead into the [GEX Replay Trainer](/tools/gex-trainer/), where you can watch how a map and a session fit together without putting money on the line.",
     },
     {
       type: "p",

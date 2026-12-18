@@ -357,7 +357,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "**[Want to learn to read gamma levels yourself?](/learn/gex-101/)** GEX 101 is four short lessons, then you practice on the replay trainer. Related reading: [positive vs negative gamma](/articles/positive-vs-negative-gamma/) and [what is a gamma flip](/articles/gamma-flip/)."
+      "text": "**[Want to learn to read gamma levels yourself?](/learn/gex-101/)** GEX 101 is four short lessons. Next, read [intraday gamma migration](/articles/intraday-gamma-migration/), then practice on the [GEX Replay Trainer](/tools/gex-trainer/). Related reading: [positive vs negative gamma](/articles/positive-vs-negative-gamma/) and [what is a gamma flip](/articles/gamma-flip/)."
     }
   ]
 };

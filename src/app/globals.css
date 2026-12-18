@@ -483,6 +483,18 @@ h3,
   font-size: clamp(1.55rem, 3vw, 2rem);
 }
 
+.article h2,
+.article h3 {
+  scroll-margin-top: 10rem;
+}
+
+@media (min-width: 68rem) {
+  .article h2,
+  .article h3 {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
 .article h3 {
   font-family: var(--display);
   font-size: 1.25rem;
@@ -1064,6 +1076,51 @@ figure.diagram svg {
   margin: 0.45rem 0 0;
 }
 
+@media (max-width: 720px) {
+  .article-table-stack,
+  .article-table-stack tbody,
+  .article-table-stack tr,
+  .article-table-stack td {
+    display: block;
+    width: auto;
+  }
+
+  .article-table-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .article-table-stack tr {
+    margin: 0 0 0.75rem;
+    padding: 0.45rem 0.75rem 0.6rem;
+    border: 1px solid var(--line);
+    background: var(--ivory);
+  }
+
+  .article-table-stack td {
+    border: 0;
+    padding: 0.28rem 0;
+  }
+
+  .article-table-stack td:first-child {
+    font-weight: 700;
+  }
+
+  .article-table-stack td[data-col]::before {
+    content: attr(data-col);
+    display: block;
+    margin-bottom: 0.1rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 650;
+    color: var(--muted);
+  }
+}
+
 .article-end {
   margin-top: 2.4rem;
   display: grid;
@@ -1633,5 +1690,249 @@ figure.diagram svg {
      top card and hide the trainers under the fold for the whole article. */
   .article-layout .article-promo:has(.research-ads) {
     position: static;
+  }
+}
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.lesson-cta {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: start;
+  margin: 1.4rem 0;
+  padding: 1rem 1.05rem;
+  border: 1px solid var(--forest);
+  background: color-mix(in srgb, var(--forest-soft) 70%, var(--ivory));
+}
+
+.lesson-cta p {
+  margin: 0;
+}
+
+.wall-bars {
+  margin: 1.2rem 0 1.5rem;
+}
+
+.wall-bars figcaption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 0 0 0.7rem;
+}
+
+.wall-bars ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.wall-bars li {
+  display: grid;
+  grid-template-columns: minmax(7.2rem, 9.2rem) minmax(0, 1fr) auto;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.wall-bar-label,
+.wall-bar-value {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+}
+
+.wall-bar-value {
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.wall-bar-track {
+  display: block;
+  height: 0.7rem;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+}
+
+.wall-bar-fill {
+  display: block;
+  height: 100%;
+  background: var(--forest);
+}
+
+.daybook {
+  margin: 1.2rem 0 1.6rem;
+}
+
+.daybook-tabs {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 1.5rem;
+  border-bottom: 1px solid var(--line);
+  --fade-size: 1.5rem;
+  --fade-dir: right;
+  --fade-start-pos: 0;
+  --fade-end-pos: 100%;
+  scrollbar-width: none;
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to var(--fade-dir), black, transparent) var(--fade-start-pos) 0 / var(--fade-start) 100% no-repeat no-clip,
+    linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat no-clip;
+  animation: reveal-fade-start linear both, hide-fade-end linear both;
+  animation-timeline: scroll(self inline);
+  animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+}
+
+.daybook-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.daybook-tabs:dir(rtl) {
+  --fade-dir: left;
+  --fade-start-pos: 100%;
+  --fade-end-pos: 0;
+}
+
+.daybook-tabs button {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  min-height: 44px;
+  padding: 0.55rem 0.95rem;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.daybook-tabs button[aria-selected="true"] {
+  color: var(--forest);
+}
+
+.daybook-tabs button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.95rem 0;
+  border-block-end: 3px solid var(--forest);
+}
+
+@keyframes reveal-fade-start {
+  to {
+    --fade-start: var(--fade-size);
+  }
+}
+
+@keyframes hide-fade-end {
+  from {
+    --fade-end: var(--fade-size);
+  }
+}
+
+.daybook-panels {
+  display: grid;
+}
+
+.daybook-panels > [role="tabpanel"] {
+  grid-area: 1 / 1;
+}
+
+.daybook-panel {
+  padding: 0.95rem 0 0.2rem;
+}
+
+.daybook-panel h3 {
+  margin-top: 0.4rem;
+}
+
+.check-list {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.check-card {
+  border: 1px solid var(--line);
+  background: var(--ivory);
+  padding: 0.95rem 1rem 0.4rem;
+}
+
+.check-card .kicker {
+  margin-bottom: 0.15rem;
+}
+
+.check-card h3 {
+  margin-top: 0.15rem;
+}
+
+.check-reveal {
+  margin: 0.35rem 0 0.85rem;
+}
+
+.check-reveal summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.35rem 0.9rem;
+  border: 1px solid var(--forest);
+  background: var(--paper);
+  color: var(--forest);
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+
+.check-reveal summary::-webkit-details-marker {
+  display: none;
+}
+
+.check-reveal summary::before {
+  content: "+";
+  font-weight: 700;
+  width: 0.8rem;
+}
+
+.check-reveal[open] summary::before {
+  content: "–";
+}
+
+.check-reveal[open] .check-show,
+.check-reveal:not([open]) .check-hide {
+  display: none;
+}
+
+.check-reveal .callout {
+  margin: 0.75rem 0 0;
+}
+
+@media (max-width: 560px) {
+  .wall-bars li {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "label value"
+      "track track";
+  }
+
+  .wall-bar-label {
+    grid-area: label;
+  }
+
+  .wall-bar-value {
+    grid-area: value;
+  }
+
+  .wall-bar-track {
+    grid-area: track;
   }
 }
