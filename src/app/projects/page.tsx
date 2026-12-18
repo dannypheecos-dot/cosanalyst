@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata = pageMeta({
   title: "Projects",
   description:
-    "Strategy guides, Funding Liquidity Tracker, Vertical Spread Trainer, ORB Replay Trainer, and free SPY, QQQ, and IWM trade alerts. CosAnalyst stays the publication.",
+    "Strategy guides, Funding Liquidity Tracker, Vertical Spread Trainer, ORB Replay Trainer, GEX Replay Trainer, the intraday gamma migration lesson, and free SPY, QQQ, and IWM trade alerts. CosAnalyst stays the publication.",
   path: "/projects/",
 });
 
@@ -75,6 +75,24 @@ export default function Page() {
               Opening-range replays of real SPY and SPX mornings. Call long,
               short, or skip, then see the result in R. Practice only. No
               money at risk.
+            </p>
+          </a>
+          <a className="card" href="/tools/gex-trainer/">
+            <div className="meta">Practice tool</div>
+            <h3>GEX Replay Trainer</h3>
+            <p>
+              Replay a real session with the gamma flip, call wall, and put
+              wall. Pause at the level, then read what price did. Practice
+              only. No money at risk.
+            </p>
+          </a>
+          <a className="card" href="/articles/intraday-gamma-migration/">
+            <div className="meta">Lesson</div>
+            <h3>Intraday gamma migration</h3>
+            <p>
+              How the strike in control moves during the day, on normal 0DTE,
+              monthly OPEX, and Friday weekly expirations. Then practice it on
+              the GEX Replay Trainer.
             </p>
           </a>
           <a className="card" href="/funding-tracker/">

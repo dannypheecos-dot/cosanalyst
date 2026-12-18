@@ -19,6 +19,16 @@ const setups = [
     title: "ORB Trainer",
     text: "Practice opening-range breakouts.",
   },
+  {
+    href: "/articles/intraday-gamma-migration/",
+    title: "Gamma migration",
+    text: "How walls move during the day. Then practice on the GEX Replay Trainer.",
+  },
+  {
+    href: "/tools/gex-trainer/",
+    title: "GEX Replay Trainer",
+    text: "Replay a session and read the walls.",
+  },
 ] as const;
 
 export function LearnTheSetups() {

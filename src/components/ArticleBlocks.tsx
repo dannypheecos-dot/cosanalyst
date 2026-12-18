@@ -1,4 +1,5 @@
 import { HedgeDiagram } from "@/components/hedge-diagrams";
+import { DayTypeBook, LessonChecks, LessonCta, WallBars } from "@/components/GammaLesson";
 import { RichText } from "@/components/RichText";
 import type { Article, Block } from "@/content/types";
 import { asset } from "@/lib/asset";
@@ -24,13 +25,13 @@ function BlockView({
         </p>
       );
     case "h2":
-      return <h2>{block.text}</h2>;
+      return <h2 id={block.id}>{block.text}</h2>;
     case "h3":
       return <h3>{block.text}</h3>;
     case "table":
       return (
         <div className="article-table-wrap">
-          <table className="article-table">
+          <table className={block.stack ? "article-table article-table-stack" : "article-table"}>
             <thead>
               <tr>
                 {block.columns.map((column, index) => (
@@ -44,7 +45,10 @@ function BlockView({
               {block.rows.map((row, rowIndex) => (
                 <tr key={`${articleSlug}-row-${rowIndex}`}>
                   {row.map((cell, cellIndex) => (
-                    <td key={`${rowIndex}-${cellIndex}`}>
+                    <td
+                      key={`${rowIndex}-${cellIndex}`}
+                      data-col={block.stack && cellIndex > 0 ? block.columns[cellIndex] : undefined}
+                    >
                       <RichText text={cell} />
                     </td>
                   ))}
@@ -106,16 +110,26 @@ function BlockView({
           <RichText text={block.text} />
         </p>
       );
-    case "list":
+    case "list": {
+      const Tag = block.ordered ? "ol" : "ul";
       return (
-        <ul>
+        <Tag>
           {block.items.map((item) => (
             <li key={item}>
               <RichText text={item} />
             </li>
           ))}
-        </ul>
+        </Tag>
       );
+    }
+    case "bars":
+      return <WallBars label={block.label} caption={block.caption} items={block.items} />;
+    case "daybook":
+      return <DayTypeBook label={block.label} options={block.options} />;
+    case "checks":
+      return <LessonChecks items={block.items} />;
+    case "cta":
+      return <LessonCta href={block.href} label={block.label} text={block.text} />;
     case "quote":
       return (
         <blockquote className="quote">

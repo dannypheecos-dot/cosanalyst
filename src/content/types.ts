@@ -8,7 +8,7 @@ export type Stat = {
 
 export type Block =
   | { type: "p"; text: string }
-  | { type: "h2"; text: string }
+  | { type: "h2"; text: string; id?: string }
   | { type: "h3"; text: string }
   | { type: "lede"; text: string }
   | { type: "stats"; items: Stat[] }
@@ -31,15 +31,31 @@ export type Block =
       sourcePage?: string;
     }
   | { type: "callout"; text: string }
-  | { type: "list"; items: string[] }
+  | { type: "list"; items: string[]; ordered?: boolean }
   | { type: "quote"; text: string; cite?: string }
-  | { type: "table"; columns: string[]; rows: string[][]; caption?: string }
+  | { type: "table"; columns: string[]; rows: string[][]; caption?: string; stack?: boolean }
   | {
       type: "diagram";
       id: "hedge-loop" | "delta-dial" | "share-example" | "gamma-stair" | "gamma-signs" | "level-ladder";
       alt: string;
       caption: string;
-    };
+    }
+  | {
+      type: "bars";
+      label: string;
+      caption?: string;
+      items: { label: string; value: number; display: string }[];
+    }
+  | {
+      type: "daybook";
+      label: string;
+      options: { id: string; label: string; title: string; points: string[] }[];
+    }
+  | {
+      type: "checks";
+      items: { day: string; setup: string; question: string; answer: string }[];
+    }
+  | { type: "cta"; href: string; label: string; text: string };
 
 export type Article = {
   slug: string;

@@ -28,7 +28,7 @@ const article: Article = {
     },
     {
       "type": "callout",
-      "text": "**The Tail Wags the Dog.** This note is in that series. Start with [Episode 1: Chop day or trend day? What options dealers have to do](/articles/how-market-makers-hedge-options/). Then the [GEX 101 course](/learn/gex-101/) and the [replay trainer](/tools/gex-trainer/)."
+      "text": "**The Tail Wags the Dog.** This note is in that series. Start with [Episode 1: Chop day or trend day? What options dealers have to do](/articles/how-market-makers-hedge-options/). Then the [GEX 101 course](/learn/gex-101/), the [intraday gamma migration lesson](/articles/intraday-gamma-migration/), and the [replay trainer](/tools/gex-trainer/)."
     },
     {
       "type": "lede",
@@ -208,7 +208,7 @@ const article: Article = {
     },
     {
       "type": "p",
-      "text": "This is the parent gamma explainer in **The Tail Wags the Dog**. [Episode 1](/articles/how-market-makers-hedge-options/) is the mechanism. The neighbors are [positive versus negative gamma](/articles/positive-vs-negative-gamma/) and [the gamma flip](/articles/gamma-flip/). Practice sits on the [GEX 101 course](/learn/gex-101/) and the [replay trainer](/tools/gex-trainer/)."
+      "text": "This is the parent gamma explainer in **The Tail Wags the Dog**. [Episode 1](/articles/how-market-makers-hedge-options/) is the mechanism. The neighbors are [positive versus negative gamma](/articles/positive-vs-negative-gamma/), [the gamma flip](/articles/gamma-flip/), and [intraday gamma migration](/articles/intraday-gamma-migration/). Practice sits on the [GEX 101 course](/learn/gex-101/) and the [GEX Replay Trainer](/tools/gex-trainer/)."
     },
     {
       "type": "h2",
