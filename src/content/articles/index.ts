@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import spxQqqMarketRecap1218 from "./spx-qqq-market-recap-2026-12-18";
 import tripleWitchingBoj1218 from "./is-today-triple-witching-friday-record-options-expiry-boj-rate-hike-2026-12-18";
 import spxNdxPremarket1218 from "./spx-ndx-premarket-levels-2026-12-18";
 import intradayGammaMigration from "./intraday-gamma-migration";
@@ -152,6 +153,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  spxQqqMarketRecap1218,
   tripleWitchingBoj1218,
   intradayGammaMigration,
   spxNdxPremarket1218,
