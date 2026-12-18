@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import spxNdxPremarket1218 from "./spx-ndx-premarket-levels-2026-12-18";
 import liquidityClockMacroTrapMap from "./liquidity-clock-macro-trap-map-study";
 import nyRecapAsiaLondon1217 from "./ny-recap-asia-london-watch-2026-12-17";
 import spxQqqMarketRecap1217 from "./spx-qqq-market-recap-2026-12-17";
@@ -149,6 +150,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  spxNdxPremarket1218,
   liquidityClockMacroTrapMap,
   nyRecapAsiaLondon1217,
   spxQqqMarketRecap1217,
