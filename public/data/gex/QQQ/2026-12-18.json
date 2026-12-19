@@ -3136,10 +3136,10 @@
       "sessions": [
         "close"
       ],
-      "spot": 678.29,
+      "spot": 678.7739,
       "books": {
         "all": {
-          "netGex": 8020000144.321361,
+          "netGex": 8031447349.504054,
           "netGexPrev": null,
           "state": null,
           "polarity": "positive",
@@ -3147,11 +3147,11 @@
           "levels": {
             "P1": {
               "strike": 670,
-              "weight": -631
+              "weight": -632
             },
             "P2": {
               "strike": 650,
-              "weight": -621
+              "weight": -622
             },
             "HVL": {
               "strike": 678,
@@ -3159,16 +3159,16 @@
             },
             "C1": {
               "strike": 678,
-              "weight": 2264
+              "weight": 2267
             },
             "C2": {
               "strike": 680,
-              "weight": 2036
+              "weight": 2039
             }
           }
         },
         "dte0": {
-          "netGex": 6273085072.466225,
+          "netGex": 6282038849.356594,
           "netGexPrev": null,
           "state": null,
           "polarity": "positive",
@@ -3176,7 +3176,7 @@
           "levels": {
             "P1": {
               "strike": 680,
-              "weight": -180
+              "weight": -181
             },
             "P2": {
               "strike": 675,
@@ -3188,11 +3188,11 @@
             },
             "C1": {
               "strike": 678,
-              "weight": 2221
+              "weight": 2224
             },
             "C2": {
               "strike": 677,
-              "weight": 1386
+              "weight": 1388
             }
           }
         }
