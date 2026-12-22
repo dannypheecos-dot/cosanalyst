@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import chipExportBill1222 from "./why-are-chip-stocks-down-today-nvidia-asml-export-controls-modernization-act-2026-12-22";
 import spxNdxPremarket1222 from "./spx-ndx-premarket-levels-2026-12-22";
 import nyRecapAsiaLondon1221 from "./ny-recap-asia-london-watch-2026-12-21";
 import spxQqqMarketRecap1221 from "./spx-qqq-market-recap-2026-12-21";
@@ -159,6 +160,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  chipExportBill1222,
   spxNdxPremarket1222,
   nyRecapAsiaLondon1221,
   spxQqqMarketRecap1221,
