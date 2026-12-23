@@ -2,7 +2,7 @@
   "sample": false,
   "notice": "Levels are calculated from the public option chain. A missing date has not been captured. Invented sample tapes are not published.",
   "historyStart": "2026-07-06",
-  "through": "2026-12-21",
+  "through": "2026-12-22",
   "tradingDays": [
     "2026-07-06",
     "2026-07-07",
@@ -122,7 +122,8 @@
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-22"
   ],
   "symbols": {
     "SPY": {
@@ -245,7 +246,8 @@
         "2026-12-16",
         "2026-12-17",
         "2026-12-18",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ],
       "sampleDates": [],
       "sample": false,
@@ -371,7 +373,8 @@
         "2026-12-16",
         "2026-12-17",
         "2026-12-18",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ],
       "sampleDates": [],
       "sample": false,
@@ -497,7 +500,8 @@
         "2026-12-16",
         "2026-12-17",
         "2026-12-18",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ],
       "sampleDates": [],
       "sample": false,
@@ -623,7 +627,8 @@
         "2026-12-16",
         "2026-12-17",
         "2026-12-18",
-        "2026-12-21"
+        "2026-12-21",
+        "2026-12-22"
       ],
       "sampleDates": [],
       "sample": false,
@@ -631,5 +636,5 @@
     }
   },
   "candleNote": "1-minute bars for about the last 30 days, 5-minute bars for about 60 days, hourly bars before that.",
-  "generatedOn": "2026-12-21"
+  "generatedOn": "2026-12-22"
 }
