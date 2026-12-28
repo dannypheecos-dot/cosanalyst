@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import nyRecapAsiaLondon1227 from "./ny-recap-asia-london-watch-2026-12-27";
 import xmasReopen1225 from "./is-the-stock-market-open-christmas-day-2026-reopen-santa-claus-rally-2026-12-25";
 import coinbaseExploit1225 from "./coinbase-christmas-day-exploit-corporate-cash-2026-12-25";
 import spxQqqMarketRecap1224 from "./spx-qqq-market-recap-2026-12-24";
@@ -171,6 +172,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  nyRecapAsiaLondon1227,
   xmasReopen1225,
   coinbaseExploit1225,
   spxQqqMarketRecap1224,
