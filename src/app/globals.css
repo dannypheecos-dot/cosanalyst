@@ -597,6 +597,76 @@ h3,
   gap: 1rem;
 }
 
+.more-articles {
+  margin: 1.6rem 0 0;
+}
+
+.archive-list {
+  display: grid;
+  gap: 1.15rem;
+  margin-top: 1.6rem;
+}
+
+.archive-card {
+  display: grid;
+  grid-template-columns: minmax(12rem, 18.5rem) minmax(0, 1fr);
+  gap: 0;
+  align-items: start;
+  background: var(--ivory);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+}
+
+.archive-card:hover {
+  border-color: var(--forest);
+  color: inherit;
+}
+
+.archive-card .art {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1200 / 630;
+  object-fit: contain;
+  object-position: center;
+  background: var(--paper-2);
+}
+
+.archive-card .copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.15rem 1.25rem 1.3rem;
+  min-width: 0;
+}
+
+.archive-card .meta {
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--forest);
+}
+
+.archive-card h2 {
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  margin: 0;
+}
+
+.archive-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+@media (max-width: 720px) {
+  .archive-card {
+    grid-template-columns: 1fr;
+  }
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));

@@ -86,6 +86,13 @@ export default function HomePage() {
           ) : (
             <p className="empty">No Cos-verified notes on the desk yet.</p>
           )}
+          {listedArticles.length ? (
+            <p className="more-articles">
+              <Link className="btn" href="/articles/">
+                Read more recent articles
+              </Link>
+            </p>
+          ) : null}
         </div>
       </section>
 
