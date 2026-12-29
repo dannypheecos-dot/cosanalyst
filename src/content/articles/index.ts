@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import spxQqqMarketRecap1229 from "./spx-qqq-market-recap-2026-12-29";
 import whyYieldsRising1229 from "./why-are-treasury-yields-rising-today-10-year-above-5-percent-fed-minutes-2026-12-29";
 import googleGemini1229 from "./google-gemini-hack-alphabet-code-theft-8k-2026-12-29";
 import spxNdxPremarket1229 from "./spx-ndx-premarket-levels-2026-12-29";
@@ -179,6 +180,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  spxQqqMarketRecap1229,
   whyYieldsRising1229,
   googleGemini1229,
   spxNdxPremarket1229,
