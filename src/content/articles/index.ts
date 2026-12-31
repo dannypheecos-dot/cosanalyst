@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import hormuzMines1231 from "./why-is-oil-up-today-hormuz-mines-tankers-10-year-treasury-yield-2026-12-31";
 import spxNdxPremarket1231 from "./spx-ndx-premarket-levels-2026-12-31";
 import nyRecapAsiaLondon1230 from "./ny-recap-asia-london-watch-2026-12-30";
 import fedMinutes1230 from "./will-the-fed-raise-rates-in-january-2027-december-fomc-minutes-2026-12-30";
@@ -187,6 +188,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  hormuzMines1231,
   spxNdxPremarket1231,
   nyRecapAsiaLondon1230,
   fedMinutes1230,

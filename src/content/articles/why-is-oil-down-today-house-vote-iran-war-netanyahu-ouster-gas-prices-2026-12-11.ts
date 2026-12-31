@@ -20,6 +20,7 @@ const article: Article = {
   "ogImage": "/og/why-is-oil-down-today-house-vote-iran-war-netanyahu-ouster-gas-prices-2026-12-11-og.png",
   "ogAlt": "CosAnalyst card: The House voted. Israel changed leaders. Oil cracked. A cream editorial card with an oil barrel and a red marker pointing down, and chips reading HOUSE VOTE: 213-208 and WTI CRUDE: LOWEST SINCE AUG.",
   "body": [
+    {"type": "p", "text": "**UPDATE Dec. 31, 2026:** Oil reversed higher on the last day of the year after Iran said seven tankers caught fire after hitting naval mines in the Strait of Hormuz, a claim Reuters could not independently verify. Read [why oil is up today and what it means for Treasury yields and stocks](/articles/why-is-oil-up-today-hormuz-mines-tankers-10-year-treasury-yield-2026-12-31/)."},
     {
       "type": "figure",
       "src": "/og/why-is-oil-down-today-house-vote-iran-war-netanyahu-ouster-gas-prices-2026-12-11.png",
