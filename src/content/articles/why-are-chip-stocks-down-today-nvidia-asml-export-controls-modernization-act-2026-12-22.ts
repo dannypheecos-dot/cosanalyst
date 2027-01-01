@@ -16,9 +16,11 @@ const article: Article = {
   "asOf": "NVDA, AMD, ASML, LRCX, AMAT, MU, MRVL, SMH, SOXX, SPY, QQQ, S&P 500, Nasdaq-100, Dow, VIX and the 10-year Treasury yield as of 1:24 PM ET on Dec. 22, 2026 (TradingView); changes from Dec. 21 closes. Polymarket January Fed odds as of 1:24 PM ET.",
   "displayTime": "Dec 22, 2026 · 1:31 PM ET",
   "publishedAt": "2026-12-22T13:31:00-05:00",
+  "updatedAt": "2027-01-01T10:21:00-05:00",
   "ogImage": "/og/why-are-chip-stocks-down-today-nvidia-asml-export-controls-modernization-act-2026-12-22-og.png",
   "ogAlt": "CosAnalyst card: Congress voted 331-0 on chip exports. Chip stocks slid. A cream editorial card with a paper-cut AI chip beside a slatted export barrier with a gold top rail and a red down marker, and chips reading HOUSE VOTE: 331-0 and NVDA 1:24 PM ET: -4.6%.",
   "body": [
+    {"type": "p", "text": "**UPDATE Jan. 1, 2027:** Reuters reported Friday that the Export Controls Modernization Act is expected to become law on Jan. 1 without President Trump's signature unless he vetoes it, as his 10 days to act (excluding Sundays) run out. The bill would tighten export controls on advanced chips and chipmaking equipment to China and require companies to track chips, which Reuters says could hurt sales at AMD, Broadcom and ASML. Chip stocks could come under pressure from concerns about those sales and a renewed trade fight when U.S. markets reopen Monday, Jan. 4, after today's New Year's Day closure. Next, watch for official confirmation that the bill became law and for retaliation from China, which Reuters says has warned it will take countermeasures."},
     {
       "type": "figure",
       "src": "/og/why-are-chip-stocks-down-today-nvidia-asml-export-controls-modernization-act-2026-12-22.png",
