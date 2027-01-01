@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import newYearsDay0101 from "./is-the-stock-market-open-today-new-years-day-2027-when-trading-resumes-2027-01-01";
 import spxQqqMarketRecap1231 from "./spx-qqq-market-recap-2026-12-31";
 import copperTariff1231 from "./why-is-copper-up-today-copper-price-trump-15-percent-copper-tariff-2026-12-31";
 import hormuzMines1231 from "./why-is-oil-up-today-hormuz-mines-tankers-10-year-treasury-yield-2026-12-31";
@@ -190,6 +191,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  newYearsDay0101,
   spxQqqMarketRecap1231,
   copperTariff1231,
   hormuzMines1231,
