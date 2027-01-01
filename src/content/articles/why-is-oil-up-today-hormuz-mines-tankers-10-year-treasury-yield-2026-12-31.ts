@@ -17,6 +17,7 @@ const article: Article = {
   "asOf": "CNBC market quotes pulled at 12:11 PM ET on Dec. 31, 2026; oil futures quotes as of 12:01 PM ET. Freddie Mac mortgage rates as of Dec. 31, 2026.",
   "displayTime": "Dec 31, 2026 · 12:17 PM ET",
   "publishedAt": "2026-12-31T12:17:00-05:00",
+  "updatedAt": "2027-01-01T17:15:00-05:00",
   "ogImage": "/og/why-is-oil-up-today-hormuz-mines-tankers-10-year-treasury-yield-2026-12-31-og.png",
   "ogAlt": "Cream CosAnalyst illustration of an oil tanker approaching a naval mine in a narrow strait. Text: Why is oil up today? Mines reported in Hormuz. $WTI $80.95 +6.01%. 10-year yield 5.18%. CNBC, Dec. 31, 2026.",
   "body": [
@@ -25,6 +26,10 @@ const article: Article = {
       "src": "/og/why-is-oil-up-today-hormuz-mines-tankers-10-year-treasury-yield-2026-12-31.png",
       "alt": "Cream CosAnalyst illustration of an oil tanker approaching a naval mine in a narrow strait. Text: Why is oil up today? Mines reported in Hormuz. $WTI $80.95 +6.01%. 10-year yield 5.18%. CNBC, Dec. 31, 2026.",
       "caption": "Iran said seven tankers caught fire after hitting naval mines in the Strait of Hormuz, a claim Reuters could not independently verify. Illustration, not data. BOOK FACT · NOT A TICKET"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE, Jan. 1, 2027, 5:15 PM ET:** The New York Post reported Friday, Jan. 1, 2027, updated 4:59 PM ET, citing multiple sources, that President Trump is expected to authorize aggressive new airstrikes on Iran. Timing of any strikes was unclear, the White House did not immediately comment, and Trump told reporters Thursday evening there was \"nothing imminent\" but that Iran is \"misbehaving.\" Earlier Friday the United Kingdom said it had temporarily withdrawn its diplomatic staff from Iran, and Bitcoin fell below $48,000 after the report, with Coinbase spot about $47,700 Friday afternoon, down roughly 2.6% from about $48,950 three hours earlier. This is a report, not confirmed action, and it matters for the Hormuz oil story on this page because fresh strike fears could keep crude on edge; U.S. stock and bond markets were closed Friday for New Year's Day, so oil futures traders will get their first chance to react when trading resumes Monday, Jan. 4, with no guarantee how prices will move."
     },
     {
       "type": "lede",
