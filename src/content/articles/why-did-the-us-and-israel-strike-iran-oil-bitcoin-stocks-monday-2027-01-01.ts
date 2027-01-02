@@ -17,7 +17,7 @@ const article: Article = {
   "asOf": "Coinbase BTC-USD and ETH-USD spot prices and 24-hour statistics pulled at 8:17 PM ET on Jan. 1, 2027. Oil, 10-year Treasury and S&P 500 figures are Dec. 31, 2026 closes from TradingView.",
   "displayTime": "Jan 1, 2027 · 8:25 PM ET",
   "publishedAt": "2027-01-01T20:25:00-05:00",
-  "updatedAt": "2027-01-01T21:30:00-05:00",
+  "updatedAt": "2027-01-02T01:10:00-05:00",
   "ogImage": "/og/why-did-the-us-and-israel-strike-iran-oil-bitcoin-stocks-monday-2027-01-01-og.png",
   "ogAlt": "Cream CosAnalyst illustration of a missile streaking over a dark sea toward a distant coast, with an oil tanker in the foreground. Text: Why did the US and Israel strike Iran? Talks collapsed. Iran hit back. Bitcoin $46,894, down about 4.5%. WTI crude closed at $80.87 on Dec. 31. Coinbase, Jan. 1, 2027, 8:17 PM ET.",
   "body": [
@@ -26,6 +26,10 @@ const article: Article = {
       "src": "/og/why-did-the-us-and-israel-strike-iran-oil-bitcoin-stocks-monday-2027-01-01.png",
       "alt": "Cream CosAnalyst illustration of a missile streaking over a dark sea toward a distant coast, with an oil tanker in the foreground. Text: Why did the US and Israel strike Iran? Talks collapsed. Iran hit back. Bitcoin $46,894, down about 4.5%. WTI crude closed at $80.87 on Dec. 31. Coinbase, Jan. 1, 2027, 8:17 PM ET.",
       "caption": "The US and Israel launched new strikes on Iran on Friday, Jan. 1, 2027, and Iran fired missiles in response. Illustration, not data. BOOK FACT · NOT A TICKET"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE, Jan. 2, 2027, 1:10 AM ET:** Iran's Revolutionary Guards said they will ban oil tankers from docking at oil terminals in the Gulf and the Gulf of Oman from 5 p.m. Tehran time (8:30 AM ET) Saturday, and warned that any terminal that defies the order will be treated as a legitimate target, Iranian state TV reported, according to Reuters. The IRGC navy said it would no longer chase offending ships and would instead strike the loading points that serve them. Iran's army also said it launched a drone attack on radars and facilities at Al Minhad Air Base in the UAE, per Iranian state media. That shifts the threat from tankers at sea to the Gulf's export terminals themselves. The main oil futures market stays closed until Sunday evening; Cointelegraph reported US crude up nearly 8% in weekend trading on IG, so the CME reopen at 6 PM ET Sunday is the first real price test."
     },
     {
       "type": "p",
