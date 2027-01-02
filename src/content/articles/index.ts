@@ -1,6 +1,7 @@
 import type { Article } from "@/content/types";
 import { resolveArticleImage } from "@/lib/ogImage";
 import type { SectionId } from "@/lib/site";
+import rasTanuraOil0102 from "./will-oil-prices-spike-sunday-iran-hits-saudi-ras-tanura-refinery-hormuz-2027-01-02";
 import usIsraelIranStrike0101 from "./why-did-the-us-and-israel-strike-iran-oil-bitcoin-stocks-monday-2027-01-01";
 import newYearsDay0101 from "./is-the-stock-market-open-today-new-years-day-2027-when-trading-resumes-2027-01-01";
 import spxQqqMarketRecap1231 from "./spx-qqq-market-recap-2026-12-31";
@@ -192,6 +193,7 @@ import qqqBreadth from "./qqq-breadth-nasdaq-100-200-day-50-percent-oct-2026";
 import { publishedAt as stamps } from "./timestamps";
 
 const rawArticles: Article[] = [
+  rasTanuraOil0102,
   usIsraelIranStrike0101,
   newYearsDay0101,
   spxQqqMarketRecap1231,
