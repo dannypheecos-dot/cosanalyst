@@ -17,6 +17,7 @@ const article: Article = {
   "asOf": "Coinbase BTC-USD and ETH-USD spot prices and 24-hour statistics pulled at 8:17 PM ET on Jan. 1, 2027. Oil, 10-year Treasury and S&P 500 figures are Dec. 31, 2026 closes from TradingView.",
   "displayTime": "Jan 1, 2027 · 8:25 PM ET",
   "publishedAt": "2027-01-01T20:25:00-05:00",
+  "updatedAt": "2027-01-01T21:30:00-05:00",
   "ogImage": "/og/why-did-the-us-and-israel-strike-iran-oil-bitcoin-stocks-monday-2027-01-01-og.png",
   "ogAlt": "Cream CosAnalyst illustration of a missile streaking over a dark sea toward a distant coast, with an oil tanker in the foreground. Text: Why did the US and Israel strike Iran? Talks collapsed. Iran hit back. Bitcoin $46,894, down about 4.5%. WTI crude closed at $80.87 on Dec. 31. Coinbase, Jan. 1, 2027, 8:17 PM ET.",
   "body": [
@@ -25,6 +26,10 @@ const article: Article = {
       "src": "/og/why-did-the-us-and-israel-strike-iran-oil-bitcoin-stocks-monday-2027-01-01.png",
       "alt": "Cream CosAnalyst illustration of a missile streaking over a dark sea toward a distant coast, with an oil tanker in the foreground. Text: Why did the US and Israel strike Iran? Talks collapsed. Iran hit back. Bitcoin $46,894, down about 4.5%. WTI crude closed at $80.87 on Dec. 31. Coinbase, Jan. 1, 2027, 8:17 PM ET.",
       "caption": "The US and Israel launched new strikes on Iran on Friday, Jan. 1, 2027, and Iran fired missiles in response. Illustration, not data. BOOK FACT · NOT A TICKET"
+    },
+    {
+      "type": "p",
+      "text": "**UPDATE, Jan. 1, 2027, 9:30 PM ET:** U.S. Central Command confirmed that in the first hour of the renewed strikes, U.S. forces dropped a GBU-43 Massive Ordnance Air Blast bomb, the largest non-nuclear bomb in the U.S. arsenal, on an Iranian island it said the Islamic Revolutionary Guard Corps used \"to threaten regional neighbors and commercial shipping transiting the Strait of Hormuz.\" It is the bomb's first combat use since 2017 in Afghanistan. Targeting a Hormuz island puts shipping through the strait at the center of what oil traders will price when futures reopen Sunday at 6 PM ET."
     },
     {
       "type": "lede",
